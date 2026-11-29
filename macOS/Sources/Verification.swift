@@ -79,6 +79,14 @@ extension AirportModel {
           domain: "Verify", code: 4,
           userInfo: [NSLocalizedDescriptionKey: "Mac annotations were not restored"])
       }
+      example("Marking-Catalog.ACP")
+      guard assets.values.filter({ $0["kind"] as? String == "MARKING" }).count == 61 else {
+        throw NSError(domain: "Verify", code: 5, userInfo: [NSLocalizedDescriptionKey: "Marking gallery is incomplete"])
+      }
+      try canvas.export(to: folder.appendingPathComponent("markings.png"), format: "png", width: 2400)
+      try Data(jsonText(request(["op": "export_acp"])).utf8).write(to: folder.appendingPathComponent("markings.ACP"))
+      let markingSVG = request(["op": "svg", "mode": "edit"]) as? JSON ?? [:]
+      try Data((markingSVG["svg"] as? String ?? "").utf8).write(to: folder.appendingPathComponent("markings.svg"))
       try Data(
         "PASS: 167-asset ACP roundtrip; five PNG/SVG views; PDF; layout; GIF; native showcase; hole hit-testing; Windows-compatible serialization and Mac annotation restoration.\n"
           .utf8

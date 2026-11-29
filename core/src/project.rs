@@ -109,7 +109,11 @@ pub(super) fn export(doc: &Value) -> Value {
                 props.insert("mark_type".into(), json!(canonical));
             }
             if base == "MARKING" {
-                if let Some(h) = props.get("height").cloned() {
+                if let Some(h) = props
+                    .get("height")
+                    .cloned()
+                    .filter(|_| !props.contains_key("text_height"))
+                {
                     props.insert("text_height".into(), h);
                 }
             }

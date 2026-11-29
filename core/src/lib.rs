@@ -4,6 +4,7 @@ use serde_json::{json, Value};
 use std::ffi::{CStr, CString};
 use std::os::raw::c_char;
 mod editing;
+mod markings;
 mod project;
 mod stands;
 mod surfaces;
@@ -106,6 +107,7 @@ impl Engine {
             return Ok(json!({"ok":true}));
         }
         match strv(&r, "op", "") {
+            "marking_catalog" => return Ok(markings::catalog().clone()),
             "apply_assets" => {
                 self.checkpoint();
                 if let Some(assets) = r["assets"].as_array() {
@@ -203,6 +205,12 @@ impl Engine {
                     _ => 2.,
                 };
                 let mut props = json!({"width":width,"shoulder":if kind=="ROAD"{0.}else{7.5},"flow":"BOTH","corner_radius":25.0,"center_visible":true,"edges_visible":true,"auto_markings":true,"label_a":"18","label_b":"36","closed":false,"light_spacing":30.0,"lights_enabled":true,"mark_type":"HOLD_A","text":"A →","height":8.0});
+                if kind == "MARKING" {
+                    props = markings::spec(strv(&r["props"], "mark_type", "HOLD_A"))
+                        .map(|s| s["defaults"].clone())
+                        .unwrap_or(json!({}));
+                    props["mark_type"] = json!(strv(&r["props"], "mark_type", "HOLD_A"));
+                }
                 if let Some(obj) = r["props"].as_object() {
                     for (k, v) in obj {
                         props[k] = v.clone();
@@ -909,55 +917,7 @@ pub fn render(doc: &Value, mode: &str, hidden: &Value) -> Value {
                 );
                 p.text(first, text, size, "#171717", num(props, "rotation", 0.));
             }
-            "MARKING" => {
-                let typ = strv(props, "mark_type", strv(props, "marking_type", "HOLDING"));
-                let text = strv(props, "text", name);
-                if typ.contains("HOLD") || typ.contains("STOP") || typ.contains("INTERMEDIATE") {
-                    if points.len() > 1 {
-                        p.line(
-                            &points,
-                            yellow,
-                            0.7,
-                            if typ.contains("INTERMEDIATE") {
-                                &[0.9, 0.9]
-                            } else {
-                                &[]
-                            },
-                        );
-                        if !typ.contains("INTERMEDIATE") {
-                            let shifted: Vec<P> =
-                                points.iter().map(|q| [q[0] + 1.4, q[1] + 1.4]).collect();
-                            p.line(&shifted, yellow, 0.7, &[2., 2.]);
-                        }
-                    } else {
-                        p.line(
-                            &[[first[0] - 12., first[1]], [first[0] + 12., first[1]]],
-                            yellow,
-                            1.,
-                            &[],
-                        );
-                    }
-                } else if typ.contains("CENTER") {
-                    p.line(
-                        &points,
-                        yellow,
-                        0.6,
-                        if typ.contains("ENHANCED") {
-                            &[3., 2.]
-                        } else {
-                            &[]
-                        },
-                    );
-                } else {
-                    p.text(
-                        first,
-                        text,
-                        num(props, "height", 6.),
-                        yellow,
-                        num(props, "rotation", 0.),
-                    );
-                }
-            }
+            "MARKING" => markings::draw(&mut p, a, chart),
             "LIGHT" | "PAPI" => {
                 let color = strv(props, "color", "#48dfa0");
                 if k == "PAPI" {
@@ -1132,7 +1092,7 @@ fn svg(scene: &Value) -> String {
         match strv(i,"type",""){
  "path"|"polygon"=>{let points=pts(&i["points"]).iter().map(|p|format!("{},{}",p[0],p[1])).collect::<Vec<_>>().join(" ");let dash=i["dash"].as_array().map(|a|a.iter().map(|v|v.to_string()).collect::<Vec<_>>().join(",")).unwrap_or_default();s.push_str(&format!("<{} points=\"{}\" fill=\"{}\" stroke=\"{}\" stroke-width=\"{}\" stroke-linejoin=\"round\" stroke-dasharray=\"{}\"/>",if i["type"]=="polygon"{"polygon"}else{"polyline"},points,fill,stroke,num(i,"width",1.),dash));},
  "circle"=>s.push_str(&format!("<circle cx=\"{}\" cy=\"{}\" r=\"{}\" fill=\"{}\"/>",i["point"][0],i["point"][1],num(i,"radius",1.),fill)),
- "text"=>s.push_str(&format!("<text transform=\"translate({} {}) rotate({}) scale(1 -1)\" text-anchor=\"middle\" dominant-baseline=\"central\" font-family=\"Helvetica,Arial,sans-serif\" font-size=\"{}\" fill=\"{}\">{}</text>",i["point"][0],i["point"][1],num(i,"angle",0.),num(i,"size",10.),fill,esc(strv(i,"text","")))),_=>{}
+ "text"=>s.push_str(&format!("<text transform=\"translate({} {}) rotate({}) scale(1 -1)\" text-anchor=\"middle\" dominant-baseline=\"central\" font-family=\"Helvetica,Arial,sans-serif\" font-size=\"{}\" fill=\"{}\"{}>{}</text>",i["point"][0],i["point"][1],num(i,"angle",0.),num(i,"size",10.),fill,i["text_width"].as_f64().map(|w|format!(" textLength=\"{}\" lengthAdjust=\"spacingAndGlyphs\"",w)).unwrap_or_default(),esc(strv(i,"text","")))),_=>{}
  }
     }
     s.push_str("</g></svg>");

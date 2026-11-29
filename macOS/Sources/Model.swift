@@ -95,6 +95,13 @@ final class AirportModel: ObservableObject {
   @Published var document: JSON = [:]
   @Published var scene: JSON = [:]
   @Published var selection: Set<String> = []
+  @Published var markingType = "HOLD_A"
+  lazy var markingCatalog: [JSON] = request(["op": "marking_catalog"]) as? [JSON] ?? []
+  var markingSpec: JSON { markingCatalog.first { $0["id"] as? String == markingType } ?? [:] }
+  var drawingMinimum: Int {
+    if tool == "MARKING" { return markingSpec["mode"] as? String == "AREA" ? 3 : 2 }
+    return Tool.all.first { $0.id == tool }?.minimum ?? 2
+  }
   @Published var tool = "select"
   @Published var mode: ViewMode = .edit { didSet { refreshScene() } }
   @Published var hidden: Set<String> = [] { didSet { refreshScene() } }
@@ -338,13 +345,14 @@ final class AirportModel: ObservableObject {
     }
   }
   func add(points: [CGPoint]) {
-    guard let t = Tool.all.first(where: { $0.id == tool }), points.count >= t.minimum else {
+    guard let t = Tool.all.first(where: { $0.id == tool }), points.count >= drawingMinimum else {
       status = "继续放置节点，按 Return 完成"
       return
     }
     let count = assets.values.filter { ($0["kind"] as? String) == tool }.count + 1
     let response =
-      request(["op": "add", "kind": tool, "name": "\(t.title) \(count)", "points": pairs(points)])
+      request(["op": "add", "kind": tool, "name": "\(t.title) \(count)", "points": pairs(points),
+               "props": tool == "MARKING" ? ["mark_type": markingType] : [:]])
       as? JSON ?? [:]
     dirty = true
     refresh()

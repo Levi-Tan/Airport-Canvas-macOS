@@ -27,3 +27,7 @@ frameworks supplied with macOS. No upstream third-party fonts, Qt binaries,
 Python runtime or bundled bitmap imagery are redistributed in this port.
 
 See LICENSE for the complete GNU General Public License version 3 text.
+
+Parameterized marking catalog and geometry in core/src/markings.rs and
+marking_catalog.json are adapted from upstream marking_catalog.py and runway.py,
+by 刃下狼血 / RXLX-CHINA, under GPL-3.0-only.

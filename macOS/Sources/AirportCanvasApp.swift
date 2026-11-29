@@ -67,6 +67,7 @@ struct EditorCommands: Commands {
       Button(L("打开工程…")) { model.open() }.keyboardShortcut("o")
       Button(L("打开 ZSQD 示例")) { model.example() }
       Button(L("机位与连接示例")) { model.example("Native-Showcase.ACP") }
+      Button(L("标识目录示例")) { model.example("Marking-Catalog.ACP") }
       Divider()
       Button(L("保存")) { model.save() }.keyboardShortcut("s")
       Button(L("另存为…")) { model.save(asNew: true) }.keyboardShortcut(
@@ -179,6 +180,13 @@ struct EditorView: View {
               }
             }
           }.listStyle(.sidebar)
+          if model.tool == "MARKING" {
+            VStack(alignment: .leading, spacing: 8) {
+              MarkingPicker(catalog: model.markingCatalog, selection: $model.markingType)
+              Text(L(model.markingSpec["mode"] as? String == "AREA" ? "绘制区域，按 Return 完成" : "首点定位，第二点设置方向；按 Return 完成"))
+                .font(.caption).foregroundStyle(.secondary)
+            }.padding(12)
+          }
         } else if tab == 1 {
           TextField(L("搜索对象"), text: $model.search).textFieldStyle(.roundedBorder).padding(
             .horizontal, 12
@@ -436,14 +444,11 @@ struct InspectorView: View {
           if ["MARKING", "SIGN", "BOARD", "HOTSPOT"].contains(asset["kind"] as? String ?? "") {
             Section(L("标识")) {
               TextField(L("文字"), text: text("text", asset["name"] as? String ?? "A →"))
-              Picker(L("类型"), selection: text("mark_type", "HOLD_A")) {
-                Text(L("等待位置")).tag("HOLD_A")
-                Text(L("方向 / 目的地")).tag("DIRECTION")
-                Text(L("中线")).tag("TWY_CENTER")
-                Text(L("增强中线")).tag("TWY_ENHANCED")
-                Text(L("禁止进入")).tag("NO_ENTRY")
+              if asset["kind"] as? String == "MARKING" {
+                MarkingProperties(model: model, props: props)
+              } else {
+                TextField(L("字高 / m"), value: numeric("height", 8), format: .number)
               }
-              TextField(L("字高 / m"), value: numeric("height", 8), format: .number)
               TextField(L("角度 / °"), value: numeric("rotation"), format: .number)
             }
           }

@@ -1,0 +1,3533 @@
+{
+  "assets": {
+    "MAC-1795944783721-1": {
+      "id": "MAC-1795944783721-1",
+      "kind": "APRON",
+      "name": "Gallery pavement",
+      "points": [
+        [
+          -60.0,
+          -60.0
+        ],
+        [
+          1000.0,
+          -60.0
+        ],
+        [
+          1000.0,
+          1170.0
+        ],
+        [
+          -60.0,
+          1170.0
+        ]
+      ],
+      "props": {
+        "auto_markings": true,
+        "center_visible": true,
+        "closed": false,
+        "corner_radius": 25.0,
+        "edges_visible": true,
+        "fill": "#48515a",
+        "flow": "BOTH",
+        "height": 8.0,
+        "label_a": "18",
+        "label_b": "36",
+        "light_spacing": 30.0,
+        "lights_enabled": true,
+        "mark_type": "HOLD_A",
+        "shoulder": 0.0,
+        "text": "A →",
+        "width": 2.0
+      }
+    },
+    "MAC-1795944783725-2": {
+      "id": "MAC-1795944783725-2",
+      "kind": "MARKING",
+      "name": "RWY_NUMBER",
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          10.0,
+          0.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "RWY_NUMBER",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "09",
+        "text_height": 9,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783725-4": {
+      "id": "MAC-1795944783725-4",
+      "kind": "MARKING",
+      "name": "RWY_CENTER",
+      "points": [
+        [
+          140.0,
+          0.0
+        ],
+        [
+          170.0,
+          0.0
+        ],
+        [
+          195.0,
+          15.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.9,
+        "mark_type": "RWY_CENTER",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783725-6": {
+      "id": "MAC-1795944783725-6",
+      "kind": "MARKING",
+      "name": "RWY_CIRCLE",
+      "points": [
+        [
+          280.0,
+          0.0
+        ],
+        [
+          290.0,
+          0.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.9,
+        "mark_type": "RWY_CIRCLE",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 22.5
+      }
+    },
+    "MAC-1795944783726-10": {
+      "id": "MAC-1795944783726-10",
+      "kind": "MARKING",
+      "name": "THRESHOLD_BAR",
+      "points": [
+        [
+          560.0,
+          0.0
+        ],
+        [
+          590.0,
+          0.0
+        ],
+        [
+          615.0,
+          15.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 1.8,
+        "mark_type": "THRESHOLD_BAR",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783726-8": {
+      "id": "MAC-1795944783726-8",
+      "kind": "MARKING",
+      "name": "RWY_THRESHOLD",
+      "points": [
+        [
+          420.0,
+          0.0
+        ],
+        [
+          430.0,
+          0.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "RWY_THRESHOLD",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 45
+      }
+    },
+    "MAC-1795944783727-12": {
+      "id": "MAC-1795944783727-12",
+      "kind": "MARKING",
+      "name": "DISPLACED_ARROW",
+      "points": [
+        [
+          700.0,
+          0.0
+        ],
+        [
+          710.0,
+          0.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 1,
+        "mark_type": "DISPLACED_ARROW",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 4
+      }
+    },
+    "MAC-1795944783727-14": {
+      "id": "MAC-1795944783727-14",
+      "kind": "MARKING",
+      "name": "THRESHOLD_HEADS",
+      "points": [
+        [
+          840.0,
+          0.0
+        ],
+        [
+          850.0,
+          0.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 1,
+        "mark_type": "THRESHOLD_HEADS",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 45
+      }
+    },
+    "MAC-1795944783728-16": {
+      "id": "MAC-1795944783728-16",
+      "kind": "MARKING",
+      "name": "AIMING_POINT",
+      "points": [
+        [
+          0.0,
+          130.0
+        ],
+        [
+          10.0,
+          130.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "lda": 2400,
+        "line_width": 0.15,
+        "mark_type": "AIMING_POINT",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 45
+      }
+    },
+    "MAC-1795944783729-18": {
+      "id": "MAC-1795944783729-18",
+      "kind": "MARKING",
+      "name": "TDZ_BASIC",
+      "points": [
+        [
+          140.0,
+          130.0
+        ],
+        [
+          150.0,
+          130.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "coded": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "TDZ_BASIC",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 22.5
+      }
+    },
+    "MAC-1795944783729-20": {
+      "id": "MAC-1795944783729-20",
+      "kind": "MARKING",
+      "name": "TDZ_CODED",
+      "points": [
+        [
+          280.0,
+          130.0
+        ],
+        [
+          290.0,
+          130.0
+        ]
+      ],
+      "props": {
+        "bars": 3,
+        "closed": false,
+        "coded": true,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "TDZ_CODED",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 22.5
+      }
+    },
+    "MAC-1795944783730-22": {
+      "id": "MAC-1795944783730-22",
+      "kind": "MARKING",
+      "name": "RWY_EDGE",
+      "points": [
+        [
+          420.0,
+          130.0
+        ],
+        [
+          450.0,
+          130.0
+        ],
+        [
+          475.0,
+          145.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.9,
+        "mark_type": "RWY_EDGE",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783731-24": {
+      "id": "MAC-1795944783731-24",
+      "kind": "MARKING",
+      "name": "PRETHRESHOLD",
+      "points": [
+        [
+          560.0,
+          130.0
+        ],
+        [
+          570.0,
+          130.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.9,
+        "mark_type": "PRETHRESHOLD",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "surface_color": "#655e50",
+        "surface_length": 90,
+        "text": "",
+        "text_height": 4.0,
+        "width": 45
+      }
+    },
+    "MAC-1795944783732-26": {
+      "id": "MAC-1795944783732-26",
+      "kind": "MARKING",
+      "name": "VOR",
+      "points": [
+        [
+          700.0,
+          130.0
+        ],
+        [
+          710.0,
+          130.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "directional": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "VOR",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 6
+      }
+    },
+    "MAC-1795944783733-28": {
+      "id": "MAC-1795944783733-28",
+      "kind": "MARKING",
+      "name": "VOR_DIRECTION",
+      "points": [
+        [
+          840.0,
+          130.0
+        ],
+        [
+          850.0,
+          130.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "directional": true,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "VOR_DIRECTION",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 6
+      }
+    },
+    "MAC-1795944783733-30": {
+      "id": "MAC-1795944783733-30",
+      "kind": "MARKING",
+      "name": "TWY_CENTER",
+      "points": [
+        [
+          0.0,
+          260.0
+        ],
+        [
+          30.0,
+          260.0
+        ],
+        [
+          55.0,
+          275.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "TWY_CENTER",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783734-32": {
+      "id": "MAC-1795944783734-32",
+      "kind": "MARKING",
+      "name": "TWY_ENHANCED",
+      "points": [
+        [
+          140.0,
+          260.0
+        ],
+        [
+          170.0,
+          260.0
+        ],
+        [
+          195.0,
+          275.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "TWY_ENHANCED",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783735-34": {
+      "id": "MAC-1795944783735-34",
+      "kind": "MARKING",
+      "name": "TURN_PAD_GUIDE",
+      "points": [
+        [
+          280.0,
+          260.0
+        ],
+        [
+          310.0,
+          260.0
+        ],
+        [
+          335.0,
+          275.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "TURN_PAD_GUIDE",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783735-36": {
+      "id": "MAC-1795944783735-36",
+      "kind": "MARKING",
+      "name": "HOLD_A",
+      "points": [
+        [
+          420.0,
+          260.0
+        ],
+        [
+          430.0,
+          260.0
+        ]
+      ],
+      "props": {
+        "background": false,
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.3,
+        "mark_type": "HOLD_A",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 23
+      }
+    },
+    "MAC-1795944783736-38": {
+      "id": "MAC-1795944783736-38",
+      "kind": "MARKING",
+      "name": "HOLD_B",
+      "points": [
+        [
+          560.0,
+          260.0
+        ],
+        [
+          570.0,
+          260.0
+        ]
+      ],
+      "props": {
+        "background": false,
+        "category": "CAT II",
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.3,
+        "mark_type": "HOLD_B",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 23
+      }
+    },
+    "MAC-1795944783737-40": {
+      "id": "MAC-1795944783737-40",
+      "kind": "MARKING",
+      "name": "INTERMEDIATE",
+      "points": [
+        [
+          700.0,
+          260.0
+        ],
+        [
+          730.0,
+          260.0
+        ],
+        [
+          755.0,
+          275.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "dash": 0.9,
+        "flow": "BOTH",
+        "gap": 0.9,
+        "line_width": 0.3,
+        "mark_type": "INTERMEDIATE",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783738-42": {
+      "id": "MAC-1795944783738-42",
+      "kind": "MARKING",
+      "name": "MANDATORY",
+      "points": [
+        [
+          840.0,
+          260.0
+        ],
+        [
+          850.0,
+          260.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "MANDATORY",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "09-27",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783739-44": {
+      "id": "MAC-1795944783739-44",
+      "kind": "MARKING",
+      "name": "NO_ENTRY",
+      "points": [
+        [
+          0.0,
+          390.0
+        ],
+        [
+          10.0,
+          390.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "NO_ENTRY",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "NO ENTRY",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783740-46": {
+      "id": "MAC-1795944783740-46",
+      "kind": "MARKING",
+      "name": "LOCATION",
+      "points": [
+        [
+          140.0,
+          390.0
+        ],
+        [
+          150.0,
+          390.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "LOCATION",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "A",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783741-48": {
+      "id": "MAC-1795944783741-48",
+      "kind": "MARKING",
+      "name": "DIRECTION",
+      "points": [
+        [
+          280.0,
+          390.0
+        ],
+        [
+          290.0,
+          390.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "DIRECTION",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "APRON →",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783742-50": {
+      "id": "MAC-1795944783742-50",
+      "kind": "MARKING",
+      "name": "MAX_SPAN",
+      "points": [
+        [
+          420.0,
+          390.0
+        ],
+        [
+          430.0,
+          390.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "MAX_SPAN",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "MAX SPAN 36 m",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783742-52": {
+      "id": "MAC-1795944783742-52",
+      "kind": "MARKING",
+      "name": "HP",
+      "points": [
+        [
+          560.0,
+          390.0
+        ],
+        [
+          570.0,
+          390.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "HP",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "HP 1",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783743-54": {
+      "id": "MAC-1795944783743-54",
+      "kind": "MARKING",
+      "name": "TWY_EDGE",
+      "points": [
+        [
+          700.0,
+          390.0
+        ],
+        [
+          730.0,
+          390.0
+        ],
+        [
+          755.0,
+          405.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "TWY_EDGE",
+        "shoulder": 0.0,
+        "spacing": 0.15,
+        "text": "",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783744-56": {
+      "id": "MAC-1795944783744-56",
+      "kind": "MARKING",
+      "name": "TWY_SHOULDER",
+      "points": [
+        [
+          840.0,
+          390.0
+        ],
+        [
+          870.0,
+          390.0
+        ],
+        [
+          895.0,
+          405.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.9,
+        "mark_type": "TWY_SHOULDER",
+        "shoulder": 0.0,
+        "spacing": 15,
+        "text": "",
+        "text_height": 4.0,
+        "width": 7.5
+      }
+    },
+    "MAC-1795944783745-58": {
+      "id": "MAC-1795944783745-58",
+      "kind": "MARKING",
+      "name": "STAND_NUMBER",
+      "points": [
+        [
+          0.0,
+          520.0
+        ],
+        [
+          10.0,
+          520.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "STAND_NUMBER",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "101",
+        "text_height": 4,
+        "width": 5
+      }
+    },
+    "MAC-1795944783747-60": {
+      "id": "MAC-1795944783747-60",
+      "kind": "MARKING",
+      "name": "LEAD_IN",
+      "points": [
+        [
+          140.0,
+          520.0
+        ],
+        [
+          170.0,
+          520.0
+        ],
+        [
+          195.0,
+          535.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "LEAD_IN",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783748-62": {
+      "id": "MAC-1795944783748-62",
+      "kind": "MARKING",
+      "name": "TURN_START",
+      "points": [
+        [
+          280.0,
+          520.0
+        ],
+        [
+          290.0,
+          520.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "TURN_START",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 6
+      }
+    },
+    "MAC-1795944783749-64": {
+      "id": "MAC-1795944783749-64",
+      "kind": "MARKING",
+      "name": "ALIGNMENT",
+      "points": [
+        [
+          420.0,
+          520.0
+        ],
+        [
+          450.0,
+          520.0
+        ],
+        [
+          475.0,
+          535.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "ALIGNMENT",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783750-66": {
+      "id": "MAC-1795944783750-66",
+      "kind": "MARKING",
+      "name": "STAND_STOP",
+      "points": [
+        [
+          560.0,
+          520.0
+        ],
+        [
+          570.0,
+          520.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "STAND_STOP",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 2
+      }
+    },
+    "MAC-1795944783751-68": {
+      "id": "MAC-1795944783751-68",
+      "kind": "MARKING",
+      "name": "AUX_LEAD",
+      "points": [
+        [
+          700.0,
+          520.0
+        ],
+        [
+          730.0,
+          520.0
+        ],
+        [
+          755.0,
+          535.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "dash": 2,
+        "flow": "BOTH",
+        "gap": 2,
+        "line_width": 0.15,
+        "mark_type": "AUX_LEAD",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783753-70": {
+      "id": "MAC-1795944783753-70",
+      "kind": "MARKING",
+      "name": "ICAO_AUX_LEAD",
+      "points": [
+        [
+          840.0,
+          520.0
+        ],
+        [
+          870.0,
+          520.0
+        ],
+        [
+          895.0,
+          535.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "dash": 2,
+        "flow": "BOTH",
+        "gap": 2,
+        "line_width": 0.15,
+        "mark_type": "ICAO_AUX_LEAD",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783754-72": {
+      "id": "MAC-1795944783754-72",
+      "kind": "MARKING",
+      "name": "LEAD_OUT",
+      "points": [
+        [
+          0.0,
+          650.0
+        ],
+        [
+          30.0,
+          650.0
+        ],
+        [
+          55.0,
+          665.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "LEAD_OUT",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783755-74": {
+      "id": "MAC-1795944783755-74",
+      "kind": "MARKING",
+      "name": "PUSHBACK",
+      "points": [
+        [
+          140.0,
+          650.0
+        ],
+        [
+          170.0,
+          650.0
+        ],
+        [
+          195.0,
+          665.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "dash": 1,
+        "flow": "BOTH",
+        "gap": 1,
+        "line_width": 0.15,
+        "mark_type": "PUSHBACK",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783756-76": {
+      "id": "MAC-1795944783756-76",
+      "kind": "MARKING",
+      "name": "PUSH_WAIT",
+      "points": [
+        [
+          280.0,
+          650.0
+        ],
+        [
+          290.0,
+          650.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "PUSH_WAIT",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 1
+      }
+    },
+    "MAC-1795944783757-78": {
+      "id": "MAC-1795944783757-78",
+      "kind": "MARKING",
+      "name": "STAND_SAFETY",
+      "points": [
+        [
+          420.0,
+          650.0
+        ],
+        [
+          450.0,
+          650.0
+        ],
+        [
+          475.0,
+          665.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.1,
+        "mark_type": "STAND_SAFETY",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783758-80": {
+      "id": "MAC-1795944783758-80",
+      "kind": "MARKING",
+      "name": "SAFETY_OVERLAP",
+      "points": [
+        [
+          560.0,
+          650.0
+        ],
+        [
+          605.0,
+          650.0
+        ],
+        [
+          605.0,
+          680.0
+        ],
+        [
+          560.0,
+          680.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.1,
+        "mark_type": "SAFETY_OVERLAP",
+        "shoulder": 0.0,
+        "spacing": 2,
+        "text": "",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783759-82": {
+      "id": "MAC-1795944783759-82",
+      "kind": "MARKING",
+      "name": "WINGTIP",
+      "points": [
+        [
+          700.0,
+          650.0
+        ],
+        [
+          730.0,
+          650.0
+        ],
+        [
+          755.0,
+          665.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "WINGTIP",
+        "shoulder": 0.0,
+        "spacing": 0.1,
+        "text": "",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783761-84": {
+      "id": "MAC-1795944783761-84",
+      "kind": "MARKING",
+      "name": "CHOCKS",
+      "points": [
+        [
+          840.0,
+          650.0
+        ],
+        [
+          850.0,
+          650.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "CHOCKS",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "轮挡",
+        "text_height": 0.5,
+        "width": 1
+      }
+    },
+    "MAC-1795944783762-86": {
+      "id": "MAC-1795944783762-86",
+      "kind": "MARKING",
+      "name": "WORK_WAIT",
+      "points": [
+        [
+          0.0,
+          780.0
+        ],
+        [
+          45.0,
+          780.0
+        ],
+        [
+          45.0,
+          810.0
+        ],
+        [
+          0.0,
+          810.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.1,
+        "mark_type": "WORK_WAIT",
+        "shoulder": 0.0,
+        "spacing": 2,
+        "text": "",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783763-88": {
+      "id": "MAC-1795944783763-88",
+      "kind": "MARKING",
+      "name": "TEMP_WAIT",
+      "points": [
+        [
+          140.0,
+          780.0
+        ],
+        [
+          185.0,
+          780.0
+        ],
+        [
+          185.0,
+          810.0
+        ],
+        [
+          140.0,
+          810.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.1,
+        "mark_type": "TEMP_WAIT",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "临时作业等待区",
+        "text_height": 1,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783764-90": {
+      "id": "MAC-1795944783764-90",
+      "kind": "MARKING",
+      "name": "BRIDGE_AREA",
+      "points": [
+        [
+          280.0,
+          780.0
+        ],
+        [
+          325.0,
+          780.0
+        ],
+        [
+          325.0,
+          810.0
+        ],
+        [
+          280.0,
+          810.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.1,
+        "mark_type": "BRIDGE_AREA",
+        "shoulder": 0.0,
+        "spacing": 2,
+        "text": "",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783766-92": {
+      "id": "MAC-1795944783766-92",
+      "kind": "MARKING",
+      "name": "BRIDGE_HOME",
+      "points": [
+        [
+          420.0,
+          780.0
+        ],
+        [
+          430.0,
+          780.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.1,
+        "mark_type": "BRIDGE_HOME",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 3
+      }
+    },
+    "MAC-1795944783767-94": {
+      "id": "MAC-1795944783767-94",
+      "kind": "MARKING",
+      "name": "EQUIPMENT_ZONE",
+      "points": [
+        [
+          560.0,
+          780.0
+        ],
+        [
+          605.0,
+          780.0
+        ],
+        [
+          605.0,
+          810.0
+        ],
+        [
+          560.0,
+          810.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "EQUIPMENT_ZONE",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "设备区",
+        "text_height": 0.8,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783768-96": {
+      "id": "MAC-1795944783768-96",
+      "kind": "MARKING",
+      "name": "VEHICLE_PARK",
+      "points": [
+        [
+          700.0,
+          780.0
+        ],
+        [
+          745.0,
+          780.0
+        ],
+        [
+          745.0,
+          810.0
+        ],
+        [
+          700.0,
+          810.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "VEHICLE_PARK",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "车辆",
+        "text_height": 0.8,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783769-98": {
+      "id": "MAC-1795944783769-98",
+      "kind": "MARKING",
+      "name": "PALLETS",
+      "points": [
+        [
+          840.0,
+          780.0
+        ],
+        [
+          885.0,
+          780.0
+        ],
+        [
+          885.0,
+          810.0
+        ],
+        [
+          840.0,
+          810.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "PALLETS",
+        "shoulder": 0.0,
+        "spacing": 2,
+        "text": "",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783770-100": {
+      "id": "MAC-1795944783770-100",
+      "kind": "MARKING",
+      "name": "TRANSFER",
+      "points": [
+        [
+          0.0,
+          910.0
+        ],
+        [
+          45.0,
+          910.0
+        ],
+        [
+          45.0,
+          940.0
+        ],
+        [
+          0.0,
+          940.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "TRANSFER",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "车辆中转区",
+        "text_height": 0.8,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783772-102": {
+      "id": "MAC-1795944783772-102",
+      "kind": "MARKING",
+      "name": "PIT",
+      "points": [
+        [
+          140.0,
+          910.0
+        ],
+        [
+          150.0,
+          910.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.2,
+        "mark_type": "PIT",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "J1",
+        "text_height": 0.2,
+        "width": 1
+      }
+    },
+    "MAC-1795944783773-104": {
+      "id": "MAC-1795944783773-104",
+      "kind": "MARKING",
+      "name": "ROAD_EDGE",
+      "points": [
+        [
+          280.0,
+          910.0
+        ],
+        [
+          310.0,
+          910.0
+        ],
+        [
+          335.0,
+          925.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "ROAD_EDGE",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783774-106": {
+      "id": "MAC-1795944783774-106",
+      "kind": "MARKING",
+      "name": "ROAD_STAGGER",
+      "points": [
+        [
+          420.0,
+          910.0
+        ],
+        [
+          450.0,
+          910.0
+        ],
+        [
+          475.0,
+          925.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "dash": 0.75,
+        "flow": "BOTH",
+        "gap": 0.75,
+        "line_width": 0.15,
+        "mark_type": "ROAD_STAGGER",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 18.0
+      }
+    },
+    "MAC-1795944783776-108": {
+      "id": "MAC-1795944783776-108",
+      "kind": "MARKING",
+      "name": "PEDESTRIAN",
+      "points": [
+        [
+          560.0,
+          910.0
+        ],
+        [
+          570.0,
+          910.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "PEDESTRIAN",
+        "shoulder": 0.0,
+        "spacing": 0.6,
+        "text": "",
+        "text_height": 4.0,
+        "width": 3
+      }
+    },
+    "MAC-1795944783777-110": {
+      "id": "MAC-1795944783777-110",
+      "kind": "MARKING",
+      "name": "ROAD_STOP",
+      "points": [
+        [
+          700.0,
+          910.0
+        ],
+        [
+          710.0,
+          910.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.3,
+        "mark_type": "ROAD_STOP",
+        "red_background": true,
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "停",
+        "text_height": 2.5,
+        "width": 6
+      }
+    },
+    "MAC-1795944783778-112": {
+      "id": "MAC-1795944783778-112",
+      "kind": "MARKING",
+      "name": "SPEED",
+      "points": [
+        [
+          840.0,
+          910.0
+        ],
+        [
+          850.0,
+          910.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.15,
+        "mark_type": "SPEED",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "25",
+        "text_height": 1,
+        "width": 1.5
+      }
+    },
+    "MAC-1795944783779-114": {
+      "id": "MAC-1795944783779-114",
+      "kind": "MARKING",
+      "name": "CLOSED_RWY",
+      "points": [
+        [
+          0.0,
+          1040.0
+        ],
+        [
+          10.0,
+          1040.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 1.8,
+        "mark_type": "CLOSED_RWY",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 14.5
+      }
+    },
+    "MAC-1795944783781-116": {
+      "id": "MAC-1795944783781-116",
+      "kind": "MARKING",
+      "name": "CLOSED_TWY",
+      "points": [
+        [
+          140.0,
+          1040.0
+        ],
+        [
+          150.0,
+          1040.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 1.5,
+        "mark_type": "CLOSED_TWY",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "",
+        "text_height": 4.0,
+        "width": 9
+      }
+    },
+    "MAC-1795944783782-118": {
+      "id": "MAC-1795944783782-118",
+      "kind": "MARKING",
+      "name": "INTERMEDIATE_POINT",
+      "points": [
+        [
+          280.0,
+          1040.0
+        ],
+        [
+          290.0,
+          1040.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "dash": 0.9,
+        "flow": "BOTH",
+        "gap": 0.9,
+        "line_width": 0.3,
+        "mark_type": "INTERMEDIATE_POINT",
+        "shoulder": 0.0,
+        "width": 23
+      }
+    },
+    "MAC-1795944783783-120": {
+      "id": "MAC-1795944783783-120",
+      "kind": "MARKING",
+      "name": "HELIPAD",
+      "points": [
+        [
+          420.0,
+          1040.0
+        ],
+        [
+          430.0,
+          1040.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "line_width": 0.3,
+        "mark_type": "HELIPAD",
+        "shoulder": 0.0,
+        "text_height": 4,
+        "width": 24
+      }
+    },
+    "MAC-1795944783784-122": {
+      "id": "MAC-1795944783784-122",
+      "kind": "MARKING",
+      "name": "ROAD_DIVIDER",
+      "points": [
+        [
+          560.0,
+          1040.0
+        ],
+        [
+          590.0,
+          1040.0
+        ],
+        [
+          615.0,
+          1055.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "color": "#ffffff",
+        "dash": 3,
+        "flow": "BOTH",
+        "gap": 3,
+        "line_width": 0.15,
+        "mark_type": "ROAD_DIVIDER",
+        "shoulder": 0.0,
+        "width": 23.0
+      }
+    }
+  },
+  "bitmap_layers": {},
+  "format": "runway-generator-scene",
+  "generated_overrides": {},
+  "groups": {},
+  "junctions": {},
+  "meta": {
+    "crs": "LOCAL_DESIGN",
+    "design_date": "1970-01-01",
+    "macos_objects": {
+      "MAC-1795944783725-3": {
+        "id": "MAC-1795944783725-3",
+        "kind": "SIGN",
+        "name": "RWY_NUMBER",
+        "points": [
+          [
+            20.0,
+            -35.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "RWY_NUMBER",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783725-5": {
+        "id": "MAC-1795944783725-5",
+        "kind": "SIGN",
+        "name": "RWY_CENTER",
+        "points": [
+          [
+            160.0,
+            -35.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "RWY_CENTER",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783725-7": {
+        "id": "MAC-1795944783725-7",
+        "kind": "SIGN",
+        "name": "RWY_CIRCLE",
+        "points": [
+          [
+            300.0,
+            -35.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "RWY_CIRCLE",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783726-11": {
+        "id": "MAC-1795944783726-11",
+        "kind": "SIGN",
+        "name": "THRESHOLD_BAR",
+        "points": [
+          [
+            580.0,
+            -35.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "THRESHOLD_BAR",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783726-9": {
+        "id": "MAC-1795944783726-9",
+        "kind": "SIGN",
+        "name": "RWY_THRESHOLD",
+        "points": [
+          [
+            440.0,
+            -35.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "RWY_THRESHOLD",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783727-13": {
+        "id": "MAC-1795944783727-13",
+        "kind": "SIGN",
+        "name": "DISPLACED_ARROW",
+        "points": [
+          [
+            720.0,
+            -35.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "DISPLACED_ARROW",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783728-15": {
+        "id": "MAC-1795944783728-15",
+        "kind": "SIGN",
+        "name": "THRESHOLD_HEADS",
+        "points": [
+          [
+            860.0,
+            -35.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "THRESHOLD_HEADS",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783728-17": {
+        "id": "MAC-1795944783728-17",
+        "kind": "SIGN",
+        "name": "AIMING_POINT",
+        "points": [
+          [
+            20.0,
+            95.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "AIMING_POINT",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783729-19": {
+        "id": "MAC-1795944783729-19",
+        "kind": "SIGN",
+        "name": "TDZ_BASIC",
+        "points": [
+          [
+            160.0,
+            95.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "TDZ_BASIC",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783730-21": {
+        "id": "MAC-1795944783730-21",
+        "kind": "SIGN",
+        "name": "TDZ_CODED",
+        "points": [
+          [
+            300.0,
+            95.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "TDZ_CODED",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783731-23": {
+        "id": "MAC-1795944783731-23",
+        "kind": "SIGN",
+        "name": "RWY_EDGE",
+        "points": [
+          [
+            440.0,
+            95.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "RWY_EDGE",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783731-25": {
+        "id": "MAC-1795944783731-25",
+        "kind": "SIGN",
+        "name": "PRETHRESHOLD",
+        "points": [
+          [
+            580.0,
+            95.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "PRETHRESHOLD",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783732-27": {
+        "id": "MAC-1795944783732-27",
+        "kind": "SIGN",
+        "name": "VOR",
+        "points": [
+          [
+            720.0,
+            95.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "VOR",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783733-29": {
+        "id": "MAC-1795944783733-29",
+        "kind": "SIGN",
+        "name": "VOR_DIRECTION",
+        "points": [
+          [
+            860.0,
+            95.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "VOR_DIRECTION",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783734-31": {
+        "id": "MAC-1795944783734-31",
+        "kind": "SIGN",
+        "name": "TWY_CENTER",
+        "points": [
+          [
+            20.0,
+            225.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "TWY_CENTER",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783734-33": {
+        "id": "MAC-1795944783734-33",
+        "kind": "SIGN",
+        "name": "TWY_ENHANCED",
+        "points": [
+          [
+            160.0,
+            225.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "TWY_ENHANCED",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783735-35": {
+        "id": "MAC-1795944783735-35",
+        "kind": "SIGN",
+        "name": "TURN_PAD_GUIDE",
+        "points": [
+          [
+            300.0,
+            225.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "TURN_PAD_GUIDE",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783736-37": {
+        "id": "MAC-1795944783736-37",
+        "kind": "SIGN",
+        "name": "HOLD_A",
+        "points": [
+          [
+            440.0,
+            225.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "HOLD_A",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783737-39": {
+        "id": "MAC-1795944783737-39",
+        "kind": "SIGN",
+        "name": "HOLD_B",
+        "points": [
+          [
+            580.0,
+            225.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "HOLD_B",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783738-41": {
+        "id": "MAC-1795944783738-41",
+        "kind": "SIGN",
+        "name": "INTERMEDIATE",
+        "points": [
+          [
+            720.0,
+            225.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "INTERMEDIATE",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783738-43": {
+        "id": "MAC-1795944783738-43",
+        "kind": "SIGN",
+        "name": "MANDATORY",
+        "points": [
+          [
+            860.0,
+            225.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "MANDATORY",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783739-45": {
+        "id": "MAC-1795944783739-45",
+        "kind": "SIGN",
+        "name": "NO_ENTRY",
+        "points": [
+          [
+            20.0,
+            355.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "NO_ENTRY",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783740-47": {
+        "id": "MAC-1795944783740-47",
+        "kind": "SIGN",
+        "name": "LOCATION",
+        "points": [
+          [
+            160.0,
+            355.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "LOCATION",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783741-49": {
+        "id": "MAC-1795944783741-49",
+        "kind": "SIGN",
+        "name": "DIRECTION",
+        "points": [
+          [
+            300.0,
+            355.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "DIRECTION",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783742-51": {
+        "id": "MAC-1795944783742-51",
+        "kind": "SIGN",
+        "name": "MAX_SPAN",
+        "points": [
+          [
+            440.0,
+            355.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "MAX_SPAN",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783743-53": {
+        "id": "MAC-1795944783743-53",
+        "kind": "SIGN",
+        "name": "HP",
+        "points": [
+          [
+            580.0,
+            355.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "HP",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783744-55": {
+        "id": "MAC-1795944783744-55",
+        "kind": "SIGN",
+        "name": "TWY_EDGE",
+        "points": [
+          [
+            720.0,
+            355.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "TWY_EDGE",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783745-57": {
+        "id": "MAC-1795944783745-57",
+        "kind": "SIGN",
+        "name": "TWY_SHOULDER",
+        "points": [
+          [
+            860.0,
+            355.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "TWY_SHOULDER",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783746-59": {
+        "id": "MAC-1795944783746-59",
+        "kind": "SIGN",
+        "name": "STAND_NUMBER",
+        "points": [
+          [
+            20.0,
+            485.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "STAND_NUMBER",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783747-61": {
+        "id": "MAC-1795944783747-61",
+        "kind": "SIGN",
+        "name": "LEAD_IN",
+        "points": [
+          [
+            160.0,
+            485.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "LEAD_IN",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783748-63": {
+        "id": "MAC-1795944783748-63",
+        "kind": "SIGN",
+        "name": "TURN_START",
+        "points": [
+          [
+            300.0,
+            485.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "TURN_START",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783750-65": {
+        "id": "MAC-1795944783750-65",
+        "kind": "SIGN",
+        "name": "ALIGNMENT",
+        "points": [
+          [
+            440.0,
+            485.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "ALIGNMENT",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783751-67": {
+        "id": "MAC-1795944783751-67",
+        "kind": "SIGN",
+        "name": "STAND_STOP",
+        "points": [
+          [
+            580.0,
+            485.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "STAND_STOP",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783752-69": {
+        "id": "MAC-1795944783752-69",
+        "kind": "SIGN",
+        "name": "AUX_LEAD",
+        "points": [
+          [
+            720.0,
+            485.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "AUX_LEAD",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783753-71": {
+        "id": "MAC-1795944783753-71",
+        "kind": "SIGN",
+        "name": "ICAO_AUX_LEAD",
+        "points": [
+          [
+            860.0,
+            485.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "ICAO_AUX_LEAD",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783754-73": {
+        "id": "MAC-1795944783754-73",
+        "kind": "SIGN",
+        "name": "LEAD_OUT",
+        "points": [
+          [
+            20.0,
+            615.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "LEAD_OUT",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783755-75": {
+        "id": "MAC-1795944783755-75",
+        "kind": "SIGN",
+        "name": "PUSHBACK",
+        "points": [
+          [
+            160.0,
+            615.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "PUSHBACK",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783757-77": {
+        "id": "MAC-1795944783757-77",
+        "kind": "SIGN",
+        "name": "PUSH_WAIT",
+        "points": [
+          [
+            300.0,
+            615.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "PUSH_WAIT",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783758-79": {
+        "id": "MAC-1795944783758-79",
+        "kind": "SIGN",
+        "name": "STAND_SAFETY",
+        "points": [
+          [
+            440.0,
+            615.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "STAND_SAFETY",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783759-81": {
+        "id": "MAC-1795944783759-81",
+        "kind": "SIGN",
+        "name": "SAFETY_OVERLAP",
+        "points": [
+          [
+            580.0,
+            615.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "SAFETY_OVERLAP",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783760-83": {
+        "id": "MAC-1795944783760-83",
+        "kind": "SIGN",
+        "name": "WINGTIP",
+        "points": [
+          [
+            720.0,
+            615.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "WINGTIP",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783761-85": {
+        "id": "MAC-1795944783761-85",
+        "kind": "SIGN",
+        "name": "CHOCKS",
+        "points": [
+          [
+            860.0,
+            615.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "CHOCKS",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783762-87": {
+        "id": "MAC-1795944783762-87",
+        "kind": "SIGN",
+        "name": "WORK_WAIT",
+        "points": [
+          [
+            20.0,
+            745.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "WORK_WAIT",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783764-89": {
+        "id": "MAC-1795944783764-89",
+        "kind": "SIGN",
+        "name": "TEMP_WAIT",
+        "points": [
+          [
+            160.0,
+            745.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "TEMP_WAIT",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783765-91": {
+        "id": "MAC-1795944783765-91",
+        "kind": "SIGN",
+        "name": "BRIDGE_AREA",
+        "points": [
+          [
+            300.0,
+            745.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "BRIDGE_AREA",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783766-93": {
+        "id": "MAC-1795944783766-93",
+        "kind": "SIGN",
+        "name": "BRIDGE_HOME",
+        "points": [
+          [
+            440.0,
+            745.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "BRIDGE_HOME",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783767-95": {
+        "id": "MAC-1795944783767-95",
+        "kind": "SIGN",
+        "name": "EQUIPMENT_ZONE",
+        "points": [
+          [
+            580.0,
+            745.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "EQUIPMENT_ZONE",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783769-97": {
+        "id": "MAC-1795944783769-97",
+        "kind": "SIGN",
+        "name": "VEHICLE_PARK",
+        "points": [
+          [
+            720.0,
+            745.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "VEHICLE_PARK",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783770-99": {
+        "id": "MAC-1795944783770-99",
+        "kind": "SIGN",
+        "name": "PALLETS",
+        "points": [
+          [
+            860.0,
+            745.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "PALLETS",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783771-101": {
+        "id": "MAC-1795944783771-101",
+        "kind": "SIGN",
+        "name": "TRANSFER",
+        "points": [
+          [
+            20.0,
+            875.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "TRANSFER",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783772-103": {
+        "id": "MAC-1795944783772-103",
+        "kind": "SIGN",
+        "name": "PIT",
+        "points": [
+          [
+            160.0,
+            875.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "PIT",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783774-105": {
+        "id": "MAC-1795944783774-105",
+        "kind": "SIGN",
+        "name": "ROAD_EDGE",
+        "points": [
+          [
+            300.0,
+            875.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "ROAD_EDGE",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783775-107": {
+        "id": "MAC-1795944783775-107",
+        "kind": "SIGN",
+        "name": "ROAD_STAGGER",
+        "points": [
+          [
+            440.0,
+            875.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "ROAD_STAGGER",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783776-109": {
+        "id": "MAC-1795944783776-109",
+        "kind": "SIGN",
+        "name": "PEDESTRIAN",
+        "points": [
+          [
+            580.0,
+            875.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "PEDESTRIAN",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783778-111": {
+        "id": "MAC-1795944783778-111",
+        "kind": "SIGN",
+        "name": "ROAD_STOP",
+        "points": [
+          [
+            720.0,
+            875.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "ROAD_STOP",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783779-113": {
+        "id": "MAC-1795944783779-113",
+        "kind": "SIGN",
+        "name": "SPEED",
+        "points": [
+          [
+            860.0,
+            875.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "SPEED",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783780-115": {
+        "id": "MAC-1795944783780-115",
+        "kind": "SIGN",
+        "name": "CLOSED_RWY",
+        "points": [
+          [
+            20.0,
+            1005.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "CLOSED_RWY",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783781-117": {
+        "id": "MAC-1795944783781-117",
+        "kind": "SIGN",
+        "name": "CLOSED_TWY",
+        "points": [
+          [
+            160.0,
+            1005.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "CLOSED_TWY",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783783-119": {
+        "id": "MAC-1795944783783-119",
+        "kind": "SIGN",
+        "name": "INTERMEDIATE_POINT",
+        "points": [
+          [
+            300.0,
+            1005.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "INTERMEDIATE_POINT",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783784-121": {
+        "id": "MAC-1795944783784-121",
+        "kind": "SIGN",
+        "name": "HELIPAD",
+        "points": [
+          [
+            440.0,
+            1005.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "HELIPAD",
+          "width": 2.0
+        }
+      },
+      "MAC-1795944783785-123": {
+        "id": "MAC-1795944783785-123",
+        "kind": "SIGN",
+        "name": "ROAD_DIVIDER",
+        "points": [
+          [
+            580.0,
+            1005.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 3.0,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "ROAD_DIVIDER",
+          "width": 2.0
+        }
+      }
+    },
+    "magnetic_declination": 0,
+    "name": "Untitled Airport",
+    "units": "m"
+  },
+  "movements": {},
+  "overrides": [],
+  "scenario": {
+    "active_stands": [],
+    "aircraft_length": 40,
+    "aircraft_wingspan": 36,
+    "closed_assets": [],
+    "cockpit_to_nosewheel": null,
+    "date": "1970-01-01",
+    "name": "Day",
+    "night": false,
+    "permitted_movements": [],
+    "rvr": 1000,
+    "show_simulation": false,
+    "wheelbase": null
+  },
+  "version": 1
+}

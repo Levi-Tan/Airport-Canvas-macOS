@@ -275,6 +275,9 @@ final class AirportCanvasView: NSView {
             .foregroundColor: fill,
           ])
         let size = text.size()
+        if let width = item["text_width"] as? Double, size.width > 0, size.height > 0 {
+          c.scaleBy(x: width / size.width, y: number(item["text_height"], number(item["size"], 10)) / size.height)
+        }
         text.draw(at: CGPoint(x: -size.width / 2, y: -size.height / 2))
       default: break
       }
@@ -438,7 +441,7 @@ final class AirportCanvasView: NSView {
         return
       }
       model.draft.append(p)
-      if Tool.all.first(where: { $0.id == model.tool })?.minimum == 1 {
+      if model.drawingMinimum == 1 {
         model.add(points: model.draft)
       }
       needsDisplay = true

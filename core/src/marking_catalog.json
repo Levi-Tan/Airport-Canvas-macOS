@@ -1,0 +1,1220 @@
+[
+  {
+    "id": "RWY_NUMBER",
+    "name": "跑道号码",
+    "group": "跑道标记",
+    "clause": "6.2.2",
+    "mode": "POINT",
+    "shape": "rwy_number",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 9,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": "09"
+    },
+    "fields": [
+      "text",
+      "text_height"
+    ]
+  },
+  {
+    "id": "RWY_CENTER",
+    "name": "跑道中线",
+    "group": "跑道标记",
+    "clause": "6.2.3",
+    "mode": "PATH",
+    "shape": "rwy_center",
+    "defaults": {
+      "line_width": 0.9,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": ""
+    },
+    "fields": [
+      "line_width"
+    ]
+  },
+  {
+    "id": "RWY_CIRCLE",
+    "name": "跑道中心圆",
+    "group": "跑道标记",
+    "clause": "6.2.3(5)",
+    "mode": "POINT",
+    "shape": "circle",
+    "defaults": {
+      "line_width": 0.9,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 22.5,
+      "text": ""
+    },
+    "fields": [
+      "line_width",
+      "width"
+    ]
+  },
+  {
+    "id": "RWY_THRESHOLD",
+    "name": "入口条纹",
+    "group": "跑道标记",
+    "clause": "6.2.4",
+    "mode": "POINT",
+    "shape": "threshold",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 45,
+      "text": ""
+    },
+    "fields": [
+      "width"
+    ]
+  },
+  {
+    "id": "THRESHOLD_BAR",
+    "name": "内移入口横线",
+    "group": "跑道标记",
+    "clause": "6.2.4(4)",
+    "mode": "PATH",
+    "shape": "line",
+    "defaults": {
+      "line_width": 1.8,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": ""
+    },
+    "fields": [
+      "line_width"
+    ]
+  },
+  {
+    "id": "DISPLACED_ARROW",
+    "name": "内移长箭头",
+    "group": "跑道标记",
+    "clause": "6.2.4",
+    "mode": "POINT",
+    "shape": "arrow",
+    "defaults": {
+      "line_width": 1,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 4,
+      "text": ""
+    },
+    "fields": [
+      "width"
+    ]
+  },
+  {
+    "id": "THRESHOLD_HEADS",
+    "name": "临时入口箭头列",
+    "group": "跑道标记",
+    "clause": "6.2.4 表6.2.4-2",
+    "mode": "POINT",
+    "shape": "arrow_heads",
+    "defaults": {
+      "line_width": 1,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 45,
+      "text": ""
+    },
+    "fields": [
+      "width"
+    ]
+  },
+  {
+    "id": "AIMING_POINT",
+    "name": "瞄准点",
+    "group": "跑道标记",
+    "clause": "6.2.5",
+    "mode": "POINT",
+    "shape": "aim",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 45,
+      "text": "",
+      "lda": 2400
+    },
+    "fields": [
+      "lda",
+      "aim_width",
+      "aim_gap",
+      "aim_length"
+    ]
+  },
+  {
+    "id": "TDZ_BASIC",
+    "name": "接地带基本型",
+    "group": "跑道标记",
+    "clause": "6.2.6",
+    "mode": "POINT",
+    "shape": "tdz",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 22.5,
+      "text": "",
+      "coded": false
+    },
+    "fields": [
+      "width"
+    ]
+  },
+  {
+    "id": "TDZ_CODED",
+    "name": "接地带距离编码",
+    "group": "跑道标记",
+    "clause": "6.2.6",
+    "mode": "POINT",
+    "shape": "tdz",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 22.5,
+      "text": "",
+      "coded": true,
+      "bars": 3
+    },
+    "fields": [
+      "width",
+      "bars"
+    ]
+  },
+  {
+    "id": "RWY_EDGE",
+    "name": "跑道边线",
+    "group": "跑道标记",
+    "clause": "6.2.7",
+    "mode": "PATH",
+    "shape": "line",
+    "defaults": {
+      "line_width": 0.9,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": ""
+    },
+    "fields": [
+      "line_width"
+    ]
+  },
+  {
+    "id": "PRETHRESHOLD",
+    "name": "入口前黄色折线",
+    "group": "跑道标记",
+    "clause": "6.2.25",
+    "mode": "POINT",
+    "shape": "chevrons",
+    "defaults": {
+      "line_width": 0.9,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 45,
+      "text": "",
+      "surface_length": 90,
+      "surface_color": "#655e50"
+    },
+    "fields": [
+      "line_width",
+      "width",
+      "surface_length",
+      "surface_color"
+    ]
+  },
+  {
+    "id": "VOR",
+    "name": "VOR校准圆",
+    "group": "跑道标记",
+    "clause": "6.2.26",
+    "mode": "POINT",
+    "shape": "vor",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 6,
+      "text": "",
+      "directional": false
+    },
+    "fields": [
+      "line_width",
+      "width"
+    ]
+  },
+  {
+    "id": "VOR_DIRECTION",
+    "name": "VOR方向校准",
+    "group": "跑道标记",
+    "clause": "6.2.26",
+    "mode": "POINT",
+    "shape": "vor",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 6,
+      "text": "",
+      "directional": true
+    },
+    "fields": [
+      "line_width",
+      "width"
+    ]
+  },
+  {
+    "id": "TWY_CENTER",
+    "name": "滑行中线",
+    "group": "滑行道标记",
+    "clause": "6.2.8",
+    "mode": "PATH",
+    "shape": "line",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": ""
+    },
+    "fields": [
+      "line_width"
+    ]
+  },
+  {
+    "id": "TWY_ENHANCED",
+    "name": "增强型中线",
+    "group": "滑行道标记",
+    "clause": "6.2.8(6)",
+    "mode": "PATH",
+    "shape": "enhanced",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": ""
+    },
+    "fields": [
+      "line_width"
+    ]
+  },
+  {
+    "id": "TURN_PAD_GUIDE",
+    "name": "掉头坪引导线",
+    "group": "滑行道标记",
+    "clause": "6.2.9",
+    "mode": "PATH",
+    "shape": "line",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": ""
+    },
+    "fields": [
+      "line_width"
+    ]
+  },
+  {
+    "id": "HOLD_A",
+    "name": "跑道等待 A型",
+    "group": "滑行道标记",
+    "clause": "6.2.10",
+    "mode": "POINT",
+    "shape": "hold_a",
+    "defaults": {
+      "line_width": 0.3,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 23,
+      "text": "",
+      "background": false
+    },
+    "fields": [
+      "width",
+      "background"
+    ]
+  },
+  {
+    "id": "HOLD_B",
+    "name": "跑道等待 B型",
+    "group": "滑行道标记",
+    "clause": "6.2.10",
+    "mode": "POINT",
+    "shape": "hold_b",
+    "defaults": {
+      "line_width": 0.3,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 23,
+      "text": "",
+      "background": false,
+      "category": "CAT II"
+    },
+    "fields": [
+      "width",
+      "background",
+      "category"
+    ]
+  },
+  {
+    "id": "INTERMEDIATE",
+    "name": "中间等待位置",
+    "group": "滑行道标记",
+    "clause": "6.2.11",
+    "mode": "PATH",
+    "shape": "dash",
+    "defaults": {
+      "line_width": 0.3,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": "",
+      "dash": 0.9,
+      "gap": 0.9
+    },
+    "fields": [
+      "line_width",
+      "dash",
+      "gap"
+    ]
+  },
+  {
+    "id": "MANDATORY",
+    "name": "强制指令文字",
+    "group": "滑行道标记",
+    "clause": "6.2.12",
+    "mode": "POINT",
+    "shape": "red_label",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": "09-27"
+    },
+    "fields": [
+      "background",
+      "text",
+      "text_height",
+      "background"
+    ]
+  },
+  {
+    "id": "NO_ENTRY",
+    "name": "禁止进入",
+    "group": "滑行道标记",
+    "clause": "6.2.12(6) 修订案IV",
+    "mode": "POINT",
+    "shape": "red_label",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": "NO ENTRY"
+    },
+    "fields": [
+      "background",
+      "text",
+      "text_height",
+      "background"
+    ]
+  },
+  {
+    "id": "LOCATION",
+    "name": "位置文字",
+    "group": "滑行道标记",
+    "clause": "6.2.13",
+    "mode": "POINT",
+    "shape": "black_label",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": "A"
+    },
+    "fields": [
+      "background",
+      "text",
+      "text_height",
+      "background"
+    ]
+  },
+  {
+    "id": "DIRECTION",
+    "name": "目的地与方向标识",
+    "group": "滑行道标记",
+    "clause": "6.2.13",
+    "mode": "POINT",
+    "shape": "yellow_label",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": "APRON →"
+    },
+    "fields": [
+      "background",
+      "text",
+      "text_height",
+      "background"
+    ]
+  },
+  {
+    "id": "MAX_SPAN",
+    "name": "最大翼展",
+    "group": "滑行道标记",
+    "clause": "6.2.13(6)",
+    "mode": "POINT",
+    "shape": "black_label",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": "MAX SPAN 36 m"
+    },
+    "fields": [
+      "background",
+      "text",
+      "text_height",
+      "background"
+    ]
+  },
+  {
+    "id": "HP",
+    "name": "滑行位置识别点",
+    "group": "滑行道标记",
+    "clause": "6.2.13(7)",
+    "mode": "POINT",
+    "shape": "black_label",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": "HP 1"
+    },
+    "fields": [
+      "background",
+      "text",
+      "text_height",
+      "background"
+    ]
+  },
+  {
+    "id": "TWY_EDGE",
+    "name": "滑行双边线",
+    "group": "滑行道标记",
+    "clause": "6.2.14",
+    "mode": "PATH",
+    "shape": "double",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 0.15,
+      "width": 18.0,
+      "text": ""
+    },
+    "fields": [
+      "line_width",
+      "spacing"
+    ]
+  },
+  {
+    "id": "TWY_SHOULDER",
+    "name": "滑行道道肩条带",
+    "group": "滑行道标记",
+    "clause": "6.2.15",
+    "mode": "PATH",
+    "shape": "shoulder_bars",
+    "defaults": {
+      "line_width": 0.9,
+      "text_height": 4.0,
+      "spacing": 15,
+      "width": 7.5,
+      "text": ""
+    },
+    "fields": [
+      "line_width",
+      "spacing",
+      "width"
+    ]
+  },
+  {
+    "id": "STAND_NUMBER",
+    "name": "机位编号",
+    "group": "机位与推出",
+    "clause": "6.2.16(4) 图6.2.16-2",
+    "mode": "POINT",
+    "shape": "stand_number",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4,
+      "spacing": 2.0,
+      "width": 5,
+      "text": "101"
+    },
+    "fields": [
+      "text",
+      "text_height"
+    ]
+  },
+  {
+    "id": "LEAD_IN",
+    "name": "机位引入线",
+    "group": "机位与推出",
+    "clause": "6.2.16(5)",
+    "mode": "PATH",
+    "shape": "line",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": ""
+    },
+    "fields": [
+      "line_width"
+    ]
+  },
+  {
+    "id": "TURN_START",
+    "name": "转弯开始线",
+    "group": "机位与推出",
+    "clause": "6.2.16(5)",
+    "mode": "POINT",
+    "shape": "turn_start",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 6,
+      "text": ""
+    },
+    "fields": [
+      "line_width",
+      "width"
+    ]
+  },
+  {
+    "id": "ALIGNMENT",
+    "name": "机位对准线",
+    "group": "机位与推出",
+    "clause": "6.2.16(6)",
+    "mode": "PATH",
+    "shape": "line",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": ""
+    },
+    "fields": [
+      "line_width"
+    ]
+  },
+  {
+    "id": "STAND_STOP",
+    "name": "引导机位停止线",
+    "group": "机位与推出",
+    "clause": "6.2.16(7)",
+    "mode": "POINT",
+    "shape": "stop",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 2,
+      "text": ""
+    },
+    "fields": [
+      "line_width",
+      "width"
+    ]
+  },
+  {
+    "id": "AUX_LEAD",
+    "name": "辅助机位引入线",
+    "group": "机位与推出",
+    "clause": "6.2.16(8)",
+    "mode": "PATH",
+    "shape": "dash",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": "",
+      "dash": 2,
+      "gap": 2
+    },
+    "fields": [
+      "line_width",
+      "dash",
+      "gap"
+    ]
+  },
+  {
+    "id": "ICAO_AUX_LEAD",
+    "name": "ICAO 辅助机位引入线",
+    "group": "机位与推出",
+    "clause": "6.2.16(8)",
+    "mode": "PATH",
+    "shape": "dash",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": "",
+      "dash": 2,
+      "gap": 2
+    },
+    "fields": [
+      "line_width",
+      "dash",
+      "gap"
+    ]
+  },
+  {
+    "id": "LEAD_OUT",
+    "name": "机位引出线",
+    "group": "机位与推出",
+    "clause": "6.2.16(5)",
+    "mode": "PATH",
+    "shape": "line",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": ""
+    },
+    "fields": [
+      "line_width"
+    ]
+  },
+  {
+    "id": "PUSHBACK",
+    "name": "飞机推出线",
+    "group": "机位与推出",
+    "clause": "6.2.16(9)",
+    "mode": "PATH",
+    "shape": "pushback",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": "",
+      "dash": 1,
+      "gap": 1
+    },
+    "fields": [
+      "line_width",
+      "dash",
+      "gap"
+    ]
+  },
+  {
+    "id": "PUSH_WAIT",
+    "name": "推出等待点",
+    "group": "机位与推出",
+    "clause": "图6.2.16-10",
+    "mode": "POINT",
+    "shape": "push_wait",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 1,
+      "text": ""
+    },
+    "fields": [
+      "line_width",
+      "width"
+    ]
+  },
+  {
+    "id": "STAND_SAFETY",
+    "name": "机位安全线",
+    "group": "机坪安全与设备",
+    "clause": "6.2.18",
+    "mode": "PATH",
+    "shape": "safety",
+    "defaults": {
+      "line_width": 0.1,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": ""
+    },
+    "fields": [
+      "line_width"
+    ]
+  },
+  {
+    "id": "SAFETY_OVERLAP",
+    "name": "安全线交叉区域",
+    "group": "机坪安全与设备",
+    "clause": "6.2.18(5)",
+    "mode": "AREA",
+    "shape": "red_hatch",
+    "defaults": {
+      "line_width": 0.1,
+      "text_height": 4.0,
+      "spacing": 2,
+      "width": 18.0,
+      "text": ""
+    },
+    "fields": [
+      "line_width",
+      "spacing",
+      "text",
+      "text_height",
+      "hatch_angle",
+      "hatch_phase"
+    ]
+  },
+  {
+    "id": "WINGTIP",
+    "name": "翼尖净距双线",
+    "group": "机坪安全与设备",
+    "clause": "6.2.19",
+    "mode": "PATH",
+    "shape": "wingtip",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 0.1,
+      "width": 18.0,
+      "text": ""
+    },
+    "fields": [
+      "line_width",
+      "spacing"
+    ]
+  },
+  {
+    "id": "CHOCKS",
+    "name": "轮挡放置区",
+    "group": "机坪安全与设备",
+    "clause": "6.2.20(2)",
+    "mode": "POINT",
+    "shape": "chocks",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 0.5,
+      "spacing": 2.0,
+      "width": 1,
+      "text": "轮挡"
+    },
+    "fields": [
+      "text",
+      "text_height",
+      "width"
+    ]
+  },
+  {
+    "id": "WORK_WAIT",
+    "name": "常规作业等待区",
+    "group": "机坪安全与设备",
+    "clause": "6.2.20(3)",
+    "mode": "AREA",
+    "shape": "white_hatch",
+    "defaults": {
+      "line_width": 0.1,
+      "text_height": 4.0,
+      "spacing": 2,
+      "width": 18.0,
+      "text": ""
+    },
+    "fields": [
+      "line_width",
+      "spacing",
+      "text",
+      "text_height",
+      "hatch_angle",
+      "hatch_phase"
+    ]
+  },
+  {
+    "id": "TEMP_WAIT",
+    "name": "临时作业等待区",
+    "group": "机坪安全与设备",
+    "clause": "6.2.20(3)",
+    "mode": "AREA",
+    "shape": "temp_wait",
+    "defaults": {
+      "line_width": 0.1,
+      "text_height": 1,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": "临时作业等待区"
+    },
+    "fields": [
+      "line_width",
+      "text",
+      "text_height"
+    ]
+  },
+  {
+    "id": "BRIDGE_AREA",
+    "name": "廊桥活动区",
+    "group": "机坪安全与设备",
+    "clause": "6.2.20(4)",
+    "mode": "AREA",
+    "shape": "red_hatch",
+    "defaults": {
+      "line_width": 0.1,
+      "text_height": 4.0,
+      "spacing": 2,
+      "width": 18.0,
+      "text": ""
+    },
+    "fields": [
+      "line_width",
+      "spacing",
+      "text",
+      "text_height",
+      "hatch_angle",
+      "hatch_phase"
+    ]
+  },
+  {
+    "id": "BRIDGE_HOME",
+    "name": "廊桥回位圆",
+    "group": "机坪安全与设备",
+    "clause": "6.2.20(4)",
+    "mode": "POINT",
+    "shape": "bridge_home",
+    "defaults": {
+      "line_width": 0.1,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 3,
+      "text": ""
+    },
+    "fields": [
+      "line_width",
+      "width"
+    ]
+  },
+  {
+    "id": "EQUIPMENT_ZONE",
+    "name": "设备摆放区",
+    "group": "机坪安全与设备",
+    "clause": "6.2.20(5)",
+    "mode": "AREA",
+    "shape": "white_area",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 0.8,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": "设备区"
+    },
+    "fields": [
+      "line_width",
+      "text",
+      "text_height"
+    ]
+  },
+  {
+    "id": "VEHICLE_PARK",
+    "name": "特种车辆停车位",
+    "group": "机坪安全与设备",
+    "clause": "6.2.20(6)",
+    "mode": "AREA",
+    "shape": "white_area",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 0.8,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": "车辆"
+    },
+    "fields": [
+      "line_width",
+      "text",
+      "text_height"
+    ]
+  },
+  {
+    "id": "PALLETS",
+    "name": "集装箱托盘摆放区",
+    "group": "机坪安全与设备",
+    "clause": "6.2.20(7)",
+    "mode": "AREA",
+    "shape": "pallets",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2,
+      "width": 18.0,
+      "text": ""
+    },
+    "fields": [
+      "line_width",
+      "spacing",
+      "text",
+      "text_height",
+      "hatch_angle",
+      "hatch_phase"
+    ]
+  },
+  {
+    "id": "TRANSFER",
+    "name": "车辆中转区",
+    "group": "机坪安全与设备",
+    "clause": "6.2.20(8)",
+    "mode": "AREA",
+    "shape": "white_area",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 0.8,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": "车辆中转区"
+    },
+    "fields": [
+      "line_width",
+      "text",
+      "text_height"
+    ]
+  },
+  {
+    "id": "PIT",
+    "name": "其他桩井",
+    "group": "机坪安全与设备",
+    "clause": "6.2.22",
+    "mode": "POINT",
+    "shape": "pit",
+    "defaults": {
+      "line_width": 0.2,
+      "text_height": 0.2,
+      "spacing": 2.0,
+      "width": 1,
+      "text": "J1"
+    },
+    "fields": [
+      "line_width",
+      "text",
+      "text_height",
+      "width"
+    ]
+  },
+  {
+    "id": "ROAD_EDGE",
+    "name": "服务车道边线",
+    "group": "道路与限制使用",
+    "clause": "6.2.23",
+    "mode": "PATH",
+    "shape": "road_edge",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": ""
+    },
+    "fields": [
+      "line_width"
+    ]
+  },
+  {
+    "id": "ROAD_STAGGER",
+    "name": "穿越滑行道交错线",
+    "group": "道路与限制使用",
+    "clause": "6.2.23(3)",
+    "mode": "PATH",
+    "shape": "stagger",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 18.0,
+      "text": "",
+      "dash": 0.75,
+      "gap": 0.75
+    },
+    "fields": [
+      "line_width",
+      "dash",
+      "gap"
+    ]
+  },
+  {
+    "id": "PEDESTRIAN",
+    "name": "行人步道",
+    "group": "道路与限制使用",
+    "clause": "6.2.21",
+    "mode": "POINT",
+    "shape": "zebra",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4.0,
+      "spacing": 0.6,
+      "width": 3,
+      "text": ""
+    },
+    "fields": [
+      "crossing_depth14",
+      "spacing",
+      "stripe_width14",
+      "width",
+      "crossing_skew13"
+    ]
+  },
+  {
+    "id": "ROAD_STOP",
+    "name": "道路等待停止线",
+    "group": "道路与限制使用",
+    "clause": "6.2.23(2)",
+    "mode": "POINT",
+    "shape": "road_stop",
+    "defaults": {
+      "line_width": 0.3,
+      "text_height": 2.5,
+      "spacing": 2.0,
+      "width": 6,
+      "text": "停",
+      "red_background": true
+    },
+    "fields": [
+      "line_width",
+      "width",
+      "red_background"
+    ]
+  },
+  {
+    "id": "SPEED",
+    "name": "道路限速",
+    "group": "道路与限制使用",
+    "clause": "6.2.23(4)",
+    "mode": "POINT",
+    "shape": "speed",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 1,
+      "spacing": 2.0,
+      "width": 1.5,
+      "text": "25"
+    },
+    "fields": [
+      "line_width",
+      "text",
+      "text_height",
+      "width"
+    ]
+  },
+  {
+    "id": "CLOSED_RWY",
+    "name": "跑道关闭 X",
+    "group": "道路与限制使用",
+    "clause": "6.2.24",
+    "mode": "POINT",
+    "shape": "closed_rwy",
+    "defaults": {
+      "line_width": 1.8,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 14.5,
+      "text": ""
+    },
+    "fields": [
+      "line_width",
+      "width"
+    ]
+  },
+  {
+    "id": "CLOSED_TWY",
+    "name": "滑行道关闭 X",
+    "group": "道路与限制使用",
+    "clause": "6.2.24",
+    "mode": "POINT",
+    "shape": "closed_twy",
+    "defaults": {
+      "line_width": 1.5,
+      "text_height": 4.0,
+      "spacing": 2.0,
+      "width": 9,
+      "text": ""
+    },
+    "fields": [
+      "line_width",
+      "width"
+    ]
+  },
+  {
+    "id": "INTERMEDIATE_POINT",
+    "name": "中间等待位置点",
+    "group": "滑行道标记",
+    "clause": "6.2.11",
+    "mode": "POINT",
+    "shape": "intermediate_point",
+    "defaults": {
+      "width": 23,
+      "line_width": 0.3,
+      "dash": 0.9,
+      "gap": 0.9
+    },
+    "fields": [
+      "width",
+      "line_width"
+    ]
+  },
+  {
+    "id": "HELIPAD",
+    "name": "直升机坪",
+    "group": "机坪安全与设备",
+    "clause": "项目绘图",
+    "mode": "POINT",
+    "shape": "helipad",
+    "defaults": {
+      "width": 24,
+      "line_width": 0.3,
+      "text_height": 4
+    },
+    "fields": [
+      "width",
+      "line_width",
+      "text_height"
+    ]
+  },
+  {
+    "id": "ROAD_DIVIDER",
+    "name": "车道分界线",
+    "group": "道路与限制使用",
+    "clause": "6.2.23",
+    "mode": "PATH",
+    "shape": "dash",
+    "defaults": {
+      "color": "#ffffff",
+      "line_width": 0.15,
+      "dash": 3,
+      "gap": 3
+    },
+    "fields": [
+      "line_width",
+      "dash",
+      "gap",
+      "dash",
+      "gap"
+    ]
+  }
+]
