@@ -1,7 +1,10 @@
 import AppKit
-import ImageIO
+
 // SPDX-License-Identifier: GPL-3.0-only
+import ImageIO
+
 import SwiftUI
+
 import UniformTypeIdentifiers
 
 struct CanvasHost: NSViewRepresentable {
@@ -13,7 +16,6 @@ struct CanvasHost: NSViewRepresentable {
   }
   func updateNSView(_ v: AirportCanvasView, context: Context) { v.synchronize() }
 }
-
 final class AirportCanvasView: NSView {
   let model: AirportModel
   var scale: CGFloat = 0.22
@@ -26,6 +28,7 @@ final class AirportCanvasView: NSView {
   var panning = false
   var spaceDown = false
   var nodeIndex: Int?
+  var handleKey: String?
   var originals: [String: JSON] = [:]
   var dragDelta = CGPoint.zero
   var didDrag = false
@@ -93,6 +96,7 @@ final class AirportCanvasView: NSView {
     var best = q
     var distance: CGFloat = 10 / scale
     for a in model.assets.values {
+      if let id = a["id"] as? String, originals[id] != nil { continue }
       for p in points(a["points"]) {
         let d = hypot(p.x - q.x, p.y - q.y)
         if d < distance {
@@ -102,6 +106,11 @@ final class AirportCanvasView: NSView {
       }
     }
     if distance < 10 / scale { return best }
+    if let axis = model.axis(at: q, tolerance: 10 / scale, exclude: Array(originals.keys)),
+      let value = axis["point"]
+    {
+      return point(value)
+    }
     let step = max(0.01, model.snapStep)
     return CGPoint(x: (q.x / step).rounded() * step, y: (q.y / step).rounded() * step)
   }
@@ -186,17 +195,21 @@ final class AirportCanvasView: NSView {
       ])
   }
   func drawBitmaps(_ c: CGContext) {
-    for layer in model.document["bitmap_layers"] as? [JSON] ?? [] {
+    for layer in model.bitmapLayers {
       guard layer["hidden"] as? Bool != true, let data = layer["data"] as? String else { continue }
       let id = layer["id"] as? String ?? data.prefix(40).description
       let image = cachedBitmaps[id] ?? Data(base64Encoded: data).flatMap { NSImage(data: $0) }
       guard let image else { continue }
       cachedBitmaps[id] = image
-      let rect = NSRect(
-        x: number(layer["x"]), y: number(layer["y"]), width: number(layer["width"], 1000),
-        height: number(layer["height"], 1000))
+      let width = number(layer["width"], 1000)
+      let height = number(layer["height"], 1000)
+      c.saveGState()
+      c.translateBy(x: number(layer["x"]) + width / 2, y: number(layer["y"]) + height / 2)
+      c.rotate(by: number(layer["rotation"]) * .pi / 180)
+      let rect = NSRect(x: -width / 2, y: -height / 2, width: width, height: height)
       image.draw(
         in: rect, from: .zero, operation: .sourceOver, fraction: number(layer["opacity"], 0.5))
+      c.restoreGState()
     }
   }
   func renderItems(_ c: CGContext, scene: JSON, animation: Bool = false) {
@@ -217,6 +230,20 @@ final class AirportCanvasView: NSView {
       c.setLineDash(phase: 0, lengths: (item["dash"] as? [Double] ?? []).map { CGFloat($0) })
       switch type {
       case "path", "polygon":
+        if let rings = item["rings"] as? [[[Double]]] {
+          c.beginPath()
+          for ring in rings {
+            let ps = points(ring)
+            if let first = ps.first {
+              c.move(to: first)
+              for p in ps.dropFirst() { c.addLine(to: p) }
+              c.closePath()
+            }
+          }
+          c.drawPath(using: .eoFillStroke)
+          c.restoreGState()
+          continue
+        }
         let ps = points(item["points"])
         if let first = ps.first {
           c.beginPath()
@@ -259,7 +286,8 @@ final class AirportCanvasView: NSView {
       guard let a = model.assets[id] else { continue }
       var ps = points(a["points"])
       if originals[id] != nil && didDrag {
-        if let index = nodeIndex, index < ps.count {
+        if handleKey != nil {
+        } else if let index = nodeIndex, index < ps.count {
           ps[index] = mouseWorld
         } else {
           ps = ps.map { CGPoint(x: $0.x + dragDelta.x, y: $0.y + dragDelta.y) }
@@ -281,6 +309,23 @@ final class AirportCanvasView: NSView {
       c.stroke(rect)
       c.setLineDash(phase: 0, lengths: [])
       if model.tool == "nodes" {
+        if let nodes = a["curve_nodes"] as? [JSON] {
+          for (i, node) in nodes.enumerated() {
+            let p = point(node["p"] ?? [0, 0])
+            for key in ["incoming", "outgoing"] {
+              var q = point(node[key] ?? [p.x, p.y])
+              if i == nodeIndex && handleKey == key && didDrag { q = mouseWorld }
+              if hypot(q.x - p.x, q.y - p.y) > 2 / scale {
+                c.move(to: p)
+                c.addLine(to: q)
+                c.strokePath()
+                let r = 3 / scale
+                c.fillEllipse(in: CGRect(x: q.x - r, y: q.y - r, width: r * 2, height: r * 2))
+                c.strokeEllipse(in: CGRect(x: q.x - r, y: q.y - r, width: r * 2, height: r * 2))
+              }
+            }
+          }
+        }
         for p in ps {
           let r = 4 / scale
           c.fillEllipse(in: CGRect(x: p.x - r, y: p.y - r, width: r * 2, height: r * 2))
@@ -305,10 +350,21 @@ final class AirportCanvasView: NSView {
       let ps = points(i["points"])
       if type == "polygon", let first = ps.first {
         let path = CGMutablePath()
-        path.move(to: first)
-        for q in ps.dropFirst() { path.addLine(to: q) }
-        path.closeSubpath()
-        if path.contains(p) { return id }
+        if let rings = i["rings"] as? [[[Double]]] {
+          for ring in rings {
+            let ps = points(ring)
+            if let first = ps.first {
+              path.move(to: first)
+              for q in ps.dropFirst() { path.addLine(to: q) }
+              path.closeSubpath()
+            }
+          }
+        } else {
+          path.move(to: first)
+          for q in ps.dropFirst() { path.addLine(to: q) }
+          path.closeSubpath()
+        }
+        if path.contains(p, using: .evenOdd) { return id }
       }
       if type == "path" {
         let tolerance = max(6 / scale, number(i["width"]) / 2)
@@ -336,9 +392,40 @@ final class AirportCanvasView: NSView {
     startWorld = raw
     didDrag = false
     nodeIndex = nil
+    handleKey = nil
     dragDelta = .zero
     if spaceDown || e.modifierFlags.contains(.option) {
       panning = true
+      return
+    }
+    if model.tool == "bind" {
+      if let child = model.bindingChild, let axis = model.axis(at: raw, tolerance: 15 / scale),
+        let id = axis["id"] as? String
+      {
+        model.edit(["op": "bind", "id": child, "parent": id])
+        model.tool = "select"
+        model.bindingChild = nil
+      }
+      return
+    }
+    if model.tool == "connect" {
+      guard let axis = model.axis(at: raw, tolerance: 15 / scale), let id = axis["id"] as? String,
+        let value = axis["point"]
+      else { return }
+      let p = point(value)
+      if let start = model.connectionStart {
+        model.edit([
+          "op": "connect", "from": start.id, "to": id,
+          "from_point": [start.point.x, start.point.y], "to_point": [p.x, p.y],
+        ])
+        model.connectionStart = nil
+        model.draft = []
+      } else {
+        model.connectionStart = (id, p)
+        model.draft = [p]
+        model.status = L("点击目标路线中线以建立连接")
+      }
+      needsDisplay = true
       return
     }
     if model.tool != "select" && model.tool != "nodes" {
@@ -358,6 +445,22 @@ final class AirportCanvasView: NSView {
       return
     }
     if model.tool == "nodes", let id = model.selection.first, let a = model.assets[id] {
+      if let nodes = a["curve_nodes"] as? [JSON] {
+        for (i, node) in nodes.enumerated() {
+          let p = point(node["p"] ?? [0, 0])
+          for key in ["incoming", "outgoing"] {
+            let q = point(node[key] ?? [p.x, p.y])
+            if hypot(q.x - p.x, q.y - p.y) > 3 / scale
+              && hypot(q.x - raw.x, q.y - raw.y) < 8 / scale
+            {
+              nodeIndex = i
+              handleKey = key
+              originals = [id: a]
+              return
+            }
+          }
+        }
+      }
       let ps = points(a["points"])
       if let i = ps.indices.first(where: { hypot(ps[$0].x - raw.x, ps[$0].y - raw.y) < 9 / scale })
       {
@@ -374,8 +477,17 @@ final class AirportCanvasView: NSView {
           model.selection.insert(id)
         }
       } else if !model.selection.contains(id) {
-        model.selection = [id]
+        if let a = model.assets[id], let props = a["props"] as? JSON,
+          let group = props["apron_boolean_group20_18"] as? String,
+          let groups = model.document["groups"] as? [String: JSON],
+          let members = groups[group]?["members"] as? [String]
+        {
+          model.selection = Set(members)
+        } else {
+          model.selection = [id]
+        }
       }
+      model.primary = id
       originals = Dictionary(
         uniqueKeysWithValues: model.selection.compactMap { id in model.assets[id].map { (id, $0) } }
       )
@@ -412,15 +524,42 @@ final class AirportCanvasView: NSView {
       originals = [:]
       didDrag = false
       nodeIndex = nil
+      handleKey = nil
       needsDisplay = true
     }
     guard didDrag, !panning else { return }
-    for (id, var a) in originals {
+    var changed: [JSON] = []
+    for (_, var a) in originals {
       var ps = points(a["points"])
       if let i = nodeIndex, i < ps.count {
-        ps[i] = mouseWorld
-        a.removeValue(forKey: "curve_nodes")
-        a.removeValue(forKey: "design_vertices")
+        if var nodes = a["curve_nodes"] as? [JSON], i < nodes.count {
+          if let key = handleKey {
+            nodes[i][key] = [mouseWorld.x, mouseWorld.y]
+            if nodes[i]["smooth"] as? Bool == true {
+              let p = point(nodes[i]["p"] ?? [0, 0])
+              let opposite = key == "incoming" ? "outgoing" : "incoming"
+              let old = point(nodes[i][opposite] ?? [p.x, p.y])
+              let length = hypot(old.x - p.x, old.y - p.y)
+              let d = max(0.001, hypot(mouseWorld.x - p.x, mouseWorld.y - p.y))
+              nodes[i][opposite] = [
+                p.x - (mouseWorld.x - p.x) * length / d, p.y - (mouseWorld.y - p.y) * length / d,
+              ]
+            }
+          } else {
+            let dx = mouseWorld.x - ps[i].x
+            let dy = mouseWorld.y - ps[i].y
+            ps[i] = mouseWorld
+            for key in ["p", "incoming", "outgoing"] {
+              let p = point(nodes[i][key] ?? [0, 0])
+              nodes[i][key] = [p.x + dx, p.y + dy]
+            }
+            a.removeValue(forKey: "design_vertices")
+          }
+          a["curve_nodes"] = nodes
+        } else {
+          ps[i] = mouseWorld
+          a.removeValue(forKey: "design_vertices")
+        }
       } else {
         ps = ps.map { CGPoint(x: $0.x + dragDelta.x, y: $0.y + dragDelta.y) }
         if var nodes = a["curve_nodes"] as? [JSON] {
@@ -440,11 +579,13 @@ final class AirportCanvasView: NSView {
         }
       }
       a["points"] = pairs(ps)
-      model.edit(["op": "replace_asset", "id": id, "asset": a])
+      changed.append(a)
     }
+    model.edit(["op": "apply_assets", "assets": changed])
   }
   override func otherMouseDown(with e: NSEvent) {
     startView = convert(e.locationInWindow, from: nil)
+    startWorld = world(startView!)
     panning = true
   }
   override func otherMouseDragged(with e: NSEvent) { mouseDragged(with: e) }
@@ -453,6 +594,13 @@ final class AirportCanvasView: NSView {
     startView = nil
   }
   override func rightMouseDown(with e: NSEvent) {
+    if model.tool == "connect" || model.tool == "bind" {
+      model.connectionStart = nil
+      model.bindingChild = nil
+      model.draft = []
+      model.tool = "select"
+      return
+    }
     if model.draft.isEmpty, !model.selection.isEmpty {
       contextWorld = world(convert(e.locationInWindow, from: nil))
       let menu = NSMenu()

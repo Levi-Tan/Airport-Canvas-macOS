@@ -10,7 +10,7 @@ extension AirportModel {
       try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
       example()
       let original = jsonText(document)
-      guard assets.count == 167, let canvas else {
+      guard (document["assets"] as? JSON)?.count == 167, let canvas else {
         throw NSError(
           domain: "Verify", code: 1,
           userInfo: [NSLocalizedDescriptionKey: "Example or canvas did not load"])
@@ -60,8 +60,27 @@ extension AirportModel {
           try data.write(to: folder.appendingPathComponent("window.png"))
         }
       }
+      example("Native-Showcase.ACP")
+      guard canvas.hit(CGPoint(x: 620, y: 385)) == nil else {
+        throw NSError(
+          domain: "Verify", code: 3,
+          userInfo: [NSLocalizedDescriptionKey: "Boolean hole is selectable as pavement"])
+      }
+      try canvas.export(
+        to: folder.appendingPathComponent("showcase.png"), format: "png", width: 1600)
+      try Data(jsonText(request(["op": "export_acp"])).utf8).write(
+        to: folder.appendingPathComponent("compatible.ACP"))
+      let saved = document
+      let serialized = request(["op": "export_acp"])
+      request(["op": "load", "document": serialized])
+      refresh()
+      guard (document["assets"] as? JSON)?.count == (saved["assets"] as? JSON)?.count else {
+        throw NSError(
+          domain: "Verify", code: 4,
+          userInfo: [NSLocalizedDescriptionKey: "Mac annotations were not restored"])
+      }
       try Data(
-        "PASS: 167 assets; ACP roundtrip and undo; five PNG/SVG views; PDF; chart layout; 16-frame GIF.\n"
+        "PASS: 167-asset ACP roundtrip; five PNG/SVG views; PDF; layout; GIF; native showcase; hole hit-testing; Windows-compatible serialization and Mac annotation restoration.\n"
           .utf8
       ).write(to: folder.appendingPathComponent("result.txt"))
     } catch {

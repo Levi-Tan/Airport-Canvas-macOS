@@ -1,8 +1,12 @@
 import AirportCore
+
 import AppKit
-import ImageIO
+
 // SPDX-License-Identifier: GPL-3.0-only
+import ImageIO
+
 import SwiftUI
+
 import UniformTypeIdentifiers
 
 typealias JSON = [String: Any]
@@ -30,7 +34,6 @@ extension NSColor {
       blue: Double(n & 255) / 255, alpha: hex == "none" ? 0 : 1)
   }
 }
-
 enum ViewMode: String, CaseIterable, Identifiable {
   case edit, signs, taxiways, lighting, chart
   var id: String { rawValue }
@@ -65,6 +68,8 @@ struct Tool: Identifiable {
   static let all: [Tool] = [
     .init(id: "select", title: "选择 / 移动", symbol: "cursorarrow", group: "编辑"),
     .init(id: "nodes", title: "编辑节点", symbol: "point.3.connected.trianglepath.dotted", group: "编辑"),
+    .init(
+      id: "connect", title: "连接路线", symbol: "point.2.connected.trianglepath.dotted", group: "编辑"),
     .init(id: "RUNWAY", title: "跑道", symbol: "airplane", group: "道面"),
     .init(id: "STOPWAY", title: "停止道", symbol: "rectangle.dashed", group: "道面"),
     .init(
@@ -85,7 +90,6 @@ struct Tool: Identifiable {
     .init(id: "HOTSPOT", title: "热点", symbol: "exclamationmark.circle", group: "航图"),
   ]
 }
-
 final class AirportModel: ObservableObject {
   let engine: UnsafeMutableRawPointer
   @Published var document: JSON = [:]
@@ -122,9 +126,22 @@ final class AirportModel: ObservableObject {
   @Published var cursor = CGPoint.zero
   @Published var zoom = 1.0
   @Published var draft: [CGPoint] = []
+  @Published var connectionStart: (id: String, point: CGPoint)?
+  @Published var bindingChild: String?
+  @Published var primary: String?
   var clipboard: [JSON] = []
   weak var canvas: AirportCanvasView?
-  var assets: [String: JSON] { document["assets"] as? [String: JSON] ?? [:] }
+  var assets: [String: JSON] {
+    var result = document["assets"] as? [String: JSON] ?? [:]
+    for (id, var a) in result {
+      if let nodes = a["curve_nodes"] as? [JSON], nodes.count > 1 {
+        a["points"] = nodes.map { $0["p"] ?? [0, 0] }
+        result[id] = a
+      }
+    }
+    for (id, a) in scene["connections"] as? [String: JSON] ?? [:] { result[id] = a }
+    return result
+  }
   var sortedAssets: [JSON] {
     assets.values.filter {
       search.isEmpty
@@ -132,11 +149,47 @@ final class AirportModel: ObservableObject {
           .localizedCaseInsensitiveContains(search)
     }.sorted { ($0["name"] as? String ?? "") < ($1["name"] as? String ?? "") }
   }
-  var selected: JSON? { selection.first.flatMap { assets[$0] } }
+  var selected: JSON? {
+    (primary.flatMap { selection.contains($0) ? $0 : nil } ?? selection.sorted().first).flatMap {
+      assets[$0]
+    }
+  }
   var meta: JSON { document["meta"] as? JSON ?? [:] }
+  var bitmapLayers: [JSON] { scene["bitmaps"] as? [JSON] ?? [] }
+  static func today() -> String {
+    let f = DateFormatter()
+    f.locale = Locale(identifier: "en_US_POSIX")
+    f.dateFormat = "yyyy-MM-dd"
+    return f.string(from: Date())
+  }
+  func projectForSaving() -> JSON {
+    var output = request(["op": "export_acp"]) as? JSON ?? document
+    if let legacy = document["bitmap_layers"] as? [JSON] {
+      var records: JSON = [:]
+      for row in legacy {
+        guard let encoded = row["data"] as? String, let data = Data(base64Encoded: encoded),
+          let bitmap = NSBitmapImageRep(data: data),
+          let png = bitmap.representation(using: .png, properties: [:])
+        else { continue }
+        let width = number(row["width"], 1000)
+        let height = number(row["height"], 1000)
+        let id = row["id"] as? String ?? UUID().uuidString
+        records[id] = [
+          "name": row["name"] as? String ?? "Background", "png": png.base64EncodedString(),
+          "width": bitmap.pixelsWide, "height": bitmap.pixelsHigh,
+          "scale": width / Double(bitmap.pixelsWide), "x": number(row["x"]) + width / 2,
+          "y": number(row["y"]) + height / 2, "rotation": number(row["rotation"]),
+          "opacity": number(row["opacity"], 0.5), "locked": false,
+        ]
+      }
+      output["bitmap_layers"] = records
+    }
+    return output
+  }
   var title: String { url?.lastPathComponent ?? (meta["name"] as? String ?? "Untitled Airport") }
   init() {
     engine = ac_new()!
+    request(["op": "new", "date": Self.today()])
     refresh()
   }
   deinit { ac_free(engine) }
@@ -151,15 +204,16 @@ final class AirportModel: ObservableObject {
   }
   func refresh() {
     document = request(["op": "document"]) as? JSON ?? [:]
-    selection = selection.filter { assets[$0] != nil }
     refreshScene()
+    selection = selection.filter { assets[$0] != nil }
   }
   func refreshScene() {
     scene =
       request(["op": "render", "mode": mode.rawValue, "hidden": Array(hidden)]) as? JSON ?? [:]
   }
   func edit(_ command: JSON) {
-    request(command)
+    let result = request(command) as? JSON ?? [:]
+    if result["error"] != nil { return }
     dirty = true
     refresh()
   }
@@ -167,7 +221,25 @@ final class AirportModel: ObservableObject {
     for id in selection { edit(["op": "update", "id": id, "props": props]) }
   }
   func updateName(_ name: String) {
-    if let id = selection.first { edit(["op": "update", "id": id, "name": name]) }
+    if let id = selected?["id"] as? String { edit(["op": "update", "id": id, "name": name]) }
+  }
+  func axis(at p: CGPoint, tolerance: Double, exclude: [String] = []) -> JSON? {
+    request(["op": "snap_axis", "point": [p.x, p.y], "tolerance": tolerance, "exclude": exclude])
+      as? JSON
+  }
+  func boolean(_ operation: String) {
+    let ids = selection.sorted()
+    guard ids.count > 1 else { return }
+    let first = (primary.flatMap { selection.contains($0) ? $0 : nil }) ?? ids[0]
+    edit(["op": "boolean", "operation": operation, "ids": [first] + ids.filter { $0 != first }])
+    selection = [first]
+    primary = first
+  }
+  func beginBinding() {
+    guard let id = selected?["id"] as? String else { return }
+    bindingChild = id
+    tool = "bind"
+    status = L("点击来源跑道或滑行道中线")
   }
   func setMeta(_ value: JSON) { edit(["op": "meta", "value": value]) }
   func undo() {
@@ -199,7 +271,7 @@ final class AirportModel: ObservableObject {
   }
   func newDocument() {
     confirmDiscard {
-      self.request(["op": "new"])
+      self.request(["op": "new", "date": Self.today()])
       self.url = nil
       self.selection = []
       self.draft = []
@@ -228,11 +300,11 @@ final class AirportModel: ObservableObject {
       status = "已打开 \(u.lastPathComponent)"
     } catch { self.error = error.localizedDescription }
   }
-  func example() {
+  func example(_ name: String = "ZSQD.ACP") {
     let paths = [
-      Bundle.main.resourceURL?.appendingPathComponent("ZSQD.ACP"),
+      Bundle.main.resourceURL?.appendingPathComponent(name),
       URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent(
-        "Examples/ZSQD.ACP"),
+        "Examples/\(name)"),
     ]
     if let u = paths.compactMap({ $0 }).first(where: {
       FileManager.default.fileExists(atPath: $0.path)
@@ -255,7 +327,7 @@ final class AirportModel: ObservableObject {
     }
     guard let target else { return false }
     do {
-      try Data(jsonText(document).utf8).write(to: target, options: .atomic)
+      try Data(jsonText(projectForSaving()).utf8).write(to: target, options: .atomic)
       url = target
       dirty = false
       status = "已保存 \(target.lastPathComponent)"
@@ -296,26 +368,10 @@ final class AirportModel: ObservableObject {
     {
       clipboard = a
     }
-    selection = []
-    for a in clipboard {
-      let p = points(a["points"]).map { CGPoint(x: $0.x + 20, y: $0.y - 20) }
-      let r =
-        request([
-          "op": "add", "kind": a["kind"] ?? "TAXIWAY", "name": a["name"] ?? "Copy",
-          "points": pairs(p), "props": a["props"] ?? [:],
-        ]) as? JSON ?? [:]
-      if let id = r["id"] as? String {
-        var clone = a
-        clone["id"] = id
-        clone["points"] = pairs(p)
-        clone.removeValue(forKey: "curve_nodes")
-        clone.removeValue(forKey: "design_vertices")
-        request(["op": "replace_asset", "id": id, "asset": clone])
-        selection.insert(id)
-      }
-    }
-    dirty = true
-    refresh()
+    let previous = Set(assets.keys)
+    edit(["op": "paste", "assets": clipboard, "dx": 20.0, "dy": -20.0])
+    selection = Set(assets.keys).subtracting(previous)
+    primary = selection.sorted().first
   }
   func duplicate() {
     copy()
@@ -333,6 +389,7 @@ final class AirportModel: ObservableObject {
       let y = (p.y - center.y) * scale
       return CGPoint(x: center.x + x * cos(a) - y * sin(a), y: center.y + x * sin(a) + y * cos(a))
     }
+    var changed: [JSON] = []
     for id in selection {
       guard var asset = assets[id] else { continue }
       asset["points"] = pairs(points(asset["points"]).map(transform))
@@ -347,13 +404,14 @@ final class AirportModel: ObservableObject {
         }
         asset["curve_nodes"] = nodes
       }
-      edit(["op": "replace_asset", "id": id, "asset": asset])
+      changed.append(asset)
     }
+    edit(["op": "apply_assets", "assets": changed])
   }
   func importBitmap() {
     let p = NSOpenPanel()
     p.allowedContentTypes = [.png, .jpeg, .tiff, .bmp]
-    guard p.runModal() == .OK, let u = p.url, let image = NSImage(contentsOf: u),
+    guard p.runModal() == .OK, let u = p.url,
       let data = try? Data(contentsOf: u)
     else { return }
     let alert = NSAlert()
@@ -367,12 +425,20 @@ final class AirportModel: ObservableObject {
     guard alert.runModal() == .alertFirstButtonReturn, let width = Double(field.stringValue),
       width > 0
     else { return }
+    guard let bitmap = NSBitmapImageRep(data: data),
+      let encoded = bitmap.representation(using: .png, properties: [:])
+    else { return }
+    if document["bitmap_layers"] is [JSON] {
+      edit(["op": "set_bitmaps", "value": projectForSaving()["bitmap_layers"] ?? [:]])
+    }
     edit([
       "op": "bitmap",
       "value": [
-        "id": UUID().uuidString, "name": u.lastPathComponent, "data": data.base64EncodedString(),
-        "x": -width / 2, "y": -width * image.size.height / image.size.width / 2, "width": width,
-        "height": width * image.size.height / image.size.width, "opacity": 0.5,
+        "id": "bitmap-" + UUID().uuidString, "name": u.lastPathComponent,
+        "png": encoded.base64EncodedString(),
+        "x": 0.0, "y": 0.0, "width": bitmap.pixelsWide, "height": bitmap.pixelsHigh,
+        "scale": width / Double(bitmap.pixelsWide), "rotation": 0.0, "opacity": 0.5,
+        "locked": false,
       ],
     ])
     fitToken += 1

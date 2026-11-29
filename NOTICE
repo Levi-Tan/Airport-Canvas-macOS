@@ -4,6 +4,8 @@ SPDX-License-Identifier: GPL-3.0-only
 
 This is an independent macOS reimplementation based on the project format,
 feature design, documentation and example from Airport Canvas.
+Stand geometry in core/src/stands.rs is adapted from the upstream
+stand_layout9.py, stand11.py and stand12.py modules under GPL-3.0-only.
 
 Upstream: https://github.com/RXLX-CHINA/Airport-Canvas
 Upstream author: 刃下狼血 / RXLX-CHINA
@@ -15,8 +17,8 @@ Examples/ZSQD.ACP and reference/UPSTREAM_README.md originate from the upstream
 project. Original author attribution and the GPLv3 license are retained.
 This project is not an official release or endorsement by the upstream author.
 
-Rust dependencies are listed in Cargo.lock. serde_json, serde_core, itoa,
-memchr and zmij are available under MIT and/or Apache-2.0 licenses as specified
+Rust dependencies are listed in Cargo.lock. Their respective MIT, Apache-2.0,
+BSD and other license terms are reproduced in THIRD_PARTY_NOTICES.txt, as specified
 in their published crate sources. They retain their respective copyrights.
 Vendored dependency license texts are included in THIRD_PARTY_NOTICES.txt.
 

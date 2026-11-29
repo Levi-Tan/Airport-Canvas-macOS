@@ -1,0 +1,762 @@
+{
+  "assets": {
+    "A": {
+      "id": "A",
+      "kind": "TAXIWAY",
+      "name": "A",
+      "points": [
+        [
+          -150.0,
+          -850.0
+        ],
+        [
+          -150.0,
+          1250.0
+        ]
+      ],
+      "props": {
+        "auto_markings": true,
+        "center_visible": true,
+        "closed": false,
+        "corner_radius": 0.0,
+        "edges_visible": true,
+        "flow": "BOTH",
+        "shoulder": 7.5,
+        "width": 23.0
+      }
+    },
+    "Apron": {
+      "container_id": "G-MAC-BOOL-Apron-1",
+      "id": "Apron",
+      "kind": "APRON",
+      "name": "Apron",
+      "points": [
+        [
+          660.0,
+          430.0
+        ],
+        [
+          740.0,
+          300.0
+        ],
+        [
+          740.0,
+          720.0
+        ]
+      ],
+      "props": {
+        "apron_boolean_group20_18": "G-MAC-BOOL-Apron-1",
+        "auto_markings": true,
+        "center_visible": true,
+        "closed": false,
+        "corner_radius": 0.0,
+        "edges_visible": true,
+        "fill": "#bbc2bd",
+        "flow": "BOTH",
+        "shoulder": 0.0,
+        "width": 23.0
+      }
+    },
+    "Apron-part-1-1": {
+      "container_id": "G-MAC-BOOL-Apron-1",
+      "id": "Apron-part-1-1",
+      "kind": "APRON",
+      "name": "Apron",
+      "points": [
+        [
+          740.0,
+          720.0
+        ],
+        [
+          580.0,
+          430.0
+        ],
+        [
+          660.0,
+          430.0
+        ]
+      ],
+      "props": {
+        "apron_boolean_group20_18": "G-MAC-BOOL-Apron-1",
+        "auto_markings": true,
+        "center_visible": true,
+        "closed": false,
+        "corner_radius": 0.0,
+        "edges_visible": true,
+        "fill": "#bbc2bd",
+        "flow": "BOTH",
+        "shoulder": 0.0,
+        "width": 23.0
+      }
+    },
+    "Apron-part-1-2": {
+      "container_id": "G-MAC-BOOL-Apron-1",
+      "id": "Apron-part-1-2",
+      "kind": "APRON",
+      "name": "Apron",
+      "points": [
+        [
+          660.0,
+          430.0
+        ],
+        [
+          660.0,
+          340.0
+        ],
+        [
+          740.0,
+          300.0
+        ]
+      ],
+      "props": {
+        "apron_boolean_group20_18": "G-MAC-BOOL-Apron-1",
+        "auto_markings": true,
+        "center_visible": true,
+        "closed": false,
+        "corner_radius": 0.0,
+        "edges_visible": true,
+        "fill": "#bbc2bd",
+        "flow": "BOTH",
+        "shoulder": 0.0,
+        "width": 23.0
+      }
+    },
+    "Apron-part-1-3": {
+      "container_id": "G-MAC-BOOL-Apron-1",
+      "id": "Apron-part-1-3",
+      "kind": "APRON",
+      "name": "Apron",
+      "points": [
+        [
+          740.0,
+          720.0
+        ],
+        [
+          -90.0,
+          300.0
+        ],
+        [
+          580.0,
+          430.0
+        ]
+      ],
+      "props": {
+        "apron_boolean_group20_18": "G-MAC-BOOL-Apron-1",
+        "auto_markings": true,
+        "center_visible": true,
+        "closed": false,
+        "corner_radius": 0.0,
+        "edges_visible": true,
+        "fill": "#bbc2bd",
+        "flow": "BOTH",
+        "shoulder": 0.0,
+        "width": 23.0
+      }
+    },
+    "Apron-part-1-4": {
+      "container_id": "G-MAC-BOOL-Apron-1",
+      "id": "Apron-part-1-4",
+      "kind": "APRON",
+      "name": "Apron",
+      "points": [
+        [
+          660.0,
+          340.0
+        ],
+        [
+          -90.0,
+          300.0
+        ],
+        [
+          740.0,
+          300.0
+        ]
+      ],
+      "props": {
+        "apron_boolean_group20_18": "G-MAC-BOOL-Apron-1",
+        "auto_markings": true,
+        "center_visible": true,
+        "closed": false,
+        "corner_radius": 0.0,
+        "edges_visible": true,
+        "fill": "#bbc2bd",
+        "flow": "BOTH",
+        "shoulder": 0.0,
+        "width": 23.0
+      }
+    },
+    "Apron-part-1-5": {
+      "container_id": "G-MAC-BOOL-Apron-1",
+      "id": "Apron-part-1-5",
+      "kind": "APRON",
+      "name": "Apron",
+      "points": [
+        [
+          740.0,
+          720.0
+        ],
+        [
+          -90.0,
+          720.0
+        ],
+        [
+          -90.0,
+          300.0
+        ]
+      ],
+      "props": {
+        "apron_boolean_group20_18": "G-MAC-BOOL-Apron-1",
+        "auto_markings": true,
+        "center_visible": true,
+        "closed": false,
+        "corner_radius": 0.0,
+        "edges_visible": true,
+        "fill": "#bbc2bd",
+        "flow": "BOTH",
+        "shoulder": 0.0,
+        "width": 23.0
+      }
+    },
+    "Apron-part-1-6": {
+      "container_id": "G-MAC-BOOL-Apron-1",
+      "id": "Apron-part-1-6",
+      "kind": "APRON",
+      "name": "Apron",
+      "points": [
+        [
+          660.0,
+          340.0
+        ],
+        [
+          580.0,
+          340.0
+        ],
+        [
+          -90.0,
+          300.0
+        ]
+      ],
+      "props": {
+        "apron_boolean_group20_18": "G-MAC-BOOL-Apron-1",
+        "auto_markings": true,
+        "center_visible": true,
+        "closed": false,
+        "corner_radius": 0.0,
+        "edges_visible": true,
+        "fill": "#bbc2bd",
+        "flow": "BOTH",
+        "shoulder": 0.0,
+        "width": 23.0
+      }
+    },
+    "Apron-part-1-7": {
+      "container_id": "G-MAC-BOOL-Apron-1",
+      "id": "Apron-part-1-7",
+      "kind": "APRON",
+      "name": "Apron",
+      "points": [
+        [
+          -90.0,
+          300.0
+        ],
+        [
+          580.0,
+          340.0
+        ],
+        [
+          580.0,
+          430.0
+        ]
+      ],
+      "props": {
+        "apron_boolean_group20_18": "G-MAC-BOOL-Apron-1",
+        "auto_markings": true,
+        "center_visible": true,
+        "closed": false,
+        "corner_radius": 0.0,
+        "edges_visible": true,
+        "fill": "#bbc2bd",
+        "flow": "BOTH",
+        "shoulder": 0.0,
+        "width": 23.0
+      }
+    },
+    "B": {
+      "id": "B",
+      "kind": "TAXIWAY",
+      "name": "B",
+      "points": [
+        [
+          -150.0,
+          500.0
+        ],
+        [
+          700.0,
+          500.0
+        ]
+      ],
+      "props": {
+        "auto_markings": true,
+        "center_visible": true,
+        "closed": false,
+        "corner_radius": 0.0,
+        "edges_visible": true,
+        "flow": "BOTH",
+        "shoulder": 7.5,
+        "width": 23.0
+      }
+    },
+    "Runway": {
+      "id": "Runway",
+      "kind": "RUNWAY",
+      "name": "Runway",
+      "points": [
+        [
+          -400.0,
+          -850.0
+        ],
+        [
+          -400.0,
+          1250.0
+        ]
+      ],
+      "props": {
+        "auto_markings": true,
+        "auto_number": true,
+        "center_visible": true,
+        "closed": false,
+        "corner_radius": 0.0,
+        "edges_visible": true,
+        "flow": "BOTH",
+        "level_a": "1",
+        "level_b": "1",
+        "shoulder": 7.5,
+        "stopway_a": 60.0,
+        "stopway_b": 60.0,
+        "width": 45.0
+      }
+    },
+    "Stand-A": {
+      "id": "Stand-A",
+      "kind": "STAND",
+      "name": "Stand-A",
+      "points": [
+        [
+          100.0,
+          500.0
+        ],
+        [
+          100.0,
+          625.0
+        ]
+      ],
+      "props": {
+        "aircraft_length": 40.0,
+        "aircraft_span": 36.0,
+        "auto_markings": true,
+        "center_visible": true,
+        "closed": false,
+        "corner_radius": 0.0,
+        "edges_visible": true,
+        "entry_asset": "B",
+        "entry_attached": true,
+        "entry_station": 250.0,
+        "flow": "BOTH",
+        "guidance": "GUIDED",
+        "has_bridge": true,
+        "lead_direction": "BOTH",
+        "lead_radius": 30.0,
+        "lead_type": "A",
+        "number_height": 4.0,
+        "safety_clearance": 4.5,
+        "shoulder": 0.0,
+        "show_safety": true,
+        "stand_number": "101",
+        "stop_reference": "NOSEWHEEL",
+        "stops": [
+          {
+            "aircraft": "A320",
+            "id": "a",
+            "length": 3.0,
+            "name": "1",
+            "offset": 0.0,
+            "shape": "T",
+            "visible": true,
+            "width": 0.15
+          },
+          {
+            "aircraft": "B737",
+            "id": "b",
+            "length": 3.0,
+            "name": "2",
+            "offset": -5.0,
+            "shape": "BAR",
+            "visible": true,
+            "width": 0.15
+          }
+        ],
+        "width": 36.0
+      }
+    },
+    "Stand-B": {
+      "id": "Stand-B",
+      "kind": "STAND",
+      "name": "Stand-B",
+      "points": [
+        [
+          250.0,
+          500.0
+        ],
+        [
+          250.0,
+          625.0
+        ]
+      ],
+      "props": {
+        "aircraft_length": 40.0,
+        "aircraft_span": 36.0,
+        "auto_markings": true,
+        "center_visible": true,
+        "closed": false,
+        "corner_radius": 0.0,
+        "edges_visible": true,
+        "entry_asset": "B",
+        "entry_attached": true,
+        "entry_station": 400.0,
+        "flow": "BOTH",
+        "guidance": "GUIDED",
+        "has_bridge": true,
+        "lead_direction": "BOTH",
+        "lead_radius": 30.0,
+        "lead_type": "B",
+        "number_height": 4.0,
+        "safety_clearance": 4.5,
+        "shoulder": 0.0,
+        "show_safety": true,
+        "stand_number": "102",
+        "stop_reference": "NOSEWHEEL",
+        "stops": [
+          {
+            "aircraft": "A320",
+            "id": "a",
+            "length": 3.0,
+            "name": "1",
+            "offset": 0.0,
+            "shape": "T",
+            "visible": true,
+            "width": 0.15
+          },
+          {
+            "aircraft": "B737",
+            "id": "b",
+            "length": 3.0,
+            "name": "2",
+            "offset": -5.0,
+            "shape": "BAR",
+            "visible": true,
+            "width": 0.15
+          }
+        ],
+        "width": 36.0
+      }
+    },
+    "Stand-C": {
+      "id": "Stand-C",
+      "kind": "STAND",
+      "name": "Stand-C",
+      "points": [
+        [
+          400.0,
+          500.0
+        ],
+        [
+          400.0,
+          625.0
+        ]
+      ],
+      "props": {
+        "aircraft_length": 40.0,
+        "aircraft_span": 36.0,
+        "auto_markings": true,
+        "center_visible": true,
+        "closed": false,
+        "corner_radius": 0.0,
+        "edges_visible": true,
+        "entry_asset": "B",
+        "entry_attached": true,
+        "entry_station": 550.0,
+        "flow": "BOTH",
+        "guidance": "GUIDED",
+        "has_bridge": true,
+        "lead_direction": "BOTH",
+        "lead_radius": 30.0,
+        "lead_type": "C",
+        "number_height": 4.0,
+        "safety_clearance": 4.5,
+        "shoulder": 0.0,
+        "show_safety": true,
+        "stand_number": "103",
+        "stop_reference": "NOSEWHEEL",
+        "stops": [
+          {
+            "aircraft": "A320",
+            "id": "a",
+            "length": 3.0,
+            "name": "1",
+            "offset": 0.0,
+            "shape": "T",
+            "visible": true,
+            "width": 0.15
+          },
+          {
+            "aircraft": "B737",
+            "id": "b",
+            "length": 3.0,
+            "name": "2",
+            "offset": -5.0,
+            "shape": "BAR",
+            "visible": true,
+            "width": 0.15
+          }
+        ],
+        "width": 36.0
+      }
+    },
+    "Stand-D": {
+      "id": "Stand-D",
+      "kind": "STAND",
+      "name": "Stand-D",
+      "points": [
+        [
+          550.0,
+          500.0
+        ],
+        [
+          550.0,
+          625.0
+        ]
+      ],
+      "props": {
+        "aircraft_length": 40.0,
+        "aircraft_span": 36.0,
+        "auto_markings": true,
+        "center_visible": true,
+        "closed": false,
+        "corner_radius": 0.0,
+        "edges_visible": true,
+        "entry_asset": "B",
+        "entry_attached": true,
+        "entry_station": 700.0,
+        "flow": "BOTH",
+        "guidance": "GUIDED",
+        "has_bridge": true,
+        "lead_direction": "BOTH",
+        "lead_radius": 30.0,
+        "lead_type": "D",
+        "number_height": 4.0,
+        "safety_clearance": 4.5,
+        "shoulder": 0.0,
+        "show_safety": true,
+        "stand_number": "104",
+        "stop_reference": "NOSEWHEEL",
+        "stops": [
+          {
+            "aircraft": "A320",
+            "id": "a",
+            "length": 3.0,
+            "name": "1",
+            "offset": 0.0,
+            "shape": "T",
+            "visible": true,
+            "width": 0.15
+          },
+          {
+            "aircraft": "B737",
+            "id": "b",
+            "length": 3.0,
+            "name": "2",
+            "offset": -5.0,
+            "shape": "BAR",
+            "visible": true,
+            "width": 0.15
+          }
+        ],
+        "width": 36.0
+      }
+    },
+    "Terminal": {
+      "id": "Terminal",
+      "kind": "EQUIPMENT",
+      "name": "Terminal",
+      "points": [
+        [
+          20.0,
+          680.0
+        ],
+        [
+          690.0,
+          680.0
+        ],
+        [
+          690.0,
+          750.0
+        ],
+        [
+          20.0,
+          750.0
+        ]
+      ],
+      "props": {
+        "auto_markings": true,
+        "building_role19": "TERMINAL",
+        "center_visible": true,
+        "closed": false,
+        "corner_radius": 0.0,
+        "edges_visible": true,
+        "fill": "#9db8cb",
+        "flow": "BOTH",
+        "macos_kind": "TERMINAL",
+        "shoulder": 0.0,
+        "width": 23.0
+      }
+    }
+  },
+  "bitmap_layers": {},
+  "format": "runway-generator-scene",
+  "generated_overrides": {},
+  "groups": {
+    "G-MAC-BOOL-Apron-1": {
+      "id": "G-MAC-BOOL-Apron-1",
+      "macos_area": 341400.0,
+      "members": [
+        "Apron",
+        "Apron-part-1-1",
+        "Apron-part-1-2",
+        "Apron-part-1-3",
+        "Apron-part-1-4",
+        "Apron-part-1-5",
+        "Apron-part-1-6",
+        "Apron-part-1-7"
+      ],
+      "name": "Boolean regions"
+    }
+  },
+  "junctions": {},
+  "meta": {
+    "crs": "LOCAL_DESIGN",
+    "design_date": "2026-11-29",
+    "macos_objects": {
+      "MAC-SIGN-M-MAC-1795943858373-2": {
+        "id": "MAC-SIGN-M-MAC-1795943858373-2",
+        "kind": "SIGN",
+        "name": "Runway | A →",
+        "points": [
+          [
+            -432.5,
+            -600.0
+          ]
+        ],
+        "props": {
+          "height": 6.0,
+          "parent_id": "Runway",
+          "source_movement": "M-MAC-1795943858373-2",
+          "text": "Runway | A →"
+        }
+      },
+      "MAC-SIGN-M-MAC-1795943858374-3": {
+        "id": "MAC-SIGN-M-MAC-1795943858374-3",
+        "kind": "SIGN",
+        "name": "Runway | A →",
+        "points": [
+          [
+            -432.5,
+            1000.0
+          ]
+        ],
+        "props": {
+          "height": 6.0,
+          "parent_id": "Runway",
+          "source_movement": "M-MAC-1795943858374-3",
+          "text": "Runway | A →"
+        }
+      }
+    },
+    "magnetic_declination": 0,
+    "name": "Native geometry showcase",
+    "units": "m"
+  },
+  "movements": {
+    "M-MAC-1795943858373-2": {
+      "auto_signs": true,
+      "bidirectional": true,
+      "edges_visible": true,
+      "enabled": true,
+      "from": {
+        "asset": "Runway",
+        "direction": 1,
+        "station": 250.0
+      },
+      "geometry": "BEZIER",
+      "guide_visible": true,
+      "handle": 121.16620816052634,
+      "holding_distance": 90.0,
+      "id": "M-MAC-1795943858373-2",
+      "join_radius": 25.0,
+      "name": "Runway → A",
+      "pavement_visible": true,
+      "role": "TAXIWAY_JOIN",
+      "shoulder": 7.5,
+      "stopbar": "UNKNOWN",
+      "to": {
+        "asset": "A",
+        "direction": 1,
+        "station": 350.0
+      },
+      "width": 23.0
+    },
+    "M-MAC-1795943858374-3": {
+      "auto_signs": true,
+      "bidirectional": true,
+      "edges_visible": true,
+      "enabled": true,
+      "from": {
+        "asset": "Runway",
+        "direction": -1,
+        "station": 1850.0
+      },
+      "geometry": "BEZIER",
+      "guide_visible": true,
+      "handle": 121.16620816052634,
+      "holding_distance": 90.0,
+      "id": "M-MAC-1795943858374-3",
+      "join_radius": 25.0,
+      "name": "Runway → A",
+      "pavement_visible": true,
+      "role": "TAXIWAY_JOIN",
+      "shoulder": 7.5,
+      "stopbar": "UNKNOWN",
+      "to": {
+        "asset": "A",
+        "direction": -1,
+        "station": 1750.0
+      },
+      "width": 23.0
+    }
+  },
+  "overrides": [],
+  "scenario": {
+    "active_stands": [],
+    "aircraft_length": 40,
+    "aircraft_wingspan": 36,
+    "closed_assets": [],
+    "cockpit_to_nosewheel": null,
+    "date": "2026-11-29",
+    "name": "Day",
+    "night": false,
+    "permitted_movements": [],
+    "rvr": 1000,
+    "show_simulation": false,
+    "wheelbase": null
+  },
+  "version": 1
+}

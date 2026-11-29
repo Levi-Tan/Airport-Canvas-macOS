@@ -3,6 +3,10 @@
 use serde_json::{json, Value};
 use std::ffi::{CStr, CString};
 use std::os::raw::c_char;
+mod editing;
+mod project;
+mod stands;
+mod surfaces;
 
 type P = [f64; 2];
 fn num(v: &Value, k: &str, default: f64) -> f64 {
@@ -30,7 +34,7 @@ fn offset(p: P, n: P, d: f64) -> P {
     [p[0] + n[0] * d, p[1] + n[1] * d]
 }
 fn empty() -> Value {
-    json!({"format":"runway-generator-scene","version":1,"meta":{"name":"Untitled Airport","units":"m","crs":"LOCAL_DESIGN","magnetic_declination":0},"scenario":{"night":false},"assets":{},"movements":{},"overrides":{},"junctions":{},"groups":{},"generated_overrides":{},"bitmap_layers":[]})
+    json!({"format":"runway-generator-scene","version":1,"meta":{"name":"Untitled Airport","units":"m","crs":"LOCAL_DESIGN","magnetic_declination":0,"design_date":"1970-01-01"},"scenario":{"name":"Day","date":"1970-01-01","night":false,"rvr":1000,"aircraft_wingspan":36,"aircraft_length":40,"wheelbase":null,"cockpit_to_nosewheel":null,"closed_assets":[],"active_stands":[],"permitted_movements":[],"show_simulation":false},"assets":{},"movements":{},"overrides":[],"junctions":{},"groups":{},"generated_overrides":{},"bitmap_layers":{}})
 }
 
 pub struct Engine {
@@ -58,21 +62,112 @@ impl Engine {
         self.redo.clear();
     }
     pub fn request(&mut self, r: Value) -> Result<Value, String> {
+        let op = strv(&r, "op", "");
+        let before = matches!(
+            op,
+            "add"
+                | "update"
+                | "replace_asset"
+                | "apply_assets"
+                | "paste"
+                | "delete"
+                | "split"
+                | "bind"
+                | "unbind"
+                | "boolean"
+                | "connect"
+                | "generate_signs"
+        )
+        .then(|| self.doc.clone());
+        let id = strv(&r, "id", "");
+        if matches!(op, "update" | "replace_asset") && self.doc["movements"][id].is_object() {
+            self.checkpoint();
+            if op == "update" {
+                if let Some(p) = r["props"].as_object() {
+                    for (k, v) in p {
+                        self.doc["movements"][id][k] = v.clone();
+                    }
+                }
+                if r["props"]["handle"].is_number() {
+                    self.doc["movements"][id]
+                        .as_object_mut()
+                        .unwrap()
+                        .remove("bezier_controls");
+                }
+                if let Some(name) = r.get("name") {
+                    self.doc["movements"][id]["name"] = name.clone();
+                }
+            } else {
+                self.replace_movement(id, &r["asset"]);
+            }
+            if let Some(before) = before {
+                editing::sync_bindings(&before, &mut self.doc);
+            }
+            return Ok(json!({"ok":true}));
+        }
         match strv(&r, "op", "") {
+            "apply_assets" => {
+                self.checkpoint();
+                if let Some(assets) = r["assets"].as_array() {
+                    for a in assets {
+                        let id = strv(a, "id", "");
+                        if self.doc["movements"][id].is_object() {
+                            self.replace_movement(id, a);
+                        } else if self.doc["assets"][id].is_object() {
+                            self.doc["assets"][id] = a.clone();
+                        }
+                    }
+                }
+            }
+            "snap_axis" => {
+                let q = [
+                    r["point"][0].as_f64().unwrap_or(0.),
+                    r["point"][1].as_f64().unwrap_or(0.),
+                ];
+                let mut best = num(&r, "tolerance", 15.);
+                let mut result = Value::Null;
+                for (id, a) in self.doc["assets"].as_object().unwrap() {
+                    if r["exclude"]
+                        .as_array()
+                        .map(|e| e.iter().any(|v| v == id))
+                        .unwrap_or(false)
+                        || !matches!(
+                            strv(a, "kind", ""),
+                            "RUNWAY" | "TAXIWAY" | "APRON_TAXIWAY" | "STAND_TAXILANE" | "ROAD"
+                        )
+                    {
+                        continue;
+                    }
+                    let path = path_points(a);
+                    let (s, p, _) = editing::project(&path, q);
+                    let d = dist(q, p);
+                    if d <= best {
+                        best = d;
+                        result = json!({"id":id,"point":p,"station":s,"distance":d});
+                    }
+                }
+                return Ok(result);
+            }
+            "connect" | "boolean" | "bind" | "unbind" | "paste" => self.geometry_command(&r)?,
             "new" => {
                 self.checkpoint();
                 self.doc = empty();
+                if r["date"].is_string() {
+                    self.doc["meta"]["design_date"] = r["date"].clone();
+                    self.doc["scenario"]["date"] = r["date"].clone();
+                }
             }
             "load" => {
                 let d = r["document"].clone();
                 if !d["assets"].is_object() {
                     return Err("ACP assets must be an object".into());
                 }
-                self.doc = d;
+                self.doc = project::restore(d);
                 self.undo.clear();
                 self.redo.clear();
             }
             "document" => return Ok(self.doc.clone()),
+            "export_acp" => return Ok(project::export(&self.doc)),
             "undo" => {
                 if let Some(d) = self.undo.pop() {
                     self.redo.push(self.doc.clone());
@@ -107,7 +202,7 @@ impl Engine {
                     "ROAD" => 7.,
                     _ => 2.,
                 };
-                let mut props = json!({"width":width,"shoulder":7.5,"corner_radius":25.0,"center_visible":true,"edges_visible":true,"auto_markings":true,"label_a":"18","label_b":"36","closed":false,"light_spacing":30.0,"lights_enabled":true,"mark_type":"HOLDING","text":"A →","height":8.0});
+                let mut props = json!({"width":width,"shoulder":if kind=="ROAD"{0.}else{7.5},"flow":"BOTH","corner_radius":25.0,"center_visible":true,"edges_visible":true,"auto_markings":true,"label_a":"18","label_b":"36","closed":false,"light_spacing":30.0,"lights_enabled":true,"mark_type":"HOLD_A","text":"A →","height":8.0});
                 if let Some(obj) = r["props"].as_object() {
                     for (k, v) in obj {
                         props[k] = v.clone();
@@ -132,6 +227,19 @@ impl Engine {
                 for k in ["name", "points", "curve_nodes", "design_vertices"] {
                     if let Some(v) = r.get(k) {
                         self.doc["assets"][id][k] = v.clone();
+                    }
+                }
+                if r["name"].is_string() {
+                    let kind = strv(&self.doc["assets"][id], "kind", "");
+                    let key = if kind.contains("STAND") {
+                        Some("stand_number")
+                    } else if kind == "TAXIWAY" {
+                        Some("designation")
+                    } else {
+                        None
+                    };
+                    if let Some(key) = key {
+                        self.doc["assets"][id]["props"][key] = r["name"].clone();
                     }
                 }
                 if r.get("points").is_some() && r.get("curve_nodes").is_none() {
@@ -160,9 +268,33 @@ impl Engine {
                     for id in ids {
                         if let Some(id) = id.as_str() {
                             self.doc["assets"].as_object_mut().unwrap().remove(id);
+                            if let Some(m) = self.doc["movements"].as_object_mut() {
+                                m.remove(id);
+                                m.retain(|_, v| v["from"]["asset"] != id && v["to"]["asset"] != id);
+                            }
                         }
                     }
                 }
+                let snapshot = self.doc.clone();
+                self.doc["assets"].as_object_mut().unwrap().retain(|_, a| {
+                    let p = &a["props"];
+                    if p["attached_mark"] == true
+                        && snapshot["assets"][strv(p, "label_asset", "")].is_null()
+                    {
+                        return false;
+                    }
+                    if let Some(mid) = p["source_movement"].as_str() {
+                        if snapshot["movements"][mid].is_null() {
+                            return false;
+                        }
+                    }
+                    if p["entry_attached"] == true
+                        && snapshot["assets"][strv(p, "entry_asset", "")].is_null()
+                    {
+                        a["props"]["entry_attached"] = json!(false);
+                    }
+                    true
+                });
             }
             "meta" => {
                 self.checkpoint();
@@ -174,17 +306,17 @@ impl Engine {
             }
             "bitmap" => {
                 self.checkpoint();
-                if !self.doc["bitmap_layers"].is_array() {
-                    self.doc["bitmap_layers"] = json!([]);
-                }
-                self.doc["bitmap_layers"]
-                    .as_array_mut()
-                    .unwrap()
-                    .push(r["value"].clone());
+                self.doc["bitmap_layers"] = project::bitmap_records(&self.doc);
+                let id = strv(&r["value"], "id", "bitmap");
+                self.doc["bitmap_layers"][id] = r["value"].clone();
+            }
+            "set_bitmaps" => {
+                self.checkpoint();
+                self.doc["bitmap_layers"] = r["value"].clone();
             }
             "remove_bitmaps" => {
                 self.checkpoint();
-                self.doc["bitmap_layers"] = json!([]);
+                self.doc["bitmap_layers"] = json!({});
             }
             "generate_signs" => {
                 self.checkpoint();
@@ -272,6 +404,18 @@ impl Engine {
                         }
                     }
                 }
+                for a in self.doc["assets"].as_object_mut().unwrap().values_mut() {
+                    for (parent, key) in [
+                        ("label_asset", "attached_station"),
+                        ("entry_asset", "entry_station"),
+                    ] {
+                        if a["props"][parent] == id && num(&a["props"], key, 0.) > half {
+                            let s = num(&a["props"], key, 0.) - half;
+                            a["props"][parent] = json!(new_id);
+                            a["props"][key] = json!(s);
+                        }
+                    }
+                }
             }
             "render" => return Ok(render(&self.doc, strv(&r, "mode", "edit"), &r["hidden"])),
             "svg" => {
@@ -298,6 +442,9 @@ impl Engine {
                 return Ok(json!(issues));
             }
             _ => return Err("Unknown engine operation".into()),
+        }
+        if let Some(before) = before {
+            editing::sync_bindings(&before, &mut self.doc);
         }
         Ok(json!({"ok":true,"canUndo":!self.undo.is_empty(),"canRedo":!self.redo.is_empty()}))
     }
@@ -373,6 +520,15 @@ struct Painter {
     id: String,
 }
 impl Painter {
+    fn region(&mut self, region: &geo::MultiPolygon<f64>, fill: &str, stroke: &str, width: f64) {
+        for poly in &region.0 {
+            let rings: Vec<Vec<P>> = std::iter::once(poly.exterior())
+                .chain(poly.interiors().iter())
+                .map(|r| r.0.iter().map(|c| [c.x, c.y]).collect())
+                .collect();
+            self.items.push(json!({"type":"polygon","id":self.id,"points":rings[0],"rings":rings,"fill":fill,"stroke":stroke,"width":width}));
+        }
+    }
     fn line(&mut self, p: &[P], color: &str, width: f64, dash: &[f64]) {
         self.items.push(
             json!({"type":"path","id":self.id,"points":p,"stroke":color,"width":width,"dash":dash}),
@@ -472,6 +628,19 @@ fn lighting(p: &mut Painter, points: &[P], width: f64, runway: bool, props: &Val
     }
 }
 pub fn render(doc: &Value, mode: &str, hidden: &Value) -> Value {
+    let regions = editing::boolean_regions(doc);
+    let connections = editing::connections(doc);
+    let mut objects = doc["assets"].as_object().cloned().unwrap_or_default();
+    for (id, a) in &connections {
+        if a["props"]["enabled"] == false
+            || (a["props"]["guide_visible"] == false && a["props"]["pavement_visible"] == false)
+        {
+            continue;
+        }
+        let mut route = a.clone();
+        route["kind"] = json!("TAXIWAY");
+        objects.insert(id.clone(), route);
+    }
     let mut p = Painter {
         items: vec![],
         id: String::new(),
@@ -482,15 +651,13 @@ pub fn render(doc: &Value, mode: &str, hidden: &Value) -> Value {
         f64::NEG_INFINITY,
         f64::NEG_INFINITY,
     ];
-    let mut assets: Vec<(&String, &Value)> = doc["assets"]
-        .as_object()
-        .map(|o| o.iter().collect())
-        .unwrap_or_default();
+    let mut assets: Vec<(&String, &Value)> = objects.iter().collect();
     assets.sort_by_key(|(_, a)| rank(strv(a, "kind", "")));
     let night = mode == "lighting";
     let chart = mode == "chart";
     let segments = mode == "taxiways";
     let mut lamps = vec![];
+    surfaces::draw(&mut p, doc, &objects, &regions, mode, hidden);
     for (id, a) in assets {
         let k = strv(a, "kind", "");
         if hidden
@@ -527,78 +694,12 @@ pub fn render(doc: &Value, mode: &str, hidden: &Value) -> Value {
         let middle = points[points.len() / 2];
         let first = points[0];
         let last = *points.last().unwrap();
-        let pavement = if night {
-            "#222c3b"
-        } else if chart {
-            "#f1f0ec"
-        } else {
-            "#777e86"
-        };
         let yellow = if chart { "#333333" } else { "#ffdc63" };
         let white = if night { "#8795a8" } else { "#f7f7f2" };
         match k {
             "RUNWAY" | "STOPWAY" | "TAXIWAY" | "ROAD" => {
                 let runway = k == "RUNWAY";
                 let road = k == "ROAD";
-                if !segments {
-                    if num(props, "shoulder", 0.) > 0. {
-                        p.line(
-                            &points,
-                            if chart {
-                                "#bababa"
-                            } else if night {
-                                "#18212c"
-                            } else {
-                                "#a9a692"
-                            },
-                            w + num(props, "shoulder", 0.) * 2.,
-                            &[],
-                        );
-                    }
-                    p.line(
-                        &points,
-                        strv(
-                            props,
-                            "fill",
-                            if runway {
-                                if night {
-                                    "#303a48"
-                                } else if chart {
-                                    "#444a52"
-                                } else {
-                                    "#454b55"
-                                }
-                            } else {
-                                pavement
-                            },
-                        ),
-                        w,
-                        &[],
-                    );
-                    if props["edges_visible"] != false {
-                        for pair in points.windows(2) {
-                            let l = dist(pair[0], pair[1]);
-                            if l < 0.01 {
-                                continue;
-                            }
-                            let n = [
-                                -(pair[1][1] - pair[0][1]) / l,
-                                (pair[1][0] - pair[0][0]) / l,
-                            ];
-                            for s in [-1., 1.] {
-                                p.line(
-                                    &[
-                                        offset(pair[0], n, s * (w / 2. - 0.7)),
-                                        offset(pair[1], n, s * (w / 2. - 0.7)),
-                                    ],
-                                    if runway || road { white } else { yellow },
-                                    0.3,
-                                    &[],
-                                );
-                            }
-                        }
-                    }
-                }
                 if props["center_visible"] != false {
                     let colors = [
                         "#55baff", "#ff9c62", "#a491ff", "#55d6b0", "#ed89b4", "#dfc266",
@@ -740,6 +841,11 @@ pub fn render(doc: &Value, mode: &str, hidden: &Value) -> Value {
                 }
             }
             "APRON" | "DEICE10" | "BUILDING" | "TERMINAL" | "HANGAR19" | "EQUIPMENT" => {
+                if let Some(group) = a["props"]["apron_boolean_group20_18"].as_str() {
+                    if doc["groups"][group]["macos_area"].is_number() && !regions.contains_key(id) {
+                        continue;
+                    }
+                }
                 let building = matches!(k, "BUILDING" | "TERMINAL" | "HANGAR19" | "EQUIPMENT");
                 let poly = if points.len() == 2 {
                     vec![first, [last[0], first[1]], last, [first[0], last[1]]]
@@ -765,7 +871,12 @@ pub fn render(doc: &Value, mode: &str, hidden: &Value) -> Value {
                         }
                     },
                 );
-                p.polygon(&poly, fill, if chart { "#555555" } else { "#8b9298" }, 0.6);
+                if k == "APRON" || k == "DEICE10" {
+                } else if let Some(region) = regions.get(id) {
+                    p.region(region, fill, if chart { "#555555" } else { "#8b9298" }, 0.6);
+                } else {
+                    p.polygon(&poly, fill, if chart { "#555555" } else { "#8b9298" }, 0.6);
+                }
                 if building {
                     let center = [
                         points.iter().map(|p| p[0]).sum::<f64>() / points.len() as f64,
@@ -780,47 +891,7 @@ pub fn render(doc: &Value, mode: &str, hidden: &Value) -> Value {
                     );
                 }
             }
-            "STAND" | "REMOTE_STAND" | "AUX_STAND19" => {
-                p.line(&points, yellow, 0.4, &[]);
-                let l = dist(first, last).max(0.1);
-                let n = [-(last[1] - first[1]) / l, (last[0] - first[0]) / l];
-                p.line(
-                    &[offset(last, n, -6.), offset(last, n, 6.)],
-                    yellow,
-                    0.6,
-                    &[],
-                );
-                p.text(
-                    offset(last, n, 10.),
-                    name,
-                    7.,
-                    if chart { "#222222" } else { yellow },
-                    0.,
-                );
-                if props["show_safety"] != false && !chart {
-                    let span =
-                        num(props, "aircraft_span", 36.) / 2. + num(props, "safety_clearance", 4.5);
-                    p.line(
-                        &[
-                            offset(first, n, -span),
-                            offset(last, n, -span),
-                            offset(last, n, span),
-                            offset(first, n, span),
-                        ],
-                        "#dd7674",
-                        0.35,
-                        &[],
-                    );
-                }
-                if props["has_bridge"] == true && !chart {
-                    p.line(
-                        &[offset(last, n, 12.), offset(last, n, 28.)],
-                        "#d7dee6",
-                        3.,
-                        &[],
-                    );
-                }
-            }
+            "STAND" | "REMOTE_STAND" | "AUX_STAND19" => stands::draw(&mut p, a, night, chart),
             "SIGN" | "BOARD" => {
                 let size = num(props, "height", 8.);
                 let text = strv(props, "text", name);
@@ -996,7 +1067,7 @@ pub fn render(doc: &Value, mode: &str, hidden: &Value) -> Value {
     if !bounds[0].is_finite() {
         bounds = [-500., -500., 500., 500.];
     }
-    json!({"items":p.items,"bitmaps":doc["bitmap_layers"],"bounds":bounds,"background":if night{"#101927"}else if chart{"#ffffff"}else{"#e9ece9"}})
+    json!({"items":p.items,"connections":connections,"bitmaps":project::bitmaps(doc),"bounds":bounds,"background":if night{"#101927"}else if chart{"#ffffff"}else{"#e9ece9"}})
 }
 fn esc(s: &str) -> String {
     s.replace('&', "&amp;")
@@ -1024,13 +1095,40 @@ fn svg(scene: &Value) -> String {
                 } else {
                     "image/tiff"
                 };
+                let cx = num(layer, "x", 0.) + num(layer, "width", 1000.) / 2.;
+                let cy = num(layer, "y", 0.) + num(layer, "height", 1000.) / 2.;
+                s.push_str(&format!(
+                    "<g transform=\"rotate({} {} {})\">",
+                    num(layer, "rotation", 0.),
+                    cx,
+                    cy
+                ));
                 s.push_str(&format!("<image x=\"{}\" y=\"{}\" width=\"{}\" height=\"{}\" transform=\"translate(0 {}) scale(1 -1)\" opacity=\"{}\" href=\"data:{};base64,{}\"/>",num(layer,"x",0.),num(layer,"y",0.),num(layer,"width",1000.),num(layer,"height",1000.),num(layer,"y",0.)*2.+num(layer,"height",1000.),num(layer,"opacity",0.5),mime,esc(data)));
+                s.push_str("</g>");
             }
         }
     }
     for i in scene["items"].as_array().unwrap() {
         let fill = esc(strv(i, "fill", "none"));
         let stroke = esc(strv(i, "stroke", "none"));
+        if let Some(rings) = i["rings"].as_array() {
+            let d = rings
+                .iter()
+                .map(|ring| {
+                    let p = pts(ring);
+                    format!(
+                        "M {} Z",
+                        p.iter()
+                            .map(|p| format!("{},{}", p[0], p[1]))
+                            .collect::<Vec<_>>()
+                            .join(" L ")
+                    )
+                })
+                .collect::<Vec<_>>()
+                .join(" ");
+            s.push_str(&format!("<path d=\"{}\" fill=\"{}\" fill-rule=\"evenodd\" stroke=\"{}\" stroke-width=\"{}\"/>",d,fill,stroke,num(i,"width",1.)));
+            continue;
+        }
         match strv(i,"type",""){
  "path"|"polygon"=>{let points=pts(&i["points"]).iter().map(|p|format!("{},{}",p[0],p[1])).collect::<Vec<_>>().join(" ");let dash=i["dash"].as_array().map(|a|a.iter().map(|v|v.to_string()).collect::<Vec<_>>().join(",")).unwrap_or_default();s.push_str(&format!("<{} points=\"{}\" fill=\"{}\" stroke=\"{}\" stroke-width=\"{}\" stroke-linejoin=\"round\" stroke-dasharray=\"{}\"/>",if i["type"]=="polygon"{"polygon"}else{"polyline"},points,fill,stroke,num(i,"width",1.),dash));},
  "circle"=>s.push_str(&format!("<circle cx=\"{}\" cy=\"{}\" r=\"{}\" fill=\"{}\"/>",i["point"][0],i["point"][1],num(i,"radius",1.),fill)),

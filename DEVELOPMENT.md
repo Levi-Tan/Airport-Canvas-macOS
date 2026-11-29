@@ -1,0 +1,29 @@
+# Development continuation
+
+The user requested an ongoing autonomous macOS port of Airport Canvas, with an Apple-native UI, limited targeted testing, the original GPL-3.0-only license, and public GitHub releases. The user also explicitly allowed opening new Codex chats to continue the work.
+
+## Current state: 0.2.0
+
+- Windows checkout: `C:\Users\cyxba\Project\AirportCanvas`
+- Upstream checkout: `C:\Users\cyxba\Project\Airport-Canvas-upstream`
+- Public repository: https://github.com/Levi-Tan/Airport-Canvas-macOS
+- Mac source checkout: `~/Projects/AirportCanvas`
+- Installed app: `~/Applications/Airport Canvas.app`
+- Build on the user's Apple Silicon Mac: `bash scripts/build-macos.sh`.
+- `core/` is Rust; `macOS/Sources/` is SwiftUI/AppKit with a C ABI bridge.
+- `core/src/editing.rs`: movement curves, projection, binding, polygon boolean operations and targeted tests.
+- `core/src/surfaces.rs`: buffered pavement, shoulder ordering, edge interruption at neighbouring surfaces.
+- `core/src/stands.rs`: A/B/C/D lead-in geometry ported from upstream GPL modules, envelope, bridge/work areas and multiple aircraft stops.
+- `core/src/project.rs`: ACP serialization/restoration and canonical bitmap records. Mac-only objects are serialized to `meta.macos_objects`, not unsupported Windows asset kinds.
+- `core/examples/showcase.rs` regenerates `Examples/Native-Showcase.ACP` with actual boolean geometry and movements.
+- `cargo test` has three focused checks. Optional `AIRPORT_CANVAS_VERIFY=/tmp/output 'dist/Airport Canvas.app/Contents/MacOS/AirportCanvas'` checks real AppKit rendering and exports.
+- Both the showcase and a Mac-saved ACP passed the original `AirportScene` validator in Windows Python with the upstream directory on `sys.path`. This requires existing `shapely` and `numpy`, not PySide6. Python is not an app runtime dependency.
+
+## Next substantive work
+
+1. Port the upstream marking catalog and its parameterized geometry rather than displaying most families as generic text. Read `marking_catalog.py` and associated modules. Preserve original `mark_type` identifiers, inspector choices and ACP properties. Do not claim standards certification.
+2. Add layered PSD/PPTX and multi-mode ZIP export with working artifacts, native export UI and accurate transparency. The original user explicitly prioritizes usable original features over extra testing or speculative defensive architecture.
+3. Improve original chart layout interoperability and interactive placement/crop tools.
+4. Fill remaining lighting configurations, reverse guidance branches, logical segment editing, compound stands and bound child objects.
+
+Keep README's limitations honest; do not label the port feature-complete until these gaps are actually closed. Prefer a coherent feature batch, targeted verification, a new tagged preview release, and installation on the Mac. Check GitHub Actions after pushes; `macos-15` is supported, `macos-14` has been retired. Do not include SSH credentials or local authentication helper scripts in the repository.

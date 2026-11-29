@@ -1,7 +1,8 @@
 import AppKit
-import SwiftUI
 
 // SPDX-License-Identifier: GPL-3.0-only
+
+import SwiftUI
 
 @main struct AirportCanvasApp: App {
   @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
@@ -65,6 +66,7 @@ struct EditorCommands: Commands {
       Button(L("新建工程")) { model.newDocument() }.keyboardShortcut("n")
       Button(L("打开工程…")) { model.open() }.keyboardShortcut("o")
       Button(L("打开 ZSQD 示例")) { model.example() }
+      Button(L("机位与连接示例")) { model.example("Native-Showcase.ACP") }
       Divider()
       Button(L("保存")) { model.save() }.keyboardShortcut("s")
       Button(L("另存为…")) { model.save(asNew: true) }.keyboardShortcut(
@@ -110,6 +112,16 @@ struct EditorCommands: Commands {
       Toggle(L("灯光动画"), isOn: $model.animate)
     }
     CommandMenu(L("机场")) {
+      Menu(L("道面布尔运算")) {
+        Button(L("合并选中区域")) { model.boolean("UNION") }
+        Button(L("求交集")) { model.boolean("INTERSECTION") }
+        Button(L("从主对象减去其他区域")) { model.boolean("DIFFERENCE") }
+      }.disabled(model.selection.count < 2)
+      Button(L("绑定来源…")) { model.beginBinding() }.disabled(model.selection.isEmpty)
+      Button(L("解除绑定")) {
+        if let id = model.selected?["id"] as? String { model.edit(["op": "unbind", "id": id]) }
+      }
+      Divider()
       Button(L("生成方向标记牌")) {
         model.edit(["op": "generate_signs"])
         model.mode = .signs
@@ -325,6 +337,7 @@ struct InspectorView: View {
   @State var advanced = false
   @State var raw = ""
   @State var rotation = 0.0
+  @State var showStops = false
   var props: JSON { model.selected?["props"] as? JSON ?? [:] }
   func text(_ key: String, _ fallback: String = "") -> Binding<String> {
     Binding(get: { props[key] as? String ?? fallback }, set: { model.update([key: $0]) })
@@ -389,22 +402,46 @@ struct InspectorView: View {
           }
           if (asset["kind"] as? String ?? "").contains("STAND") {
             Section(L("机位")) {
+              Picker(L("引入构型"), selection: text("lead_type", "A")) {
+                ForEach(["A", "B", "C", "D"], id: \.self) { Text($0).tag($0) }
+              }
+              Picker(L("引入方向"), selection: text("lead_direction", "BOTH")) {
+                Text(L("两侧")).tag("BOTH")
+                Text(L("左侧")).tag("LEFT")
+                Text(L("右侧")).tag("RIGHT")
+              }
+              TextField(L("引入半径 / m"), value: numeric("lead_radius", 35), format: .number)
               TextField(L("飞机翼展 / m"), value: numeric("aircraft_span", 36), format: .number)
               TextField(L("飞机长度 / m"), value: numeric("aircraft_length", 40), format: .number)
               TextField(L("安全净距 / m"), value: numeric("safety_clearance", 4.5), format: .number)
               Toggle(L("安全线"), isOn: toggle("show_safety"))
               Toggle(L("廊桥"), isOn: toggle("has_bridge", false))
+              Button(L("绑定来源…")) { model.beginBinding() }
+              Button(L("机型停止线…")) { showStops = true }
+            }
+          }
+          if asset["kind"] as? String == "CONNECTION" {
+            Section(L("路线连接")) {
+              Picker(L("几何"), selection: text("geometry", "BEZIER")) {
+                Text(L("切线曲线")).tag("BEZIER")
+                Text(L("直线")).tag("STRAIGHT")
+              }
+              TextField(L("控制柄长度 / m"), value: numeric("handle", 25), format: .number)
+              Toggle(L("双向"), isOn: toggle("bidirectional"))
+              Toggle(L("道面可见"), isOn: toggle("pavement_visible"))
+              Toggle(L("引导线可见"), isOn: toggle("guide_visible"))
+              Toggle(L("等待位置"), isOn: toggle("show_holding"))
             }
           }
           if ["MARKING", "SIGN", "BOARD", "HOTSPOT"].contains(asset["kind"] as? String ?? "") {
             Section(L("标识")) {
               TextField(L("文字"), text: text("text", asset["name"] as? String ?? "A →"))
-              Picker(L("类型"), selection: text("mark_type", "HOLDING")) {
-                Text(L("等待位置")).tag("HOLDING")
+              Picker(L("类型"), selection: text("mark_type", "HOLD_A")) {
+                Text(L("等待位置")).tag("HOLD_A")
                 Text(L("方向 / 目的地")).tag("DIRECTION")
-                Text(L("中线")).tag("CENTER")
-                Text(L("增强中线")).tag("ENHANCED_CENTER")
-                Text(L("禁止进入")).tag("NO ENTRY")
+                Text(L("中线")).tag("TWY_CENTER")
+                Text(L("增强中线")).tag("TWY_ENHANCED")
+                Text(L("禁止进入")).tag("NO_ENTRY")
               }
               TextField(L("字高 / m"), value: numeric("height", 8), format: .number)
               TextField(L("角度 / °"), value: numeric("rotation"), format: .number)
@@ -456,9 +493,9 @@ struct InspectorView: View {
           Section(L("底图")) {
             Button(L("导入图片并校准…")) { model.importBitmap() }
             ForEach(
-              Array((model.document["bitmap_layers"] as? [JSON] ?? []).enumerated()), id: \.offset
+              Array(model.bitmapLayers.enumerated()), id: \.offset
             ) { _, a in Text(a["name"] as? String ?? "Bitmap").font(.caption) }
-            if !(model.document["bitmap_layers"] as? [JSON] ?? []).isEmpty {
+            if !model.bitmapLayers.isEmpty {
               Button(L("移除底图")) { model.edit(["op": "remove_bitmaps"]) }
             }
           }
@@ -479,7 +516,9 @@ struct InspectorView: View {
           }
         }.formStyle(.grouped).controlSize(.small)
       }
-    }.background(.background).sheet(isPresented: $advanced) {
+    }.background(.background).sheet(isPresented: $showStops) { StandStopsView(model: model) }.sheet(
+      isPresented: $advanced
+    ) {
       VStack(alignment: .leading, spacing: 14) {
         Text(L("ACP 对象属性")).font(.title2)
         Text(L("可编辑节点、曲线控制柄及原工程保留的全部字段。")).foregroundStyle(.secondary)
