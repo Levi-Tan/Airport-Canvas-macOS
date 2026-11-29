@@ -478,17 +478,17 @@
     "group": "滑行道标记",
     "clause": "6.2.13(6)",
     "mode": "POINT",
-    "shape": "black_label",
+    "shape": "max_span",
     "defaults": {
       "line_width": 0.15,
       "text_height": 4.0,
       "spacing": 2.0,
       "width": 18.0,
-      "text": "MAX SPAN 36 m"
+      "text": "",
+      "maxspan": 36
     },
     "fields": [
-      "background",
-      "text",
+      "maxspan",
       "text_height",
       "background"
     ]
@@ -584,10 +584,12 @@
       "text_height": 4.0,
       "spacing": 2.0,
       "width": 18.0,
-      "text": ""
+      "text": "",
+      "icao_arrow": false
     },
     "fields": [
-      "line_width"
+      "line_width",
+      "icao_arrow"
     ]
   },
   {
@@ -1215,6 +1217,199 @@
       "gap",
       "dash",
       "gap"
+    ]
+  },
+  {
+    "id": "LEAD_IN_A",
+    "name": "A型引入线",
+    "group": "机位与推出",
+    "clause": "图6.2.16-3",
+    "mode": "POINT",
+    "shape": "lead_a",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4,
+      "spacing": 2,
+      "width": 20,
+      "text": "101",
+      "lead_direction": "BOTH"
+    },
+    "fields": [
+      "text",
+      "width",
+      "line_width",
+      "text_height",
+      "lead_direction"
+    ]
+  },
+  {
+    "id": "LEAD_IN_B",
+    "name": "B型引入线",
+    "group": "机位与推出",
+    "clause": "图6.2.16-4",
+    "mode": "POINT",
+    "shape": "lead_b",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4,
+      "spacing": 2,
+      "width": 20,
+      "text": "101",
+      "lead_direction": "BOTH"
+    },
+    "fields": [
+      "text",
+      "width",
+      "line_width",
+      "text_height",
+      "lead_direction"
+    ]
+  },
+  {
+    "id": "LEAD_IN_C",
+    "name": "C型引入线",
+    "group": "机位与推出",
+    "clause": "图6.2.16-5",
+    "mode": "POINT",
+    "shape": "lead_c",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4,
+      "spacing": 2,
+      "width": 20,
+      "text": "101",
+      "lead_direction": "BOTH"
+    },
+    "fields": [
+      "text",
+      "width",
+      "line_width",
+      "text_height",
+      "lead_direction"
+    ]
+  },
+  {
+    "id": "LEAD_IN_D",
+    "name": "D型引入线",
+    "group": "机位与推出",
+    "clause": "图6.2.16-6",
+    "mode": "POINT",
+    "shape": "lead_d",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4,
+      "spacing": 2,
+      "width": 20,
+      "text": "101",
+      "lead_direction": "BOTH"
+    },
+    "fields": [
+      "text",
+      "width",
+      "line_width",
+      "text_height",
+      "lead_direction"
+    ]
+  },
+  {
+    "id": "UNGUIDED_STOP",
+    "name": "无引导停止标志",
+    "group": "机位与推出",
+    "clause": "图6.2.16-8",
+    "mode": "POINT",
+    "shape": "unguided_stop",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 2,
+      "spacing": 2,
+      "width": 6,
+      "text": "STOP",
+      "stop_board_length14": 6,
+      "stop_board_offset": 11
+    },
+    "fields": [
+      "line_width",
+      "stop_board_length14",
+      "stop_board_offset"
+    ]
+  },
+  {
+    "id": "HYDRANT",
+    "name": "消防栓井",
+    "group": "机坪安全与设备",
+    "clause": "6.2.22",
+    "mode": "POINT",
+    "shape": "hydrant",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 0.2,
+      "spacing": 2,
+      "width": 1,
+      "text": "H1"
+    },
+    "fields": [
+      "text",
+      "width",
+      "text_height"
+    ]
+  },
+  {
+    "id": "JET_BLAST",
+    "name": "喷气尾流警示",
+    "group": "道路与限制使用",
+    "clause": "6.2.27",
+    "mode": "POINT",
+    "shape": "blast",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 0.12,
+      "spacing": 2,
+      "width": 0.7,
+      "text": "小心尾流"
+    },
+    "fields": [
+      "text",
+      "width",
+      "text_height"
+    ]
+  },
+  {
+    "id": "HELI_SAFETY",
+    "name": "直升机位安全线",
+    "group": "机坪安全与设备",
+    "clause": "项目绘图",
+    "mode": "PATH",
+    "shape": "heli_safety",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4,
+      "spacing": 2,
+      "width": 18,
+      "text": "",
+      "color": "#2580cf"
+    },
+    "fields": [
+      "line_width"
+    ]
+  },
+  {
+    "id": "ROAD_ARROW",
+    "name": "行车方向箭头",
+    "group": "道路与限制使用",
+    "clause": "项目道路设计",
+    "mode": "POINT",
+    "shape": "road_arrow",
+    "defaults": {
+      "line_width": 0.15,
+      "text_height": 4,
+      "spacing": 2,
+      "width": 3,
+      "text": "",
+      "arrow_length": 4
+    },
+    "fields": [
+      "width",
+      "arrow_length"
     ]
   }
 ]

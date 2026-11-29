@@ -151,7 +151,97 @@ pub(super) fn draw(painter: &mut Painter, a: &Value, chart: bool) {
         },
     );
     let text = strv(p, "text", "");
+    if shape.starts_with("lead_") {
+        let mut lead = props.clone();
+        lead["lead_only"] = json!(true);
+        lead["lead_type"] = json!(shape.trim_start_matches("lead_").to_uppercase());
+        lead["lead_radius"] = json!(width);
+        lead["stand_number"] = json!(if text.is_empty() { "101" } else { text });
+        lead["number_height"] = json!(h);
+        let end = m.xy([100_f64.max(width * 4.), 0.]);
+        stands::draw(
+            m.painter,
+            &json!({"points":[points[0],end],"props":lead}),
+            false,
+            chart,
+        );
+        return;
+    }
+    let total = editing::route_length(&points);
+    if id == "ICAO_AUX_LEAD" {
+        m.painter.line(
+            &points,
+            color,
+            lw,
+            &[num(p, "dash", 2.).max(0.01), num(p, "gap", 2.).max(0.01)],
+        );
+        if total >= 2. {
+            let tip = 12_f64.min(total * 0.65);
+            let (q, u) = station(&points, tip);
+            let reach = 2_f64.min(tip * 0.5);
+            let v = [-u[1], u[0]];
+            m.painter.line(
+                &[
+                    offset(offset(q, u, -reach), v, -reach * 0.5),
+                    q,
+                    offset(offset(q, u, -reach), v, reach * 0.5),
+                ],
+                color,
+                lw,
+                &[],
+            );
+        }
+        return;
+    }
+    if id == "LEAD_IN" && p["icao_arrow"] == true && total >= 2. {
+        let tip = 12_f64.min(total * 0.65);
+        let neck = tip - 2.5_f64.min(tip * 0.35);
+        let stem = (lw / 2.).max(0.28);
+        let shoulder = stem + 0.85_f64.min(tip * 0.15);
+        let profile = [
+            (0., -stem),
+            (neck, -stem),
+            (neck, -shoulder),
+            (tip, 0.),
+            (neck, shoulder),
+            (neck, stem),
+            (0., stem),
+        ];
+        let poly: Vec<P> = profile
+            .iter()
+            .map(|(s, d)| {
+                let (q, t) = station(&points, *s);
+                offset(q, [-t[1], t[0]], *d)
+            })
+            .collect();
+        m.painter.polygon(&poly, YELLOW, BLACK, 0.13);
+        if total > tip + 0.8 {
+            m.painter
+                .line(&subpath(&points, tip + 0.8, total), YELLOW, lw, &[]);
+        }
+        return;
+    }
     match shape {
+        "heli_safety" => m.painter.line(&points, "#2580cf", lw, &[]),
+        "road_arrow" => {
+            let l = num(p, "arrow_length", 4.).max(0.1);
+            let half = width / 2.;
+            let stem = width * 0.12;
+            m.poly(
+                &[
+                    [-l / 2., -stem],
+                    [l * 0.15, -stem],
+                    [l * 0.15, -half],
+                    [l / 2., 0.],
+                    [l * 0.15, half],
+                    [l * 0.15, stem],
+                    [-l / 2., stem],
+                ],
+                WHITE,
+                "none",
+                0.,
+            );
+        }
         "line" | "dash" | "safety" | "road_edge" | "pushback" => {
             let c = match shape {
                 "safety" => RED,
@@ -441,6 +531,37 @@ pub(super) fn draw(painter: &mut Painter, a: &Value, chart: bool) {
                 );
             }
         }
+        "max_span" => {
+            // Older ACP files encode the limit only in their label text.
+            let legacy = text
+                .split(|c: char| !c.is_ascii_digit() && c != '.')
+                .find_map(|s| s.parse::<f64>().ok());
+            let configured = num(p, "maxspan", 36.);
+            let span = if configured == 36. {
+                legacy.unwrap_or(configured)
+            } else {
+                configured
+            };
+            let value = format!("{} m", span);
+            let body = 9.5 * h / 4.;
+            let tw = (7. * h * 0.4).max(value.chars().count() as f64 * h * 0.4) + 1.;
+            m.rect(
+                -body / 2.,
+                -tw / 2.,
+                body / 2.,
+                tw / 2.,
+                if p["background"] == false {
+                    "none"
+                } else {
+                    BLACK
+                },
+                YELLOW,
+                0.1,
+            );
+            m.text("MAX SPAN", body / 4., 0., YELLOW, h);
+            m.painter.items.last_mut().unwrap()["text_width"] = json!(7. * h * 0.4);
+            m.text(&value, -body / 4., 0., YELLOW, h);
+        }
         "red_label" | "black_label" | "yellow_label" => {
             let (fg, bg) = match shape {
                 "red_label" => (WHITE, RED),
@@ -485,6 +606,17 @@ pub(super) fn draw(painter: &mut Painter, a: &Value, chart: bool) {
             }
             m.poly(&poly, YELLOW, BLACK, 0.1);
             m.text(text, 0., 0., BLACK, h);
+        }
+        "unguided_stop" => {
+            let lw = lw.clamp(0.15, 0.3);
+            m.line(&[[0., -1.], [0., 1.]], YELLOW, lw, &[]);
+            m.line(&[[-2., 0.], [2., 0.]], YELLOW, lw, &[]);
+            let length = num(p, "stop_board_length14", 6.).max(0.1);
+            let top = num(p, "stop_board_offset", 11.);
+            m.line(&[[0., top - length], [0., top]], YELLOW, lw, &[]);
+            m.rect(0.1, top - 2.5, 2.6, top, BLACK, "none", 0.);
+            m.text("STOP", 1.35, top - 1.25, YELLOW, 2.);
+            m.painter.items.last_mut().unwrap()["text_width"] = json!(2.5);
         }
         "turn_start" | "stop" | "push_wait" => {
             let c = if shape == "push_wait" { WHITE } else { YELLOW };
@@ -603,9 +735,70 @@ pub(super) fn draw(painter: &mut Painter, a: &Value, chart: bool) {
             );
             m.text(text, 0., 0., WHITE, h);
         }
-        "pit" => {
-            m.circle((width + 0.4 - lw) / 2., RED, lw, "none");
+        "pit" | "hydrant" => {
+            if shape == "hydrant" {
+                let r = (width + 0.4) / 2.;
+                let square = vec![m.xy([-r, -r]), m.xy([r, -r]), m.xy([r, r]), m.xy([-r, r])];
+                let hole: Vec<P> = (0..96)
+                    .map(|i| {
+                        let t = i as f64 * std::f64::consts::TAU / 96.;
+                        m.xy([width / 2. * t.cos(), width / 2. * t.sin()])
+                    })
+                    .collect();
+                m.painter.polygon(&square, RED, "none", 0.);
+                m.painter.items.last_mut().unwrap()["rings"] = json!([square, hole]);
+            } else {
+                m.circle((width + 0.4 - lw) / 2., RED, lw, "none");
+            }
             m.text(text, (width + 0.4) / 2. + 0.2 + h / 2., 0., WHITE, h);
+        }
+        "blast" => {
+            let half = width / 3_f64.sqrt();
+            let triangle = [[width / 2., 0.], [-width / 2., -half], [-width / 2., half]];
+            m.poly(&triangle, RED, "none", 0.);
+            let center = -width / 6.;
+            let ratio = (1. - 0.02 / (width / 3.)).max(0.1);
+            m.poly(
+                &triangle.map(|q| [center + (q[0] - center) * ratio, q[1] * ratio]),
+                "none",
+                WHITE,
+                0.004,
+            );
+            let chars: Vec<char> = text.chars().collect();
+            let cut = (chars.len() + 1) / 2;
+            for (i, row) in [&chars[..cut], &chars[cut..]].iter().enumerate() {
+                m.text(
+                    &row.iter().collect::<String>(),
+                    width * (0.08 - 0.18 * i as f64),
+                    0.,
+                    WHITE,
+                    h.min(width * 0.15),
+                );
+                m.painter.items.last_mut().unwrap()["text_width"] = json!(width * 0.45);
+            }
+            m.poly(
+                &[
+                    [-width * 0.35, -width * 0.24],
+                    [-width * 0.35, width * 0.04],
+                    [-width * 0.28, width * 0.12],
+                    [-width * 0.20, width * 0.04],
+                    [-width * 0.20, -width * 0.24],
+                ],
+                WHITE,
+                "none",
+                0.,
+            );
+            for spread in [-0.10, 0., 0.10] {
+                m.line(
+                    &[
+                        [-width * 0.275, width * 0.12],
+                        [-width * (0.275 + spread), width * 0.28],
+                    ],
+                    WHITE,
+                    0.008,
+                    &[],
+                );
+            }
         }
         "zebra" => {
             let depth = num(p, "crossing_depth14", 4.);

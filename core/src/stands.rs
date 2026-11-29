@@ -32,9 +32,13 @@ pub(super) fn draw(p: &mut Painter, a: &Value, night: bool, chart: bool) {
     let text = strv(props, "stand_number", strv(a, "name", "101"));
     let h = num(props, "number_height", 4.).max(0.5);
     let kind = strv(props, "lead_type", "A");
-    let r = num(props, "lead_radius", 35.)
-        .max(1.)
-        .min(((length - 18.) * 0.7).max(2.));
+    let lead_only = props["lead_only"] == true;
+    let requested_radius = num(props, "lead_radius", 35.).max(1.);
+    let r = if lead_only {
+        requested_radius
+    } else {
+        requested_radius.min(((length - 18.) * 0.7).max(2.))
+    };
     let sides: Vec<f64> = match strv(props, "lead_direction", "BOTH") {
         "LEFT" => vec![1.],
         "RIGHT" => vec![-1.],
@@ -155,11 +159,23 @@ pub(super) fn draw(p: &mut Painter, a: &Value, night: bool, chart: bool) {
     }
     for path in paths {
         if path.len() > 1 {
-            p.line(&path, yellow, 0.3, &[]);
+            p.line(&path, yellow, num(props, "line_width", 0.3), &[]);
         }
     }
     for (q, angle) in labels {
-        p.text(q, text, h, yellow, angle);
+        if lead_only {
+            let t = angle.to_radians();
+            markings::draw(
+                p,
+                &json!({"points":[q,offset(q,[t.cos(),t.sin()],10.)],"props":{"mark_type":"STAND_NUMBER","text":text,"text_height":h}}),
+                chart,
+            );
+        } else {
+            p.text(q, text, h, yellow, angle);
+        }
+    }
+    if lead_only {
+        return;
     }
     let rows=props["stops"].as_array().cloned().unwrap_or_else(||vec![json!({"id":"default","offset":0.,"lateral":0.,"rotation":0.,"length":num(props,"stop_length",2.),"width":0.15,"shape":"T","aircraft":strv(props,"aircraft_codes","A320")})]);
     for row in rows {

@@ -31,7 +31,10 @@ struct MarkingProperties: View {
     "crossing_skew13": "步道斜角 / °", "surface_length": "铺筑面长度 / m",
     "surface_color": "铺筑面底色", "lda": "可用着陆距离 / m", "bars": "接地带条数",
     "aim_width": "瞄准点宽 / m", "aim_gap": "瞄准点净距 / m", "aim_length": "瞄准点长 / m",
-    "hatch_angle": "填线角度 / °", "hatch_phase": "填线偏移 / m"
+    "hatch_angle": "填线角度 / °", "hatch_phase": "填线偏移 / m",
+    "maxspan": "允许最大翼展 / m", "icao_arrow": "ICAO 引入箭头",
+    "lead_direction": "引入方向", "stop_board_length14": "停止板线长 / m",
+    "stop_board_offset": "停止板偏移 / m", "arrow_length": "箭头长度 / m"
   ]
   func fallback(_ key: String) -> Double {
     if key == "text_height" { return number(props["height"], number(defaults[key], 4)) }
@@ -50,7 +53,13 @@ struct MarkingProperties: View {
       }))
     ForEach((spec["fields"] as? [String] ?? []).filter { $0 != "text" }, id: \.self) { key in
       let label = L(Self.labels[key] ?? key)
-      if ["background", "red_background"].contains(key) {
+      if key == "lead_direction" {
+        Picker(label, selection: Binding(get: { props[key] as? String ?? "BOTH" }, set: { model.update([key: $0]) })) {
+          Text(L("双侧")).tag("BOTH")
+          Text(L("左侧")).tag("LEFT")
+          Text(L("右侧")).tag("RIGHT")
+        }
+      } else if ["background", "red_background", "icao_arrow"].contains(key) {
         Toggle(label, isOn: Binding(get: { props[key] as? Bool ?? defaults[key] as? Bool ?? true }, set: { model.update([key: $0]) }))
       } else if ["surface_color", "category"].contains(key) {
         TextField(label, text: Binding(get: { props[key] as? String ?? defaults[key] as? String ?? "" }, set: { model.update([key: $0]) }))

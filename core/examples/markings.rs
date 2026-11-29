@@ -4,7 +4,7 @@ use airport_canvas_core::Engine;
 use serde_json::json;
 fn main() {
     let mut e = Engine::default();
-    e.request(json!({"op":"add","kind":"APRON","name":"Gallery pavement","points":[[-60.,-60.],[1000.,-60.],[1000.,1170.],[-60.,1170.]],"props":{"fill":"#48515a","shoulder":0.}})).unwrap();
+    e.request(json!({"op":"add","kind":"APRON","name":"Gallery pavement","points":[[-60.,-60.],[1000.,-60.],[1000.,1300.],[-60.,1300.]],"props":{"fill":"#48515a","shoulder":0.}})).unwrap();
     let catalog = e.request(json!({"op":"marking_catalog"})).unwrap();
     for (i, spec) in catalog.as_array().unwrap().iter().enumerate() {
         let x = (i % 7) as f64 * 140.;
@@ -33,6 +33,30 @@ fn main() {
             "No geometry for {}",
             a["name"]
         );
+    }
+    assert_eq!(catalog.as_array().unwrap().len(), 70);
+    let assets = doc["assets"].as_object().unwrap();
+    let geometry = |kind: &str| {
+        let id = assets
+            .iter()
+            .find(|(_, a)| a["props"]["mark_type"] == kind)
+            .unwrap()
+            .0;
+        items.iter().filter(|p| p["id"] == *id).collect::<Vec<_>>()
+    };
+    assert!(geometry("HYDRANT")
+        .iter()
+        .any(|p| p["rings"].as_array().map_or(false, |r| r.len() == 2)));
+    assert!(geometry("JET_BLAST")
+        .iter()
+        .any(|p| p["type"] == "polygon" && p["points"].as_array().unwrap().len() == 3));
+    assert!(geometry("UNGUIDED_STOP")
+        .iter()
+        .any(|p| p["text"] == "STOP"));
+    assert!(geometry("MAX_SPAN").iter().any(|p| p["text"] == "36 m"));
+    for kind in ["LEAD_IN_A", "LEAD_IN_B", "LEAD_IN_C", "LEAD_IN_D"] {
+        assert!(geometry(kind).iter().any(|p| p["text"] == "101"));
+        assert!(geometry(kind).iter().any(|p| p["type"] == "polygon"));
     }
     let saved = e.request(json!({"op":"export_acp"})).unwrap();
     let path = std::env::args()

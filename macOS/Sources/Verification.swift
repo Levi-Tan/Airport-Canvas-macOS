@@ -84,7 +84,7 @@ extension AirportModel {
           userInfo: [NSLocalizedDescriptionKey: "Mac annotations were not restored"])
       }
       example("Marking-Catalog.ACP")
-      guard assets.values.filter({ $0["kind"] as? String == "MARKING" }).count == 61 else {
+      guard assets.values.filter({ $0["kind"] as? String == "MARKING" }).count == markingCatalog.count else {
         throw NSError(domain: "Verify", code: 5, userInfo: [NSLocalizedDescriptionKey: "Marking gallery is incomplete"])
       }
       try canvas.export(to: folder.appendingPathComponent("markings.png"), format: "png", width: 2400)
