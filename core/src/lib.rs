@@ -427,9 +427,11 @@ impl Engine {
             }
             "render" => return Ok(render(&self.doc, strv(&r, "mode", "edit"), &r["hidden"])),
             "svg" => {
-                return Ok(
-                    json!({"svg":svg(&render(&self.doc,strv(&r,"mode","edit"),&r["hidden"]))}),
-                )
+                let mut scene = render(&self.doc, strv(&r, "mode", "edit"), &r["hidden"]);
+                if r["transparent"] == true {
+                    scene["background"] = json!("none");
+                }
+                return Ok(json!({"svg": svg(&scene)}));
             }
             "review" => {
                 let mut issues = vec![];

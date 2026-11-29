@@ -2,7 +2,7 @@
 
 Rust 核心 + SwiftUI / AppKit 原生 macOS 机场平面图编辑器。基于 [Airport Canvas](https://github.com/RXLX-CHINA/Airport-Canvas) 的工程格式、功能设计和 ZSQD 示例重新实现，采用与原项目一致的 **GPL-3.0-only** 协议。
 
-这是独立的 macOS 移植项目，不是原作者发布的官方 Mac 版本。当前版本为 **0.3.0 预览版**，已提供主要绘图工作流，但尚未达到 Windows 版全部功能与几何细节的等价程度。
+这是独立的 macOS 移植项目，不是原作者发布的官方 Mac 版本。当前版本为 **0.4.0 预览版**，已提供主要绘图工作流，但尚未达到 Windows 版全部功能与几何细节的等价程度。
 
 ![Native macOS editor](docs/editor.png)
 
@@ -27,7 +27,7 @@ Rust 核心 + SwiftUI / AppKit 原生 macOS 机场平面图编辑器。基于 [A
 - 跑道边灯 / 中线灯 / 入口灯、滑行道边灯 / 中线灯、进近灯和 PAPI 示意；灯距与显示开关可编辑，支持动画与 GIF 导出。
 - 航图基准点、风向标、热点；A4 / A3 / Letter、横竖向、当前视口裁切、机场名称 / ICAO / 频率 / 图号 / 日期 / 注记 / 署名、指北针、比例尺、图例与整页 PDF / PNG。
 - ACP 打开、保存、另存为和内置 ZSQD 示例。工程采用 Rust `serde_json::Value` 编辑，保留未修改的原字段；完整对象属性编辑器可查看和修改嵌套字段。
-- 位图底图导入、实际宽度校准和工程内嵌保存；PNG / SVG / PDF / GIF 导出；ACP Finder 文件关联；偏好与画布快捷键保存。
+- 位图底图导入、实际宽度校准和工程内嵌保存；PNG / SVG / PDF / GIF 导出，PSD / PPTX 分层导出与五模式 ZIP 打包；ACP Finder 文件关联；偏好与画布快捷键保存。
 
 ## 使用
 
@@ -52,7 +52,7 @@ Rust 核心 + SwiftUI / AppKit 原生 macOS 机场平面图编辑器。基于 [A
 
 当前版本重写了交互与渲染器，**读取并保留 ACP 字段不代表已经执行所有字段对应的 Windows 业务逻辑**。特别是复杂路口的全部规范圆角和反向引导分支、完整逻辑分段拓扑、组合机位及子对象约束、扩展机坪标识、专用字形和部分标志细节、规则审阅、原版排版配置与动态灯光构型仍未完整迁移。旧工程可以打开和继续编辑，但画面不会与 Windows 版逐像素一致。
 
-新路线可通过「连接路线」工具建立 movement 记录，再生成方向牌。绑定入口位于「机场 → 绑定来源」，机坪布尔运算位于「机场 → 道面布尔运算」；差集以最后点击的主对象减去其余选区。审阅仅检查无效宽度与跑道长宽关系。分层 PSD / PPTX、多模式 ZIP、原版自定义快捷键配置文件导入尚未提供。Mac 排版参数保存在 `meta.macos_chart_layout`，原版 `chart_f8` 字段保留。
+新路线可通过「连接路线」工具建立 movement 记录，再生成方向牌。绑定入口位于「机场 → 绑定来源」，机坪布尔运算位于「机场 → 道面布尔运算」；差集以最后点击的主对象减去其余选区。审阅仅检查无效宽度与跑道长宽关系。原版自定义快捷键配置文件导入尚未提供。PSD / PPTX 以相邻对象绘制批次保存图层并保留叠放顺序，PPTX 图层为可独立移动的 PNG 图片对象，不是可逐节点编辑的矢量形状。支持透明背景；ZIP 包含五种模式各自的 PNG / SVG / PDF、ACP 源工程及清单。SVG 暂不包含位图底图。Mac 排版参数保存在 `meta.macos_chart_layout`，原版 `chart_f8` 字段保留。
 
 0.2 修正了新建工程和底图的 ACP 结构。新示例和 Mac 保存的工程已通过上游 `AirportScene` 数据模型校验。建筑和远机位按原版基础类型保存；尚无直接原版对应物的 Mac 自由灯光、标记牌和注记保存在 `meta.macos_objects`，由 Mac 恢复，Windows 不显示这些专用元素。这种兼容性不代表两个版本的渲染完全一致。
 
@@ -98,6 +98,6 @@ cat /tmp/airport-check/result.txt
 
 ## English
 
-Airport Canvas for macOS is an independent native port with a Rust document/geometry core and a SwiftUI/AppKit editor. The 0.3.0 preview supports editable ACP projects, the bundled ZSQD example, airport drafting, node editing, five display modes, schematic lighting, chart layout, calibrated backgrounds, and PNG/SVG/PDF/GIF export. Requires macOS 14 or newer. Apple Silicon binaries are available in Releases; Intel Macs can build from source.
+Airport Canvas for macOS is an independent native port with a Rust document/geometry core and a SwiftUI/AppKit editor. The 0.4.0 preview supports editable ACP projects, the bundled ZSQD example, airport drafting, node editing, five display modes, schematic lighting, chart layout, calibrated backgrounds, and PNG/SVG/PDF/GIF export. Requires macOS 14 or newer. Apple Silicon binaries are available in Releases; Intel Macs can build from source.
 
-This preview does **not** yet reproduce all Windows topology, extended apron markings, specialized lettering, compound stand configurations, rule checking, layered exports or chart settings. Version 0.3 adds 61 parameterized marking templates, a native catalog and type-specific inspector. Version 0.2 adds route connections, Bezier handles, associative editing, polygon booleans with holes, A/B/C/D stand approaches and configurable aircraft stop lines. Unknown ACP fields are preserved, but preservation does not imply feature parity. The interface supports English and Simplified Chinese through Settings. Source and binaries are distributed under **GPL-3.0-only**, matching the original project by 刃下狼血.
+This preview does **not** yet reproduce all Windows topology, extended apron markings, specialized lettering, compound stand configurations, rule checking, or all chart settings. Version 0.4 adds PSD/PPTX layers, transparent exports and a ZIP containing all five view modes with ACP source. PPTX layers are separate raster picture objects. Version 0.3 adds 61 parameterized marking templates, a native catalog and type-specific inspector. Version 0.2 adds route connections, Bezier handles, associative editing, polygon booleans with holes, A/B/C/D stand approaches and configurable aircraft stop lines. Unknown ACP fields are preserved, but preservation does not imply feature parity. The interface supports English and Simplified Chinese through Settings. Source and binaries are distributed under **GPL-3.0-only**, matching the original project by 刃下狼血.

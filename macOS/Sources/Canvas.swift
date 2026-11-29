@@ -717,17 +717,16 @@ final class AirportCanvasView: NSView {
     needsDisplay = true
   }
   override func keyUp(with e: NSEvent) { if e.keyCode == 49 { spaceDown = false } }
-  func export(to url: URL, format: String, width: Int) throws {
-    let b = model.scene["bounds"] as? [Double] ?? [-500, -500, 500, 500]
-    let w = b[2] - b[0] + 200
-    let h = b[3] - b[1] + 200
-    let size = CGSize(width: Double(width), height: max(1.0, Double(width) * h / w))
-    let center = CGPoint(x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2)
+  func export(to url: URL, format: String, width: Int, transparent: Bool = false) throws {
+    let frame = exportFrame(width: width)
+    let size = CGSize(width: frame.width, height: frame.height)
+    let center = frame.center
+    let w = Double(frame.width) / frame.scale
     if format == "pdf" {
       var rect = CGRect(origin: .zero, size: size)
       guard let c = CGContext(url as CFURL, mediaBox: &rect, nil) else { return }
       c.beginPDFPage(nil)
-      drawExport(c, size: size, center: center, scale: size.width / w, frame: 0)
+      drawExport(c, size: size, center: center, scale: size.width / w, frame: 0, transparent: transparent)
       c.endPDFPage()
       c.closePDF()
       return
@@ -750,7 +749,7 @@ final class AirportCanvasView: NSView {
           bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
           bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
       else { return }
-      drawExport(c, size: size, center: center, scale: size.width / w, frame: frame)
+      drawExport(c, size: size, center: center, scale: size.width / w, frame: frame, transparent: transparent)
       if let image = c.makeImage() {
         CGImageDestinationAddImage(
           destination, image,
@@ -764,11 +763,13 @@ final class AirportCanvasView: NSView {
         domain: "AirportCanvas", code: 1, userInfo: [NSLocalizedDescriptionKey: "导出文件写入失败"])
     }
   }
-  func drawExport(_ c: CGContext, size: CGSize, center: CGPoint, scale: CGFloat, frame: Int) {
+  func drawExport(_ c: CGContext, size: CGSize, center: CGPoint, scale: CGFloat, frame: Int, transparent: Bool = false) {
     let old = NSGraphicsContext.current
     NSGraphicsContext.current = NSGraphicsContext(cgContext: c, flipped: false)
-    c.setFillColor(NSColor(hex: model.scene["background"] as? String ?? "#ffffff").cgColor)
-    c.fill(CGRect(origin: .zero, size: size))
+    if !transparent {
+      c.setFillColor(NSColor(hex: model.scene["background"] as? String ?? "#ffffff").cgColor)
+      c.fill(CGRect(origin: .zero, size: size))
+    }
     c.saveGState()
     transform(c, size: size, center: center, scale: scale)
     drawBitmaps(c)

@@ -2,7 +2,7 @@
 
 The user requested an ongoing autonomous macOS port of Airport Canvas, with an Apple-native UI, limited targeted testing, the original GPL-3.0-only license, and public GitHub releases. The user also explicitly allowed opening new Codex chats to continue the work.
 
-## Current state: 0.3.0
+## Current state: 0.4.0
 
 - Windows checkout: `C:\Users\cyxba\Project\AirportCanvas`
 - Upstream checkout: `C:\Users\cyxba\Project\Airport-Canvas-upstream`
@@ -22,7 +22,7 @@ The user requested an ongoing autonomous macOS port of Airport Canvas, with an A
 ## Next substantive work
 
 1. Continue extended apron marking families and special figure variants. The 0.3 batch implements 61 base catalog templates in `core/src/markings.rs`, shared JSON defaults / editable fields, native `Markings.swift`, and an editable gallery. Still missing separate LEAD_IN_A/B/C/D catalog tools, unguided stop board, hydrant, jet-blast triangle, latest MAX_SPAN panel variant, specialized font outlines and apron_markings extensions. Do not claim standards certification.
-2. Add layered PSD/PPTX and multi-mode ZIP export with working artifacts, native export UI and accurate transparency. The original user explicitly prioritizes usable original features over extra testing or speculative defensive architecture.
+2. Layered PSD/PPTX, transparent backgrounds and five-mode ZIP shipped in 0.4 via `macOS/Sources/LayeredExport.swift`. Layers are adjacent object paint runs (preserves stack order), cropped RGBA; PPTX layers are picture objects. PSD includes Unicode names and flattened RGBA composite. ZIP includes PNG/SVG/PDF per mode, ACP and manifest. Native check: AIRPORT_CANVAS_VERIFY=/tmp/export-check AIRPORT_CANVAS_VERIFY_LAYERED=1 <app binary>. SVG bitmap embedding and original chart configuration interoperability remain work.
 3. Improve original chart layout interoperability and interactive placement/crop tools.
 4. Fill remaining lighting configurations, reverse guidance branches, logical segment editing, compound stands and bound child objects.
 

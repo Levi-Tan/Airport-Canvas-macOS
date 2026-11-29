@@ -78,6 +78,10 @@ struct EditorCommands: Commands {
         Button(L("PNG 图片…")) { model.export("png") }
         Button(L("SVG 矢量图…")) { model.export("svg") }
         Button(L("PDF 矢量图…")) { model.export("pdf") }
+          Button(L("分层 PSD…")) { model.export("psd") }
+          Button(L("分层 PPTX…")) { model.export("pptx") }
+          Button(L("多模式 ZIP…")) { model.export("zip") }
+          Toggle(L("透明背景"), isOn: $model.exportTransparent)
         Button(L("灯光动画 GIF…")) {
           let old = model.mode
           model.mode = .lighting
@@ -320,6 +324,10 @@ struct EditorView: View {
           Button(L("PNG…")) { model.export("png") }
           Button(L("SVG…")) { model.export("svg") }
           Button(L("PDF…")) { model.export("pdf") }
+          Button(L("分层 PSD…")) { model.export("psd") }
+          Button(L("分层 PPTX…")) { model.export("pptx") }
+          Button(L("多模式 ZIP…")) { model.export("zip") }
+          Toggle(L("透明背景"), isOn: $model.exportTransparent)
           Button(L("灯光 GIF…")) {
             model.mode = .lighting
             model.export("gif")

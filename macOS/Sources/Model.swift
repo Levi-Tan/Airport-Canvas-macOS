@@ -122,6 +122,7 @@ final class AirportModel: ObservableObject {
   @Published var animate = UserDefaults.standard.object(forKey: "animate") as? Bool ?? true {
     didSet { UserDefaults.standard.set(animate, forKey: "animate") }
   }
+  @Published var exportTransparent = false
   @Published var exportWidth =
     UserDefaults.standard.object(forKey: "exportWidth") as? Double ?? 2400.0
   { didSet { UserDefaults.standard.set(exportWidth, forKey: "exportWidth") } }
@@ -459,10 +460,14 @@ final class AirportModel: ObservableObject {
     do {
       if format == "svg" {
         let r =
-          request(["op": "svg", "mode": mode.rawValue, "hidden": Array(hidden)]) as? JSON ?? [:]
+          request(["op": "svg", "mode": mode.rawValue, "hidden": Array(hidden), "transparent": exportTransparent]) as? JSON ?? [:]
         try Data((r["svg"] as? String ?? "").utf8).write(to: u)
+      } else if format == "zip" {
+        try exportBundle(to: u, width: Int(exportWidth))
+      } else if ["psd", "pptx"].contains(format) {
+        try canvas?.exportLayered(to: u, format: format, width: Int(exportWidth), transparent: exportTransparent)
       } else {
-        try canvas?.export(to: u, format: format, width: Int(exportWidth))
+        try canvas?.export(to: u, format: format, width: Int(exportWidth), transparent: exportTransparent)
       }
       status = "已导出 \(u.lastPathComponent)"
     } catch { self.error = error.localizedDescription }

@@ -6,6 +6,10 @@ import UniformTypeIdentifiers
 
 extension AirportModel {
   func verifyOutputs(_ folder: URL) {
+    if ProcessInfo.processInfo.environment["AIRPORT_CANVAS_VERIFY_LAYERED"] == "1" {
+      verifyLayered(folder)
+      return
+    }
     do {
       try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
       example()
@@ -91,6 +95,30 @@ extension AirportModel {
         "PASS: 167-asset ACP roundtrip; five PNG/SVG views; PDF; layout; GIF; native showcase; hole hit-testing; Windows-compatible serialization and Mac annotation restoration.\n"
           .utf8
       ).write(to: folder.appendingPathComponent("result.txt"))
+    } catch {
+      try? Data("FAIL: \(error)\n".utf8).write(to: folder.appendingPathComponent("result.txt"))
+    }
+    NSApp.terminate(nil)
+  }
+}
+
+extension AirportModel {
+  func verifyLayered(_ folder: URL) {
+    do {
+      try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+      example("Native-Showcase.ACP")
+      mode = .edit
+      guard let canvas else { throw exportError("Missing canvas") }
+      for transparent in [false, true] {
+        let suffix = transparent ? "transparent" : "opaque"
+        for format in ["psd", "pptx"] {
+          try canvas.exportLayered(to: folder.appendingPathComponent("\(suffix).\(format)"), format: format, width: 700, transparent: transparent)
+        }
+        try canvas.export(to: folder.appendingPathComponent("\(suffix).png"), format: "png", width: 700, transparent: transparent)
+      }
+      exportTransparent = true
+      try exportBundle(to: folder.appendingPathComponent("modes.zip"), width: 600)
+      try Data("PASS: native PSD/PPTX opaque and transparent exports; five-mode ZIP.\n".utf8).write(to: folder.appendingPathComponent("result.txt"))
     } catch {
       try? Data("FAIL: \(error)\n".utf8).write(to: folder.appendingPathComponent("result.txt"))
     }
