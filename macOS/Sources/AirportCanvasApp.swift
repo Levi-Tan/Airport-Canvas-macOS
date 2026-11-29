@@ -68,6 +68,7 @@ struct EditorCommands: Commands {
       Button(L("打开 ZSQD 示例")) { model.example() }
       Button(L("机位与连接示例")) { model.example("Native-Showcase.ACP") }
       Button(L("标识目录示例")) { model.example("Marking-Catalog.ACP") }
+      Button(L("机坪标识示例")) { model.example("Apron-Markings.ACP") }
       Divider()
       Button(L("保存")) { model.save() }.keyboardShortcut("s")
       Button(L("另存为…")) { model.save(asNew: true) }.keyboardShortcut(

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //! Parameterized marking templates adapted from upstream marking_catalog.py.
 use super::*;
+#[path = "apron_markings.rs"]
+mod apron;
 const WHITE: &str = "#ffffff";
 const YELLOW: &str = "#ffdb64";
 const RED: &str = "#cf383e";
@@ -151,6 +153,17 @@ pub(super) fn draw(painter: &mut Painter, a: &Value, chart: bool) {
         },
     );
     let text = strv(p, "text", "");
+    if shape.starts_with("apron_") {
+        // Area presets use their first edge as the local frame.
+        if strv(spec, "mode", "") == "AREA" && points.len() > 1 {
+            let t = (points[1][1] - points[0][1]).atan2(points[1][0] - points[0][0]);
+            m.u = [t.cos(), t.sin()];
+            m.v = [-t.sin(), t.cos()];
+            m.angle = t.to_degrees();
+        }
+        apron::draw(&mut m, p, shape, &points);
+        return;
+    }
     if shape.starts_with("lead_") {
         let mut lead = props.clone();
         lead["lead_only"] = json!(true);
@@ -677,42 +690,10 @@ pub(super) fn draw(painter: &mut Painter, a: &Value, chart: bool) {
                     p,
                     "hatch_angle",
                     if shape == "pallets" { angle } else { 45. },
-                )
-                .to_radians();
-                let u = [angle.cos(), angle.sin()];
-                let v = [-u[1], u[0]];
-                let local: Vec<P> = points
-                    .iter()
-                    .map(|q| [q[0] * u[0] + q[1] * u[1], q[0] * v[0] + q[1] * v[1]])
-                    .collect();
-                let lo = local.iter().map(|q| q[1]).fold(f64::INFINITY, f64::min);
-                let hi = local.iter().map(|q| q[1]).fold(f64::NEG_INFINITY, f64::max);
-                let pitch =
-                    (num(p, "spacing", 2.) + if shape == "pallets" { 0. } else { lw }).max(0.1);
-                let mut y =
-                    (lo / pitch).floor() * pitch + num(p, "hatch_phase", 0.).rem_euclid(pitch);
-                while y <= hi {
-                    let mut hits = vec![];
-                    for i in 0..local.len() {
-                        let a = local[i];
-                        let b = local[(i + 1) % local.len()];
-                        if (a[1] <= y && y < b[1]) || (b[1] <= y && y < a[1]) {
-                            hits.push(a[0] + (y - a[1]) * (b[0] - a[0]) / (b[1] - a[1]));
-                        }
-                    }
-                    hits.sort_by(f64::total_cmp);
-                    for pair in hits.chunks_exact(2) {
-                        m.painter.line(
-                            &[
-                                [pair[0] * u[0] + y * v[0], pair[0] * u[1] + y * v[1]],
-                                [pair[1] * u[0] + y * v[0], pair[1] * u[1] + y * v[1]],
-                            ],
-                            c,
-                            lw,
-                            &[],
-                        );
-                    }
-                    y += pitch;
+                );
+                let pitch = num(p, "spacing", 2.) + if shape == "pallets" { 0. } else { lw };
+                for segment in apron::hatch(&points, pitch, angle, num(p, "hatch_phase", 0.)) {
+                    m.painter.line(&segment, c, lw, &[]);
                 }
             }
             if !text.is_empty() {

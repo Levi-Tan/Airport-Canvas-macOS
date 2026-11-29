@@ -4,7 +4,7 @@ use airport_canvas_core::Engine;
 use serde_json::json;
 fn main() {
     let mut e = Engine::default();
-    e.request(json!({"op":"add","kind":"APRON","name":"Gallery pavement","points":[[-60.,-60.],[1000.,-60.],[1000.,1300.],[-60.,1300.]],"props":{"fill":"#48515a","shoulder":0.}})).unwrap();
+    e.request(json!({"op":"add","kind":"APRON","name":"Gallery pavement","points":[[-60.,-60.],[1000.,-60.],[1000.,1430.],[-60.,1430.]],"props":{"fill":"#48515a","shoulder":0.}})).unwrap();
     let catalog = e.request(json!({"op":"marking_catalog"})).unwrap();
     for (i, spec) in catalog.as_array().unwrap().iter().enumerate() {
         let x = (i % 7) as f64 * 140.;
@@ -34,7 +34,7 @@ fn main() {
             a["name"]
         );
     }
-    assert_eq!(catalog.as_array().unwrap().len(), 70);
+    assert_eq!(catalog.as_array().unwrap().len(), 76);
     let assets = doc["assets"].as_object().unwrap();
     let geometry = |kind: &str| {
         let id = assets

@@ -34,7 +34,11 @@ struct MarkingProperties: View {
     "hatch_angle": "填线角度 / °", "hatch_phase": "填线偏移 / m",
     "maxspan": "允许最大翼展 / m", "icao_arrow": "ICAO 引入箭头",
     "lead_direction": "引入方向", "stop_board_length14": "停止板线长 / m",
-    "stop_board_offset": "停止板偏移 / m", "arrow_length": "箭头长度 / m"
+    "stop_board_offset": "停止板偏移 / m", "arrow_length": "箭头长度 / m",
+    "bay_length": "车位长度 / m", "direction_arrow": "停车方向箭头",
+    "show_home": "显示回位圆", "home_diameter": "回位圆外径 / m",
+    "home_dx": "回位点横移 / m", "home_dy": "回位点纵移 / m",
+    "home_white19": "回位圆白色底色", "row_spacing": "内部行距 / m"
   ]
   func fallback(_ key: String) -> Double {
     if key == "text_height" { return number(props["height"], number(defaults[key], 4)) }
@@ -59,7 +63,7 @@ struct MarkingProperties: View {
           Text(L("左侧")).tag("LEFT")
           Text(L("右侧")).tag("RIGHT")
         }
-      } else if ["background", "red_background", "icao_arrow"].contains(key) {
+      } else if ["background", "red_background", "icao_arrow", "direction_arrow", "show_home", "home_white19"].contains(key) {
         Toggle(label, isOn: Binding(get: { props[key] as? Bool ?? defaults[key] as? Bool ?? true }, set: { model.update([key: $0]) }))
       } else if ["surface_color", "category"].contains(key) {
         TextField(label, text: Binding(get: { props[key] as? String ?? defaults[key] as? String ?? "" }, set: { model.update([key: $0]) }))

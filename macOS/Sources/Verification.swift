@@ -6,6 +6,25 @@ import UniformTypeIdentifiers
 
 extension AirportModel {
   func verifyOutputs(_ folder: URL) {
+    if ProcessInfo.processInfo.environment["AIRPORT_CANVAS_VERIFY_APRON"] == "1" {
+      do {
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        example("Apron-Markings.ACP")
+        guard let canvas, assets.values.filter({ $0["kind"] as? String == "MARKING" }).count == 8 else {
+          throw exportError("Apron detail example is incomplete")
+        }
+        mode = .edit
+        try canvas.export(to: folder.appendingPathComponent("apron.png"), format: "png", width: 1600)
+        let result = request(["op": "svg", "mode": "edit"]) as? JSON ?? [:]
+        try Data((result["svg"] as? String ?? "").utf8).write(to: folder.appendingPathComponent("apron.svg"))
+        try Data(jsonText(request(["op": "export_acp"])).utf8).write(to: folder.appendingPathComponent("apron.ACP"))
+        try Data("PASS: native apron detail example PNG/SVG and ACP export.\n".utf8).write(to: folder.appendingPathComponent("result.txt"))
+      } catch {
+        try? Data("FAIL: \(error)\n".utf8).write(to: folder.appendingPathComponent("result.txt"))
+      }
+      NSApp.terminate(nil)
+      return
+    }
     if ProcessInfo.processInfo.environment["AIRPORT_CANVAS_VERIFY_LAYERED"] == "1" {
       verifyLayered(folder)
       return

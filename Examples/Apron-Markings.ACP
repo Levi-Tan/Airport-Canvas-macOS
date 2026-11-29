@@ -1,0 +1,547 @@
+{
+  "assets": {
+    "MAC-1795945926779-1": {
+      "id": "MAC-1795945926779-1",
+      "kind": "APRON",
+      "name": "Apron detail pavement",
+      "points": [
+        [
+          -10.0,
+          -12.0
+        ],
+        [
+          85.0,
+          -12.0
+        ],
+        [
+          85.0,
+          62.0
+        ],
+        [
+          -10.0,
+          62.0
+        ]
+      ],
+      "props": {
+        "auto_markings": true,
+        "center_visible": true,
+        "closed": false,
+        "corner_radius": 25.0,
+        "edges_visible": true,
+        "fill": "#48515a",
+        "flow": "BOTH",
+        "height": 8.0,
+        "label_a": "18",
+        "label_b": "36",
+        "light_spacing": 30.0,
+        "lights_enabled": true,
+        "mark_type": "HOLD_A",
+        "shoulder": 0.0,
+        "text": "A →",
+        "width": 2.0
+      }
+    },
+    "MAC-1795945926779-2": {
+      "id": "MAC-1795945926779-2",
+      "kind": "MARKING",
+      "name": "VEHICLE_BELT",
+      "points": [
+        [
+          5.0,
+          0.0
+        ],
+        [
+          15.0,
+          0.0
+        ]
+      ],
+      "props": {
+        "bay_length": 10,
+        "closed": false,
+        "direction_arrow": true,
+        "flow": "BOTH",
+        "line_width": 0.125,
+        "mark_type": "VEHICLE_BELT",
+        "shoulder": 0.0,
+        "text": "传送带车",
+        "text_height": 0.75,
+        "width": 3
+      }
+    },
+    "MAC-1795945926784-4": {
+      "id": "MAC-1795945926784-4",
+      "kind": "MARKING",
+      "name": "VEHICLE_TRACTOR",
+      "points": [
+        [
+          5.0,
+          11.0
+        ],
+        [
+          15.0,
+          11.0
+        ]
+      ],
+      "props": {
+        "bay_length": 10,
+        "closed": false,
+        "direction_arrow": true,
+        "flow": "BOTH",
+        "line_width": 0.125,
+        "mark_type": "VEHICLE_TRACTOR",
+        "shoulder": 0.0,
+        "text": "飞机牵引车",
+        "text_height": 0.75,
+        "width": 4.5
+      }
+    },
+    "MAC-1795945926784-6": {
+      "id": "MAC-1795945926784-6",
+      "kind": "MARKING",
+      "name": "VEHICLE_BUS",
+      "points": [
+        [
+          5.0,
+          22.0
+        ],
+        [
+          15.0,
+          22.0
+        ]
+      ],
+      "props": {
+        "bay_length": 14,
+        "closed": false,
+        "direction_arrow": true,
+        "flow": "BOTH",
+        "line_width": 0.125,
+        "mark_type": "VEHICLE_BUS",
+        "shoulder": 0.0,
+        "text": "摆渡车",
+        "text_height": 0.75,
+        "width": 4.5
+      }
+    },
+    "MAC-1795945926785-10": {
+      "id": "MAC-1795945926785-10",
+      "kind": "MARKING",
+      "name": "VEHICLE_SERVICE",
+      "points": [
+        [
+          5.0,
+          44.0
+        ],
+        [
+          15.0,
+          44.0
+        ]
+      ],
+      "props": {
+        "bay_length": 10,
+        "closed": false,
+        "direction_arrow": true,
+        "flow": "BOTH",
+        "line_width": 0.125,
+        "mark_type": "VEHICLE_SERVICE",
+        "shoulder": 0.0,
+        "text": "通用保障车",
+        "text_height": 0.75,
+        "width": 4
+      }
+    },
+    "MAC-1795945926785-8": {
+      "id": "MAC-1795945926785-8",
+      "kind": "MARKING",
+      "name": "VEHICLE_PLATFORM",
+      "points": [
+        [
+          5.0,
+          33.0
+        ],
+        [
+          15.0,
+          33.0
+        ]
+      ],
+      "props": {
+        "bay_length": 12,
+        "closed": false,
+        "direction_arrow": true,
+        "flow": "BOTH",
+        "line_width": 0.125,
+        "mark_type": "VEHICLE_PLATFORM",
+        "shoulder": 0.0,
+        "text": "平台车",
+        "text_height": 0.75,
+        "width": 5
+      }
+    },
+    "MAC-1795945926786-12": {
+      "id": "MAC-1795945926786-12",
+      "kind": "MARKING",
+      "name": "BRIDGE_COMPOSITE",
+      "points": [
+        [
+          40.0,
+          0.0
+        ],
+        [
+          70.0,
+          0.0
+        ],
+        [
+          70.0,
+          12.0
+        ],
+        [
+          40.0,
+          12.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "home_diameter": 6.0,
+        "home_dx": 2.0,
+        "home_dy": 1.0,
+        "home_white19": false,
+        "line_width": 0.125,
+        "mark_type": "BRIDGE_COMPOSITE",
+        "shoulder": 0.0,
+        "show_home": true,
+        "spacing": 2,
+        "width": 23.0
+      }
+    },
+    "MAC-1795945926787-14": {
+      "id": "MAC-1795945926787-14",
+      "kind": "MARKING",
+      "name": "TRANSFER",
+      "points": [
+        [
+          40.0,
+          20.0
+        ],
+        [
+          70.0,
+          20.0
+        ],
+        [
+          70.0,
+          32.0
+        ],
+        [
+          40.0,
+          32.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "home_diameter": 6.0,
+        "home_dx": 2.0,
+        "home_dy": 1.0,
+        "line_width": 0.15,
+        "mark_type": "TRANSFER",
+        "row_spacing": 2,
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "车辆中转区",
+        "text_height": 0.75,
+        "width": 18.0
+      }
+    },
+    "MAC-1795945926788-16": {
+      "id": "MAC-1795945926788-16",
+      "kind": "MARKING",
+      "name": "TEMP_WAIT",
+      "points": [
+        [
+          40.0,
+          40.0
+        ],
+        [
+          70.0,
+          40.0
+        ],
+        [
+          70.0,
+          52.0
+        ],
+        [
+          40.0,
+          52.0
+        ]
+      ],
+      "props": {
+        "closed": false,
+        "flow": "BOTH",
+        "home_diameter": 6.0,
+        "home_dx": 2.0,
+        "home_dy": 1.0,
+        "line_width": 0.1,
+        "mark_type": "TEMP_WAIT",
+        "shoulder": 0.0,
+        "spacing": 2.0,
+        "text": "临时作业等待区",
+        "text_height": 0.75,
+        "width": 18.0
+      }
+    }
+  },
+  "bitmap_layers": {},
+  "format": "runway-generator-scene",
+  "generated_overrides": {},
+  "groups": {},
+  "junctions": {},
+  "meta": {
+    "crs": "LOCAL_DESIGN",
+    "design_date": "1970-01-01",
+    "macos_objects": {
+      "MAC-1795945926783-3": {
+        "id": "MAC-1795945926783-3",
+        "kind": "SIGN",
+        "name": "VEHICLE_BELT",
+        "points": [
+          [
+            22.0,
+            0.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 0.7,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "VEHICLE_BELT",
+          "width": 2.0
+        }
+      },
+      "MAC-1795945926784-5": {
+        "id": "MAC-1795945926784-5",
+        "kind": "SIGN",
+        "name": "VEHICLE_TRACTOR",
+        "points": [
+          [
+            22.0,
+            11.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 0.7,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "VEHICLE_TRACTOR",
+          "width": 2.0
+        }
+      },
+      "MAC-1795945926784-7": {
+        "id": "MAC-1795945926784-7",
+        "kind": "SIGN",
+        "name": "VEHICLE_BUS",
+        "points": [
+          [
+            22.0,
+            22.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 0.7,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "VEHICLE_BUS",
+          "width": 2.0
+        }
+      },
+      "MAC-1795945926785-9": {
+        "id": "MAC-1795945926785-9",
+        "kind": "SIGN",
+        "name": "VEHICLE_PLATFORM",
+        "points": [
+          [
+            22.0,
+            33.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 0.7,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "VEHICLE_PLATFORM",
+          "width": 2.0
+        }
+      },
+      "MAC-1795945926786-11": {
+        "id": "MAC-1795945926786-11",
+        "kind": "SIGN",
+        "name": "VEHICLE_SERVICE",
+        "points": [
+          [
+            22.0,
+            44.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 0.7,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "VEHICLE_SERVICE",
+          "width": 2.0
+        }
+      },
+      "MAC-1795945926787-13": {
+        "id": "MAC-1795945926787-13",
+        "kind": "SIGN",
+        "name": "BRIDGE_COMPOSITE",
+        "points": [
+          [
+            55.0,
+            -3.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 0.7,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "BRIDGE_COMPOSITE",
+          "width": 2.0
+        }
+      },
+      "MAC-1795945926788-15": {
+        "id": "MAC-1795945926788-15",
+        "kind": "SIGN",
+        "name": "TRANSFER",
+        "points": [
+          [
+            55.0,
+            17.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 0.7,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "TRANSFER",
+          "width": 2.0
+        }
+      },
+      "MAC-1795945926789-17": {
+        "id": "MAC-1795945926789-17",
+        "kind": "SIGN",
+        "name": "TEMP_WAIT",
+        "points": [
+          [
+            55.0,
+            37.0
+          ]
+        ],
+        "props": {
+          "auto_markings": true,
+          "center_visible": true,
+          "closed": false,
+          "corner_radius": 25.0,
+          "edges_visible": true,
+          "flow": "BOTH",
+          "height": 0.7,
+          "label_a": "18",
+          "label_b": "36",
+          "light_spacing": 30.0,
+          "lights_enabled": true,
+          "mark_type": "HOLD_A",
+          "shoulder": 7.5,
+          "text": "TEMP_WAIT",
+          "width": 2.0
+        }
+      }
+    },
+    "magnetic_declination": 0,
+    "name": "Untitled Airport",
+    "units": "m"
+  },
+  "movements": {},
+  "overrides": [],
+  "scenario": {
+    "active_stands": [],
+    "aircraft_length": 40,
+    "aircraft_wingspan": 36,
+    "closed_assets": [],
+    "cockpit_to_nosewheel": null,
+    "date": "1970-01-01",
+    "name": "Day",
+    "night": false,
+    "permitted_movements": [],
+    "rvr": 1000,
+    "show_simulation": false,
+    "wheelbase": null
+  },
+  "version": 1
+}

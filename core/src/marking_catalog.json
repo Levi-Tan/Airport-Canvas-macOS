@@ -860,17 +860,17 @@
     "group": "机坪安全与设备",
     "clause": "6.2.20(3)",
     "mode": "AREA",
-    "shape": "temp_wait",
+    "shape": "apron_temp",
     "defaults": {
       "line_width": 0.1,
-      "text_height": 1,
+      "text_height": 0.75,
       "spacing": 2.0,
       "width": 18.0,
       "text": "临时作业等待区"
     },
     "fields": [
-      "line_width",
       "text",
+      "line_width",
       "text_height"
     ]
   },
@@ -880,21 +880,27 @@
     "group": "机坪安全与设备",
     "clause": "6.2.20(4)",
     "mode": "AREA",
-    "shape": "red_hatch",
+    "shape": "apron_bridge",
     "defaults": {
       "line_width": 0.1,
       "text_height": 4.0,
       "spacing": 2,
       "width": 18.0,
-      "text": ""
+      "text": "",
+      "show_home": false,
+      "home_diameter": 3,
+      "home_dx": 0,
+      "home_dy": 0,
+      "home_white19": false
     },
     "fields": [
       "line_width",
       "spacing",
-      "text",
-      "text_height",
-      "hatch_angle",
-      "hatch_phase"
+      "show_home",
+      "home_diameter",
+      "home_dx",
+      "home_dy",
+      "home_white19"
     ]
   },
   {
@@ -985,18 +991,20 @@
     "group": "机坪安全与设备",
     "clause": "6.2.20(8)",
     "mode": "AREA",
-    "shape": "white_area",
+    "shape": "apron_transfer",
     "defaults": {
       "line_width": 0.15,
-      "text_height": 0.8,
+      "text_height": 0.75,
       "spacing": 2.0,
       "width": 18.0,
-      "text": "车辆中转区"
+      "text": "车辆中转区",
+      "row_spacing": 2
     },
     "fields": [
-      "line_width",
       "text",
-      "text_height"
+      "line_width",
+      "text_height",
+      "row_spacing"
     ]
   },
   {
@@ -1410,6 +1418,152 @@
     "fields": [
       "width",
       "arrow_length"
+    ]
+  },
+  {
+    "id": "VEHICLE_BELT",
+    "name": "传送带车位",
+    "group": "机坪车位预设",
+    "clause": "6.2.20(6) 表6.2.20",
+    "mode": "POINT",
+    "shape": "apron_vehicle",
+    "defaults": {
+      "width": 3,
+      "bay_length": 10,
+      "line_width": 0.125,
+      "text_height": 0.75,
+      "text": "传送带车",
+      "direction_arrow": true
+    },
+    "fields": [
+      "text",
+      "width",
+      "bay_length",
+      "line_width",
+      "text_height",
+      "direction_arrow"
+    ]
+  },
+  {
+    "id": "VEHICLE_TRACTOR",
+    "name": "飞机牵引车位",
+    "group": "机坪车位预设",
+    "clause": "6.2.20(6) 表6.2.20",
+    "mode": "POINT",
+    "shape": "apron_vehicle",
+    "defaults": {
+      "width": 4.5,
+      "bay_length": 10,
+      "line_width": 0.125,
+      "text_height": 0.75,
+      "text": "飞机牵引车",
+      "direction_arrow": true
+    },
+    "fields": [
+      "text",
+      "width",
+      "bay_length",
+      "line_width",
+      "text_height",
+      "direction_arrow"
+    ]
+  },
+  {
+    "id": "VEHICLE_BUS",
+    "name": "摆渡车位",
+    "group": "机坪车位预设",
+    "clause": "6.2.20(6) 表6.2.20",
+    "mode": "POINT",
+    "shape": "apron_vehicle",
+    "defaults": {
+      "width": 4.5,
+      "bay_length": 14,
+      "line_width": 0.125,
+      "text_height": 0.75,
+      "text": "摆渡车",
+      "direction_arrow": true
+    },
+    "fields": [
+      "text",
+      "width",
+      "bay_length",
+      "line_width",
+      "text_height",
+      "direction_arrow"
+    ]
+  },
+  {
+    "id": "VEHICLE_PLATFORM",
+    "name": "平台车位",
+    "group": "机坪车位预设",
+    "clause": "6.2.20(6) 表6.2.20",
+    "mode": "POINT",
+    "shape": "apron_vehicle",
+    "defaults": {
+      "width": 5,
+      "bay_length": 12,
+      "line_width": 0.125,
+      "text_height": 0.75,
+      "text": "平台车",
+      "direction_arrow": true
+    },
+    "fields": [
+      "text",
+      "width",
+      "bay_length",
+      "line_width",
+      "text_height",
+      "direction_arrow"
+    ]
+  },
+  {
+    "id": "VEHICLE_SERVICE",
+    "name": "通用保障车位",
+    "group": "机坪车位预设",
+    "clause": "6.2.20(6) 表6.2.20",
+    "mode": "POINT",
+    "shape": "apron_vehicle",
+    "defaults": {
+      "width": 4,
+      "bay_length": 10,
+      "line_width": 0.125,
+      "text_height": 0.75,
+      "text": "通用保障车",
+      "direction_arrow": true
+    },
+    "fields": [
+      "text",
+      "width",
+      "bay_length",
+      "line_width",
+      "text_height",
+      "direction_arrow"
+    ]
+  },
+  {
+    "id": "BRIDGE_COMPOSITE",
+    "name": "廊桥区域＋回位点",
+    "group": "机坪安全与设备",
+    "clause": "6.2.20(4)",
+    "mode": "AREA",
+    "shape": "apron_bridge",
+    "defaults": {
+      "line_width": 0.125,
+      "spacing": 2,
+      "home_diameter": 3,
+      "home_dx": 0,
+      "home_dy": 0,
+      "show_home": true,
+      "home_white19": false
+    },
+    "fields": [
+      "line_width",
+      "spacing",
+      "show_home",
+      "home_diameter",
+      "home_dx",
+      "home_dy",
+      "home_white19"
     ]
   }
 ]
