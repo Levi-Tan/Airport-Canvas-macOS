@@ -35,8 +35,8 @@ func exportError(_ message: String) -> NSError {
 }
 extension AirportCanvasView {
   func exportFrame(width: Int) -> ExportFrame {
-    let b = model.scene["bounds"] as? [Double] ?? [-500, -500, 500, 500]
-    let w = b[2] - b[0] + 200, h = b[3] - b[1] + 200
+    let b = model.scene["export_bounds"] as? [Double] ?? [-500, -500, 500, 500]
+    let w = max(1, b[2] - b[0]), h = max(1, b[3] - b[1])
     let width = max(1, width)
     return ExportFrame(width: width, height: max(1, Int(Double(width) * h / w)),
       center: CGPoint(x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2), scale: Double(width) / w)
@@ -240,7 +240,7 @@ extension AirportModel {
     Airport Canvas macOS multi-mode export
     edit: airport drawing; signs: markings; taxiways: colored network; lighting: schematic lights; chart: simulated chart.
     Each mode includes PNG, SVG and PDF. Project.ACP contains the editable source.
-    PNG/PDF include visible reference images. SVG currently contains vector objects only.
+    PNG/PDF include visible reference images. SVG embeds visible reference images alongside vector objects.
     Lighting and chart views are for design and learning, not operational navigation.
     Source: https://github.com/Levi-Tan/Airport-Canvas-macOS — GPL-3.0-only.
     """.utf8).write(to: folder.appendingPathComponent("README.txt"))

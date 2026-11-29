@@ -3,6 +3,7 @@
 use serde_json::{json, Value};
 use std::ffi::{CStr, CString};
 use std::os::raw::c_char;
+mod bounds;
 mod editing;
 mod markings;
 mod project;
@@ -655,12 +656,6 @@ pub fn render(doc: &Value, mode: &str, hidden: &Value) -> Value {
         items: vec![],
         id: String::new(),
     };
-    let mut bounds = [
-        f64::INFINITY,
-        f64::INFINITY,
-        f64::NEG_INFINITY,
-        f64::NEG_INFINITY,
-    ];
     let mut assets: Vec<(&String, &Value)> = objects.iter().collect();
     assets.sort_by_key(|(_, a)| rank(strv(a, "kind", "")));
     let night = mode == "lighting";
@@ -693,12 +688,6 @@ pub fn render(doc: &Value, mode: &str, hidden: &Value) -> Value {
         }
         let props = &a["props"];
         let w = num(props, "width", 23.).max(0.1);
-        for q in &points {
-            bounds[0] = bounds[0].min(q[0] - w);
-            bounds[1] = bounds[1].min(q[1] - w);
-            bounds[2] = bounds[2].max(q[0] + w);
-            bounds[3] = bounds[3].max(q[1] + w);
-        }
         p.id = id.clone();
         let name = strv(a, "name", "");
         let middle = points[points.len() / 2];
@@ -1001,14 +990,6 @@ pub fn render(doc: &Value, mode: &str, hidden: &Value) -> Value {
     for (id, points, w, runway, props) in lamps {
         p.id = id;
         lighting(&mut p, &points, w, runway, &props, 0.);
-        if runway {
-            for q in [points[0], *points.last().unwrap()] {
-                bounds[0] = bounds[0].min(q[0] - 650.);
-                bounds[1] = bounds[1].min(q[1] - 650.);
-                bounds[2] = bounds[2].max(q[0] + 650.);
-                bounds[3] = bounds[3].max(q[1] + 650.);
-            }
-        }
     }
     if chart {
         if let Some(symbols) = doc["meta"]["chart_f8"]["symbols"].as_object() {
@@ -1026,10 +1007,10 @@ pub fn render(doc: &Value, mode: &str, hidden: &Value) -> Value {
             }
         }
     }
-    if !bounds[0].is_finite() {
-        bounds = [-500., -500., 500., 500.];
-    }
-    json!({"items":p.items,"connections":connections,"bitmaps":project::bitmaps(doc),"bounds":bounds,"background":if night{"#101927"}else if chart{"#ffffff"}else{"#e9ece9"}})
+    let bitmaps = project::bitmaps(doc);
+    let bounds = bounds::painted(&p.items, &bitmaps);
+    let export_bounds = bounds::export(bounds);
+    json!({"items":p.items,"connections":connections,"bitmaps":bitmaps,"bounds":bounds,"export_bounds":export_bounds,"background":if night{"#101927"}else if chart{"#ffffff"}else{"#e9ece9"}})
 }
 fn esc(s: &str) -> String {
     s.replace('&', "&amp;")
@@ -1038,11 +1019,11 @@ fn esc(s: &str) -> String {
         .replace('"', "&quot;")
 }
 fn svg(scene: &Value) -> String {
-    let b = &scene["bounds"];
-    let x = b[0].as_f64().unwrap_or(-500.) - 100.;
-    let y = b[1].as_f64().unwrap_or(-500.) - 100.;
-    let w = b[2].as_f64().unwrap_or(500.) - x + 100.;
-    let h = b[3].as_f64().unwrap_or(500.) - y + 100.;
+    let b = &scene["export_bounds"];
+    let x = b[0].as_f64().unwrap_or(-500.);
+    let y = b[1].as_f64().unwrap_or(-500.);
+    let w = b[2].as_f64().unwrap_or(500.) - x;
+    let h = b[3].as_f64().unwrap_or(500.) - y;
     let mut s=format!("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"{} {} {} {}\"><rect x=\"{}\" y=\"{}\" width=\"{}\" height=\"{}\" fill=\"{}\"/><g transform=\"translate(0 {}) scale(1 -1)\">",x,y,w,h,x,y,w,h,strv(scene,"background","#ffffff"),2.*y+h);
     if let Some(bitmaps) = scene["bitmaps"].as_array() {
         for layer in bitmaps {

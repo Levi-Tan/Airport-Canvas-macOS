@@ -325,3 +325,7 @@
 "回位点纵移 / m" = "Home Position Y Offset / m";
 "回位圆白色底色" = "White Home Circle Background";
 "内部行距 / m" = "Internal Row Spacing / m";
+
+"自动" = "Automatic";
+
+"生效编号" = "Edition";

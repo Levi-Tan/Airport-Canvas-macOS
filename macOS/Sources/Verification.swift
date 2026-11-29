@@ -18,10 +18,37 @@ extension AirportModel {
         let result = request(["op": "svg", "mode": "edit"]) as? JSON ?? [:]
         try Data((result["svg"] as? String ?? "").utf8).write(to: folder.appendingPathComponent("apron.svg"))
         try Data(jsonText(request(["op": "export_acp"])).utf8).write(to: folder.appendingPathComponent("apron.ACP"))
-        try Data("PASS: native apron detail example PNG/SVG and ACP export.\n".utf8).write(to: folder.appendingPathComponent("result.txt"))
+        let frame = canvas.exportFrame(width: 1600)
+        let b = scene["export_bounds"] as? [Double] ?? []
+        guard b.count == 4, abs(frame.scale * (b[2] - b[0]) - 1600) < 0.01,
+          (b[2] - b[0]) < 200 else { throw exportError("Adaptive export frame is inconsistent") }
+        try canvas.export(to: folder.appendingPathComponent("apron.pdf"), format: "pdf", width: 1600)
+        setMeta(["chart_f8": ["ident": "ZSQD", "airport": "Qingdao", "tower": "118.5", "ground": "121.7",
+          "atis": "127.0", "delivery": "121.8", "chart_no": "AD 2-9", "edition": "07/26", "date": "2026-11-29",
+          "changes": "Apron update", "paper": "A5", "orientation": "landscape", "unknown_future": ["keep": true]]])
+        var config = ChartConfiguration.load(meta)
+        guard config["icao"] as? String == "ZSQD", config["landscape"] as? Bool == true,
+          ChartConfiguration.frequency(config).contains("TWR 118.5"),
+          ChartPageView.paperSize(config) == CGSize(width: 595, height: 420)
+        else { throw exportError("Original chart settings did not import") }
+        config["number"] = "AD 2-10"
+        ChartConfiguration.save(self, config)
+        let upstream = meta["chart_f8"] as? JSON ?? [:]
+        guard upstream["chart_no"] as? String == "AD 2-10",
+          (upstream["unknown_future"] as? JSON)?["keep"] as? Bool == true,
+          upstream["atis"] as? String == "127.0"
+        else { throw exportError("Chart save lost original fields") }
+        var page = CGRect(origin: .zero, size: ChartPageView.paperSize(config))
+        if let c = CGContext(folder.appendingPathComponent("original-chart.pdf") as CFURL, mediaBox: &page, nil) {
+          c.beginPDFPage(nil); ChartPageView.paint(c, size: page.size, model: self, config: config)
+          c.endPDFPage(); c.closePDF()
+        }
+        try Data(jsonText(request(["op": "export_acp"])).utf8).write(to: folder.appendingPathComponent("chart.ACP"))
+        try Data("PASS: adaptive apron PNG/SVG/PDF; shared frame; original A5 landscape chart import/save with unknown-field preservation.\n".utf8).write(to: folder.appendingPathComponent("result.txt"))
       } catch {
         try? Data("FAIL: \(error)\n".utf8).write(to: folder.appendingPathComponent("result.txt"))
       }
+      dirty = false
       NSApp.terminate(nil)
       return
     }

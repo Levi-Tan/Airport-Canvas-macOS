@@ -5,6 +5,35 @@ import UniformTypeIdentifiers
 
 // SPDX-License-Identifier: GPL-3.0-only
 
+enum ChartConfiguration {
+  static let fields = [("icao", "ident"), ("name", "airport"), ("number", "chart_no"),
+    ("effective", "date"), ("notes", "changes"), ("edition", "edition"),
+    ("atis", "atis"), ("tower", "tower"), ("ground", "ground"), ("delivery", "delivery")]
+  static func load(_ meta: JSON) -> JSON {
+    let original = meta["chart_f8"] as? JSON ?? [:]
+    var config = meta["macos_chart_layout"] as? JSON ?? [:]
+    for (native, upstream) in fields { if let value = original[upstream] { config[native] = value } }
+    if let paper = original["paper"] { config["paper"] = paper }
+    if let orientation = original["orientation"] as? String { config["landscape"] = orientation == "landscape" }
+    return config
+  }
+  static func save(_ model: AirportModel, _ config: JSON) {
+    var original = model.meta["chart_f8"] as? JSON ?? [:]
+    for (native, upstream) in fields { if let value = config[native] { original[upstream] = value } }
+    if let paper = config["paper"] { original["paper"] = paper }
+    if let landscape = config["landscape"] as? Bool { original["orientation"] = landscape ? "landscape" : "portrait" }
+    model.setMeta(["macos_chart_layout": config, "chart_f8": original])
+  }
+  static func frequency(_ config: JSON) -> String {
+    let parts = [("atis", "D-ATIS"), ("tower", "TWR"), ("ground", "GND"), ("delivery", "CLR")]
+      .compactMap { key, label -> String? in
+        guard let value = config[key] as? String, !value.isEmpty else { return nil }
+        return "\(label) \(value.replacingOccurrences(of: "\n", with: " / "))"
+      }
+    return parts.isEmpty ? (config["frequency"] as? String ?? "") : parts.joined(separator: " · ")
+  }
+}
+
 struct ChartLayoutView: View {
   @ObservedObject var model: AirportModel
   @State var config: JSON = [:]
@@ -33,7 +62,7 @@ struct ChartLayoutView: View {
         Spacer()
         Button(L("取消")) { model.showLayout = false }
         Button(L("保存排版")) {
-          model.setMeta(["macos_chart_layout": config])
+          ChartConfiguration.save(model, config)
           model.showLayout = false
         }.buttonStyle(.borderedProminent)
       }.padding(20)
@@ -47,6 +76,8 @@ struct ChartLayoutView: View {
             Picker(L("纸张"), selection: text("paper", "A4")) {
               Text(L("A4")).tag("A4")
               Text(L("A3")).tag("A3")
+              Text("A5").tag("A5")
+              Text(L("自动")).tag("auto")
               Text(L("Letter")).tag("Letter")
             }
             Toggle(L("横向"), isOn: flag("landscape", false))
@@ -71,7 +102,14 @@ struct ChartLayoutView: View {
             TextField(L("航图标题"), text: text("title", "AERODROME CHART"))
             TextField(L("图号"), text: text("number", "AD 2-1"))
             TextField(L("生效日期"), text: text("effective", ""))
-            TextField(L("频率"), text: text("frequency", "TWR 118.000 · GND 121.900"))
+            TextField("D-ATIS", text: text("atis"))
+            TextField("TWR", text: text("tower"))
+            TextField("GND", text: text("ground"))
+            TextField("CLR", text: text("delivery"))
+            TextField(L("生效编号"), text: text("edition"))
+            if config["frequency"] != nil {
+              TextField(L("频率"), text: text("frequency"))
+            }
           }
           Section(L("图内元素")) {
             Toggle(L("指北针"), isOn: flag("north"))
@@ -90,11 +128,13 @@ struct ChartLayoutView: View {
         }.formStyle(.grouped).frame(width: 300)
       }
     }.frame(width: 1120, height: 800).onAppear {
-      config = model.meta["macos_chart_layout"] as? JSON ?? [:]
+      config = ChartConfiguration.load(model.meta)
+      let b = model.scene["bounds"] as? [Double] ?? [-500, -500, 500, 500]
+      config["autoAspect"] = (max(1, b[3] - b[1]) / max(1, b[2] - b[0]) + 0.24)
     }
   }
   func export(_ format: String) {
-    model.setMeta(["macos_chart_layout": config])
+    ChartConfiguration.save(model, config)
     let p = NSSavePanel()
     p.nameFieldStringValue = "\(config["icao"] as? String ?? "Airport")-chart.\(format)"
     p.allowedContentTypes = [UTType(filenameExtension: format) ?? .data]
@@ -153,7 +193,10 @@ final class ChartPageView: NSView {
     var size =
       paper == "A3"
       ? CGSize(width: 842, height: 1191)
-      : paper == "Letter" ? CGSize(width: 612, height: 792) : CGSize(width: 595, height: 842)
+      : paper == "A5" ? CGSize(width: 420, height: 595)
+      : paper == "Letter" ? CGSize(width: 612, height: 792)
+      : paper == "auto" ? CGSize(width: 842, height: 842 * max(0.5, min(2, number(config["autoAspect"], 0.707))))
+      : CGSize(width: 595, height: 842)
     if config["landscape"] as? Bool == true {
       size = CGSize(width: size.height, height: size.width)
     }
@@ -201,7 +244,7 @@ final class ChartPageView: NSView {
       "\(config["icao"] as? String ?? "XXXX")  ·  \(config["number"] as? String ?? "AD 2-1")",
       size.width - 175, size.height - 73, 10, .bold)
     text(
-      config["frequency"] as? String ?? "TWR 118.000 · GND 121.900", margin + 10, size.height - 93,
+      ChartConfiguration.frequency(config), margin + 10, size.height - 93,
       9)
     let b =
       config["crop"] as? [Double] ?? model.scene["bounds"] as? [Double] ?? [-500, -500, 500, 500]
@@ -257,6 +300,6 @@ final class ChartPageView: NSView {
       in: CGRect(x: margin + 10, y: 52, width: size.width - 2 * margin - 20, height: 46),
       withAttributes: [.font: NSFont.systemFont(ofSize: 8), .foregroundColor: NSColor.black])
     text(config["author"] as? String ?? "Airport Canvas", margin + 10, 35, 8)
-    text(config["effective"] as? String ?? "", size.width - 150, 35, 8)
+    text([config["edition"] as? String, config["effective"] as? String].compactMap { $0 }.joined(separator: "  "), size.width - 200, 35, 8)
   }
 }
