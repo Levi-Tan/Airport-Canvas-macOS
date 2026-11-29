@@ -1143,7 +1143,12 @@ pub fn render(doc: &Value, mode: &str, hidden: &Value) -> Value {
     let mut exit_handles = serde_json::Map::new();
     if let Some(assets) = doc["assets"].as_object() {
         for (id, a) in assets {
-            if hidden.iter().any(|h| h == id) || a["props"]["hidden"] == true {
+            if hidden
+                .as_array()
+                .map(|h| h.iter().any(|v| v == id))
+                .unwrap_or(false)
+                || a["props"]["hidden"] == true
+            {
                 continue;
             }
             let handles = stands::exit_handles(a, doc);
