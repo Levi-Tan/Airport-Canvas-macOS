@@ -32,7 +32,7 @@ pub(super) fn project(path: &[P], q: P) -> (f64, P, P) {
 pub(super) fn route_length(path: &[P]) -> f64 {
     path.windows(2).map(|w| dist(w[0], w[1])).sum()
 }
-fn cubic(a: P, b: P, c: P, d: P) -> Vec<P> {
+pub(super) fn cubic(a: P, b: P, c: P, d: P) -> Vec<P> {
     (0..=48)
         .map(|i| {
             let t = i as f64 / 48.;
@@ -440,6 +440,13 @@ impl Engine {
                             }
                         }
                     }
+                    if let Some(parent) = clone["props"]["exit_asset"].as_str() {
+                        if let Some(mapped) = ids.get(parent) {
+                            clone["props"]["exit_asset"] = json!(mapped);
+                        } else {
+                            clone["props"].as_object_mut().unwrap().remove("exit_asset");
+                        }
+                    }
                     if let Some(source) = clone["props"]["source_movement"].as_str() {
                         if let Some(mapped) = ids.get(source) {
                             clone["props"]["source_movement"] = json!(mapped);
@@ -621,11 +628,27 @@ impl Engine {
                 if id == parent || p.is_empty() || path.len() < 2 {
                     return Err("Select a child and a route to bind".into());
                 }
-                let (s, q, _) = project(&path, p[0]);
+                let exit = r["exit"] == true;
+                if exit
+                    && (!strv(child, "kind", "").contains("STAND")
+                        || !matches!(
+                            strv(&self.doc["assets"][parent], "kind", ""),
+                            "TAXIWAY" | "APRON_TAXIWAY" | "STAND_TAXILANE"
+                        ))
+                {
+                    return Err("Select a stand and a taxiway for its exit".into());
+                }
+                let default_s = project(&path, if exit { *p.last().unwrap() } else { p[0] }).0;
+                let s = num(r, "station", default_s).clamp(0., route_length(&path));
+                let q = station(&path, s).0;
                 let stand = strv(child, "kind", "").contains("STAND");
                 self.checkpoint();
                 let child = &mut self.doc["assets"][id];
-                if stand {
+                if exit {
+                    child["props"]["exit_asset"] = json!(parent);
+                    child["props"]["exit_station"] = json!(s);
+                    child["props"]["remote_stand"] = json!(true);
+                } else if stand {
                     child["props"]["entry_asset"] = json!(parent);
                     child["props"]["entry_station"] = json!(s);
                     child["props"]["entry_attached"] = json!(true);
@@ -644,6 +667,13 @@ impl Engine {
                     return Err("Select a bound object".into());
                 }
                 self.checkpoint();
+                if r["exit"] == true {
+                    self.doc["assets"][id]["props"]
+                        .as_object_mut()
+                        .unwrap()
+                        .remove("exit_asset");
+                    return Ok(());
+                }
                 self.doc["assets"][id]["props"]["entry_attached"] = json!(false);
                 self.doc["assets"][id]["props"]["attached_mark"] = json!(false);
             }

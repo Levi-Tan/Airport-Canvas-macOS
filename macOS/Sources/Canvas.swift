@@ -405,7 +405,8 @@ final class AirportCanvasView: NSView {
       if let child = model.bindingChild, let axis = model.axis(at: raw, tolerance: 15 / scale),
         let id = axis["id"] as? String
       {
-        model.edit(["op": "bind", "id": child, "parent": id])
+        if model.bindingExit && !["TAXIWAY", "APRON_TAXIWAY", "STAND_TAXILANE"].contains(model.assets[id]?["kind"] as? String ?? "") { return }
+        model.edit(["op": "bind", "id": child, "parent": id, "exit": model.bindingExit, "station": axis["station"] ?? 0])
         model.tool = "select"
         model.bindingChild = nil
       }

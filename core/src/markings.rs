@@ -175,6 +175,7 @@ pub(super) fn draw(painter: &mut Painter, a: &Value, chart: bool) {
         stands::draw(
             m.painter,
             &json!({"points":[points[0],end],"props":lead}),
+            &Value::Null,
             false,
             chart,
         );

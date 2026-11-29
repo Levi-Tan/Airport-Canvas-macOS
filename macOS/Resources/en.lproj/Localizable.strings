@@ -338,3 +338,16 @@
 "已创建" = "Created";
 "空间不足跳过" = "Skipped for space";
 "机坪配套组合示例" = "Candidate Apron Kit Example";
+
+"绑定引出线至滑行道…" = "Bind Exit to Taxiway…";
+"引出线设置…" = "Exit Settings…";
+"解除引出线绑定" = "Unbind Exit";
+"引出线设置" = "Exit Settings";
+"偏移以停止点为原点，纵向沿机位前进方向，横向向左。绑定时末节点随滑行道联动。" = "Offsets start at the stop point: longitudinal follows the stand heading, lateral points left. The bound last vertex follows its taxiway.";
+"出口桩号 / m" = "Exit Station / m";
+"引出方向" = "Exit Direction";
+"自定义分叉偏移" = "Custom Fork Offset";
+"自绘节点（存在节点时替代自动分支）" = "Custom Vertices (replace automatic branches)";
+"添加节点" = "Add Vertex";
+"自动分支" = "Automatic Branches";
+"远机位引出线示例" = "Remote Stand Exit Example";

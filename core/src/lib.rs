@@ -304,6 +304,11 @@ impl Engine {
                     {
                         a["props"]["entry_attached"] = json!(false);
                     }
+                    if a["props"]["exit_asset"].is_string()
+                        && snapshot["assets"][strv(&a["props"], "exit_asset", "")].is_null()
+                    {
+                        a["props"].as_object_mut().unwrap().remove("exit_asset");
+                    }
                     true
                 });
                 apron_kit::detach_missing_parents(&mut self.doc);
@@ -420,6 +425,7 @@ impl Engine {
                     for (parent, key) in [
                         ("label_asset", "attached_station"),
                         ("entry_asset", "entry_station"),
+                        ("exit_asset", "exit_station"),
                     ] {
                         if a["props"][parent] == id && num(&a["props"], key, 0.) > half {
                             let s = num(&a["props"], key, 0.) - half;
@@ -893,7 +899,7 @@ pub fn render(doc: &Value, mode: &str, hidden: &Value) -> Value {
                     );
                 }
             }
-            "STAND" | "REMOTE_STAND" | "AUX_STAND19" => stands::draw(&mut p, a, night, chart),
+            "STAND" | "REMOTE_STAND" | "AUX_STAND19" => stands::draw(&mut p, a, doc, night, chart),
             "SIGN" | "BOARD" => {
                 let size = num(props, "height", 8.);
                 let text = strv(props, "text", name);

@@ -1,8 +1,150 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //! Stand geometry adapted from Airport Canvas stand_layout9.py / stand11.py /
-//! stand12.py by 刃下狼血, with native metre-based drawing primitives.
+//! stand12.py / stand15.py by 刃下狼血, with native metre-based drawing primitives.
 use super::*;
-pub(super) fn draw(p: &mut Painter, a: &Value, night: bool, chart: bool) {
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn remote_exit_binding_geometry_and_history() {
+        let mut e = Engine::default();
+        let taxi = e.request(json!({"op":"add","kind":"TAXIWAY","points":[[-150,100],[150,100]],"props":{"corner_radius":0}})).unwrap()["id"].as_str().unwrap().to_owned();
+        let stand = e
+            .request(json!({"op":"add","kind":"REMOTE_STAND","points":[[0,-60],[0,0]]}))
+            .unwrap()["id"]
+            .as_str()
+            .unwrap()
+            .to_owned();
+        let before = e.doc.clone();
+        e.request(json!({"op":"bind","id":stand,"parent":taxi,"exit":true,"station":200}))
+            .unwrap();
+        assert_eq!(
+            e.doc["assets"][&stand]["points"],
+            before["assets"][&stand]["points"]
+        );
+        let paths = exit_lines(&e.doc["assets"][&stand], &e.doc);
+        assert_eq!(paths.len(), 3);
+        assert_eq!(paths[1].last(), Some(&[25., 100.]));
+        assert_eq!(paths[2].last(), Some(&[75., 100.]));
+        e.request(json!({"op":"undo"})).unwrap();
+        assert_eq!(e.doc, before);
+        e.request(json!({"op":"redo"})).unwrap();
+        e.request(json!({"op":"update","id":stand,"props":{"exit_direction":"LEFT"}}))
+            .unwrap();
+        assert_eq!(
+            exit_lines(&e.doc["assets"][&stand], &e.doc)[1].last(),
+            Some(&[25., 100.])
+        );
+        e.request(json!({"op":"update","id":stand,"props":{"exit_vertices69":[[20,5],[60,10]]}}))
+            .unwrap();
+        e.request(json!({"op":"update","id":taxi,"points":[[-150,120],[150,120]]}))
+            .unwrap();
+        let paths = exit_lines(&e.doc["assets"][&stand], &e.doc);
+        assert_eq!(paths.len(), 1);
+        assert_eq!(paths[0].last(), Some(&[50., 120.]));
+        e.request(json!({"op":"split","id":taxi})).unwrap();
+        assert_ne!(e.doc["assets"][&stand]["props"]["exit_asset"], taxi);
+        assert_eq!(
+            exit_lines(&e.doc["assets"][&stand], &e.doc)[0].last(),
+            Some(&[50., 120.])
+        );
+        let acp = e.request(json!({"op":"export_acp"})).unwrap();
+        e.request(json!({"op":"load","document":acp})).unwrap();
+        assert_eq!(
+            exit_lines(&e.doc["assets"][&stand], &e.doc)[0].last(),
+            Some(&[50., 120.])
+        );
+    }
+}
+/// Remote exit geometry follows upstream stand15, in the stand's stop-local frame.
+pub(super) fn exit_lines(a: &Value, doc: &Value) -> Vec<Vec<P>> {
+    let points = pts(&a["points"]);
+    if points.len() < 2 {
+        return vec![];
+    }
+    let props = &a["props"];
+    let stop = *points.last().unwrap();
+    let start = if props["stand_polyline"] == true {
+        points[points.len() - 2]
+    } else {
+        points[0]
+    };
+    let length = dist(start, stop).max(0.01);
+    let u = [(stop[0] - start[0]) / length, (stop[1] - start[1]) / length];
+    let n = [-u[1], u[0]];
+    let world = |q: P| {
+        [
+            stop[0] + u[0] * q[0] + n[0] * q[1],
+            stop[1] + u[1] * q[0] + n[1] * q[1],
+        ]
+    };
+    let path = path_points(&doc["assets"][strv(props, "exit_asset", "")]);
+    let total = editing::route_length(&path);
+    let s = num(props, "exit_station", 0.).clamp(0., total);
+    let mut vertices = pts(&props["exit_vertices69"]);
+    if !vertices.is_empty() {
+        vertices = vertices.into_iter().map(world).collect();
+        if path.len() > 1 {
+            *vertices.last_mut().unwrap() = station(&path, s).0;
+        }
+        vertices.insert(0, stop);
+        return if editing::route_length(&vertices) > 0.01 {
+            vec![rounded(&vertices, num(props, "lead_radius", 20.))]
+        } else {
+            vec![]
+        };
+    }
+    if path.len() < 2 {
+        return vec![];
+    }
+    let (join, tangent) = station(&path, s);
+    let reach = 25_f64.min(dist(stop, join) * 0.55);
+    let fork = world(
+        props["exit_fork_offset"]
+            .as_array()
+            .filter(|v| v.len() == 2)
+            .map(|v| [v[0].as_f64().unwrap_or(reach), v[1].as_f64().unwrap_or(0.)])
+            .unwrap_or([reach, 0.]),
+    );
+    let d = dist(stop, fork);
+    let heading = if d > 0.01 {
+        [(fork[0] - stop[0]) / d, (fork[1] - stop[1]) / d]
+    } else {
+        u
+    };
+    let left = if tangent[0] * n[0] + tangent[1] * n[1] >= 0. {
+        1.
+    } else {
+        -1.
+    };
+    let signs = match strv(props, "exit_direction", "BOTH") {
+        "LEFT" => vec![left],
+        "RIGHT" => vec![-left],
+        _ => vec![-1., 1.],
+    };
+    let mut arms = vec![];
+    for sign in signs {
+        let end_s = (s + sign * reach).clamp(0., total);
+        if (end_s - s).abs() < 0.5 {
+            continue;
+        }
+        let (end, t) = station(&path, end_s);
+        let h = dist(fork, end) * 0.35;
+        arms.push(editing::cubic(
+            fork,
+            offset(fork, heading, h),
+            offset(end, t, -sign * h),
+            end,
+        ));
+    }
+    if arms.is_empty() {
+        vec![vec![stop, join]]
+    } else {
+        arms.insert(0, vec![stop, fork]);
+        arms
+    }
+}
+pub(super) fn draw(p: &mut Painter, a: &Value, doc: &Value, night: bool, chart: bool) {
     let points = pts(&a["points"]);
     if points.len() < 2 {
         return;
@@ -176,6 +318,9 @@ pub(super) fn draw(p: &mut Painter, a: &Value, night: bool, chart: bool) {
     }
     if lead_only {
         return;
+    }
+    for path in exit_lines(a, doc) {
+        p.line(&path, yellow, num(props, "line_width", 0.3), &[]);
     }
     let rows=props["stops"].as_array().cloned().unwrap_or_else(||vec![json!({"id":"default","offset":0.,"lateral":0.,"rotation":0.,"length":num(props,"stop_length",2.),"width":0.15,"shape":"T","aircraft":strv(props,"aircraft_codes","A320")})]);
     for row in rows {

@@ -136,6 +136,7 @@ final class AirportModel: ObservableObject {
   @Published var draft: [CGPoint] = []
   @Published var connectionStart: (id: String, point: CGPoint)?
   @Published var bindingChild: String?
+  var bindingExit = false
   @Published var primary: String?
   var clipboard: [JSON] = []
   weak var canvas: AirportCanvasView?
@@ -293,7 +294,8 @@ final class AirportModel: ObservableObject {
     primary = created.first
     status = "\(L("已创建")) \(created.count) · \(L("空间不足跳过")) \(skipped.count)"
   }
-  func beginBinding() {
+  func beginBinding(exit: Bool = false) {
+    bindingExit = exit
     guard let id = selected?["id"] as? String else { return }
     bindingChild = id
     tool = "bind"

@@ -6,6 +6,41 @@ import UniformTypeIdentifiers
 
 extension AirportModel {
   func verifyOutputs(_ folder: URL) {
+    if ProcessInfo.processInfo.environment["AIRPORT_CANVAS_VERIFY_EXIT"] == "1" {
+      do {
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        example("Remote-Exits.ACP")
+        guard let canvas, assets.count == 6,
+          let taxi = assets.values.first(where: { $0["kind"] as? String == "TAXIWAY" }),
+          let taxiID = taxi["id"] as? String,
+          let stand = assets.values.first(where: { $0["name"] as? String == "R4" }),
+          let standID = stand["id"] as? String else { throw exportError("Missing remote exit example") }
+        let before = jsonText(document)
+        let oldScene = jsonText(scene)
+        edit(["op": "update", "id": taxiID, "points": [[-70,145],[340,145]]])
+        guard jsonText(scene) != oldScene, assets[standID]?["points"] as? [[Double]] == stand["points"] as? [[Double]] else {
+          throw exportError("Exit binding moved the stand or failed to redraw")
+        }
+        undo()
+        guard jsonText(document) == before else { throw exportError("Exit edit undo failed") }
+        edit(["op": "unbind", "id": standID, "exit": true])
+        guard (assets[standID]?["props"] as? JSON)?["exit_asset"] == nil else { throw exportError("Exit unbind failed") }
+        undo()
+        guard jsonText(document) == before else { throw exportError("Exit unbind undo failed") }
+        edit(["op": "split", "id": taxiID])
+        let props = assets[standID]?["props"] as? JSON ?? [:]
+        guard props["exit_asset"] as? String != taxiID else { throw exportError("Exit split remap failed") }
+        undo()
+        selection = []; mode = .edit
+        try canvas.export(to: folder.appendingPathComponent("remote-exits.png"), format: "png", width: 1800)
+        try canvas.export(to: folder.appendingPathComponent("remote-exits.pdf"), format: "pdf", width: 1800)
+        try Data(jsonText(projectForSaving()).utf8).write(to: folder.appendingPathComponent("remote-exits.ACP"))
+        let svg = request(["op": "svg", "mode": "edit"]) as? JSON ?? [:]
+        try Data((svg["svg"] as? String ?? "").utf8).write(to: folder.appendingPathComponent("remote-exits.svg"))
+        try Data("PASS: four exit configurations; parent redraw without moving stand; edit/unbind/split undo; PNG/PDF/SVG/ACP.\n".utf8).write(to: folder.appendingPathComponent("result.txt"))
+      } catch { try? Data("FAIL: \(error)\n".utf8).write(to: folder.appendingPathComponent("result.txt")) }
+      dirty = false; NSApp.terminate(nil); return
+    }
     if ProcessInfo.processInfo.environment["AIRPORT_CANVAS_VERIFY_KIT"] == "1" {
       do {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)

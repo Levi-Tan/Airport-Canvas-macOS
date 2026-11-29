@@ -2,7 +2,7 @@
 
 The user requested an ongoing autonomous macOS port of Airport Canvas, with an Apple-native UI, limited targeted testing, the original GPL-3.0-only license, and public GitHub releases. The user also explicitly allowed opening new Codex chats to continue the work.
 
-## Current state: 0.8.0
+## Current state: 0.9.0
 
 - Windows checkout: `C:\Users\cyxba\Project\AirportCanvas`
 - Upstream checkout: `C:\Users\cyxba\Project\Airport-Canvas-upstream`
@@ -16,8 +16,17 @@ The user requested an ongoing autonomous macOS port of Airport Canvas, with an A
 - `core/src/stands.rs`: A/B/C/D lead-in geometry ported from upstream GPL modules, envelope, bridge/work areas and multiple aircraft stops.
 - `core/src/project.rs`: ACP serialization/restoration and canonical bitmap records. Mac-only objects are serialized to `meta.macos_objects`, not unsupported Windows asset kinds.
 - `core/examples/showcase.rs` regenerates `Examples/Native-Showcase.ACP` with actual boolean geometry and movements.
-- `cargo test` has five focused checks. Optional `AIRPORT_CANVAS_VERIFY=/tmp/output 'dist/Airport Canvas.app/Contents/MacOS/AirportCanvas'` checks real AppKit rendering and exports.
+- `cargo test` has six focused checks. Optional `AIRPORT_CANVAS_VERIFY=/tmp/output 'dist/Airport Canvas.app/Contents/MacOS/AirportCanvas'` checks real AppKit rendering and exports.
 - Both the showcase and a Mac-saved ACP passed the original `AirportScene` validator in Windows Python with the upstream directory on `sys.path`. This requires existing `shapely` and `numpy`, not PySide6. Python is not an app runtime dependency.
+
+## 0.9 validation and release
+
+- Rust remote exits port stand15 automatic geometry: stop-local fork, station-based parent attachment, left/right/both tangent cubic arms, custom exit_vertices69 endpoints snapped to the parent. Custom corners use the existing approximate rounded curve.
+- Native stand inspector offers exit binding at a clicked taxiway station, unbind and an exit settings sheet (direction, station, automatic/custom fork and custom local vertices). Applying a sheet is one replace-asset undo checkpoint. Exit canvas handles remain pending.
+- Split remaps exit_asset/exit_station; duplicate maps copied parents and detaches external exit parents; deleting a parent clears its exit references. Entry binding remains independent.
+- Examples/Remote-Exits.ACP has four bound stands (both, left, right, drawn). Upstream AirportScene loaded both the example and Mac-saved ACP: 6 assets / 4 exit bindings, with upstream exit path counts 3/2/2/1.
+- Six Rust checks passed, including geometry, parent changes, split remapping, undo/redo and ACP roundtrip. Targeted AppKit exit check and 167-object general native verification passed at /tmp/airport-09-exits-final and /tmp/airport-09-general-final; PNG inspected. Run targeted check with AIRPORT_CANVAS_VERIFY_EXIT=1.
+- Both 0.8 main/tag GitHub Actions completed successfully. Cleaned only Cargo build artifacts after disk-full; final release build and native checks succeeded with about 2.8 GiB free.
 
 ## 0.8 validation and release
 
@@ -33,6 +42,6 @@ The user requested an ongoing autonomous macOS port of Airport Canvas, with an A
 2. Layered PSD/PPTX, transparent backgrounds and five-mode ZIP shipped in 0.4 via `macOS/Sources/LayeredExport.swift`. Layers are adjacent object paint runs (preserves stack order), cropped RGBA; PPTX layers are picture objects. SVG already embeds calibrated bitmap data with rotation and opacity; README's stale limitation was corrected in 0.5. Native check: AIRPORT_CANVAS_VERIFY=/tmp/export-check AIRPORT_CANVAS_VERIFY_LAYERED=1 <app binary>.
 3. Version 0.7: core/src/bounds.rs computes painted bounds including stroked geometry, rotated labels and reference images; scene.export_bounds adds 2% padding clamped to 1–100 m, shared by native formats and SVG. ChartConfiguration reads/writes original chart_f8 fields and preserves unknown keys, with native-only layout options retained separately; adds A5 and auto-aspect paper. Existing upstream chart fields take priority over legacy Mac duplicates so Windows changes are visible. Targeted apron check now verifies small export frame, chart import/save, A5 landscape and original-chart.pdf. Still missing interactive general export crop and full upstream page layout.
 4. Version 0.8: core/src/apron_kit.rs ports 14-component candidate placement with first-edge orientation and complete footprint/region containment (handles concavities and boolean holes), created/skipped results and a single undo checkpoint. Uses original groups/container_id fields; native Airport menu offers kit creation, grouping, select group members and ungroup. Duplicating grouped objects copies their organizational ancestors; deleting a parent detaches surviving hierarchy children. File menu includes Apron-Kit.ACP. Targeted native check: AIRPORT_CANVAS_VERIFY=/tmp/kit-check AIRPORT_CANVAS_VERIFY_KIT=1 <app binary>. Candidate placement is not a reviewed/approved apron plan.
-5. Fill remaining lighting configurations, reverse guidance branches, logical segment editing, compound stands and bound child objects.
+5. Version 0.9 adds bound remote exits, custom local vertices and native editing; circular smoothing parity and canvas exit handles remain. Fill remaining lighting configurations, reverse guidance branches, logical segment editing, compound stands and bound child objects.
 
 Keep README's limitations honest; do not label the port feature-complete until these gaps are actually closed. Prefer a coherent feature batch, targeted verification, a new tagged preview release, and installation on the Mac. Check GitHub Actions after pushes; `macos-15` is supported, `macos-14` has been retired. Do not include SSH credentials or local authentication helper scripts in the repository.

@@ -69,6 +69,7 @@ struct EditorCommands: Commands {
       Button(L("机位与连接示例")) { model.example("Native-Showcase.ACP") }
       Button(L("标识目录示例")) { model.example("Marking-Catalog.ACP") }
       Button(L("机坪配套组合示例")) { model.example("Apron-Kit.ACP") }
+      Button(L("远机位引出线示例")) { model.example("Remote-Exits.ACP") }
       Button(L("机坪标识示例")) { model.example("Apron-Markings.ACP") }
       Divider()
       Button(L("保存")) { model.save() }.keyboardShortcut("s")
@@ -362,6 +363,7 @@ struct InspectorView: View {
   @State var raw = ""
   @State var rotation = 0.0
   @State var showStops = false
+  @State var showExit = false
   var props: JSON { model.selected?["props"] as? JSON ?? [:] }
   func text(_ key: String, _ fallback: String = "") -> Binding<String> {
     Binding(get: { props[key] as? String ?? fallback }, set: { model.update([key: $0]) })
@@ -441,6 +443,11 @@ struct InspectorView: View {
               Toggle(L("安全线"), isOn: toggle("show_safety"))
               Toggle(L("廊桥"), isOn: toggle("has_bridge", false))
               Button(L("绑定来源…")) { model.beginBinding() }
+              Button(L("绑定引出线至滑行道…")) { model.beginBinding(exit: true) }
+              Button(L("引出线设置…")) { showExit = true }
+              Button(L("解除引出线绑定")) {
+                if let id = asset["id"] as? String { model.edit(["op": "unbind", "id": id, "exit": true]) }
+              }
               Button(L("机型停止线…")) { showStops = true }
             }
           }
@@ -537,7 +544,7 @@ struct InspectorView: View {
           }
         }.formStyle(.grouped).controlSize(.small)
       }
-    }.background(.background).sheet(isPresented: $showStops) { StandStopsView(model: model) }.sheet(
+    }.background(.background).sheet(isPresented: $showExit) { StandExitView(model: model) }.sheet(isPresented: $showStops) { StandStopsView(model: model) }.sheet(
       isPresented: $advanced
     ) {
       VStack(alignment: .leading, spacing: 14) {
