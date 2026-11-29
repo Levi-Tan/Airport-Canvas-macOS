@@ -68,6 +68,7 @@ struct EditorCommands: Commands {
       Button(L("打开 ZSQD 示例")) { model.example() }
       Button(L("机位与连接示例")) { model.example("Native-Showcase.ACP") }
       Button(L("标识目录示例")) { model.example("Marking-Catalog.ACP") }
+      Button(L("机坪配套组合示例")) { model.example("Apron-Kit.ACP") }
       Button(L("机坪标识示例")) { model.example("Apron-Markings.ACP") }
       Divider()
       Button(L("保存")) { model.save() }.keyboardShortcut("s")
@@ -118,6 +119,12 @@ struct EditorCommands: Commands {
       Toggle(L("灯光动画"), isOn: $model.animate)
     }
     CommandMenu(L("机场")) {
+      Button(L("添加机坪配套候选标记组")) { model.createApronKit() }
+        .disabled(model.selected?["kind"] as? String != "APRON")
+      Button(L("组合所选对象")) { model.createGroup() }.disabled(model.selection.isEmpty)
+      Button(L("选择组合成员")) { model.selectGroup() }.disabled(model.selectedGroup == nil)
+      Button(L("解散所选组合")) { model.ungroup() }.disabled(model.selectedGroup == nil)
+      Divider()
       Menu(L("道面布尔运算")) {
         Button(L("合并选中区域")) { model.boolean("UNION") }
         Button(L("求交集")) { model.boolean("INTERSECTION") }

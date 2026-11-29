@@ -3,6 +3,7 @@
 use serde_json::{json, Value};
 use std::ffi::{CStr, CString};
 use std::os::raw::c_char;
+mod apron_kit;
 mod bounds;
 mod editing;
 mod markings;
@@ -108,6 +109,7 @@ impl Engine {
             return Ok(json!({"ok":true}));
         }
         match strv(&r, "op", "") {
+            "apron_kit" | "group" | "ungroup" => return self.group_command(&r),
             "marking_catalog" => return Ok(markings::catalog().clone()),
             "apply_assets" => {
                 self.checkpoint();
@@ -304,6 +306,7 @@ impl Engine {
                     }
                     true
                 });
+                apron_kit::detach_missing_parents(&mut self.doc);
             }
             "meta" => {
                 self.checkpoint();

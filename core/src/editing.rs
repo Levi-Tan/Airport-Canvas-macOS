@@ -103,7 +103,7 @@ pub(super) fn connections(doc: &Value) -> serde_json::Map<String, Value> {
             } else {
                 json!([{"p":start,"incoming":start,"outgoing":c,"smooth":true},{"p":end,"incoming":d,"outgoing":end,"smooth":true}])
             };
-            result.insert(id.clone(),json!({"id":id,"kind":"CONNECTION","name":m["name"],"points":[start,end],"curve_nodes":nodes,"props":props}));
+            result.insert(id.clone(),json!({"id":id,"kind":"CONNECTION","name":m["name"],"container_id":m["container_id"],"points":[start,end],"curve_nodes":nodes,"props":props}));
         }
     }
     result
@@ -361,12 +361,36 @@ impl Engine {
                             .or_insert_with(|| format!("G-MAC-COPY-{}-{}", group, self.serial));
                     }
                 }
+                // Copy organizational ancestors so duplicated kits form independent groups.
+                for a in payload {
+                    let mut parent = a
+                        .get("container_id")
+                        .unwrap_or(&a["props"]["parent_id"])
+                        .clone();
+                    let mut seen = std::collections::HashSet::new();
+                    while let Some(gid) = parent.as_str() {
+                        let g = &self.doc["groups"][gid];
+                        if !g.is_object() || !seen.insert(gid.to_string()) {
+                            break;
+                        }
+                        groups
+                            .entry(gid.to_string())
+                            .or_insert_with(|| format!("G-MAC-COPY-{}-{}", gid, self.serial));
+                        parent = g["container_id"].clone();
+                    }
+                }
                 for a in payload {
                     let old = strv(a, "id", "");
                     let id = &ids[old];
                     if a["kind"] == "CONNECTION" {
                         let mut m = a["props"].clone();
                         m["id"] = json!(id);
+                        if let Some(parent) = m["container_id"]
+                            .as_str()
+                            .and_then(|p| groups.get(p).or_else(|| ids.get(p)))
+                        {
+                            m["container_id"] = json!(parent);
+                        }
                         let points = pts(&a["points"]);
                         if points.len() < 2 {
                             continue;
@@ -395,6 +419,14 @@ impl Engine {
                     }
                     let mut clone = a.clone();
                     clone["id"] = json!(id);
+                    if let Some(parent) = clone
+                        .get("container_id")
+                        .unwrap_or(&clone["props"]["parent_id"])
+                        .as_str()
+                        .and_then(|p| groups.get(p).or_else(|| ids.get(p)))
+                    {
+                        clone["container_id"] = json!(parent);
+                    }
                     transform_asset(&mut clone, shift);
                     for (key, flag) in [
                         ("entry_asset", "entry_attached"),
@@ -426,15 +458,23 @@ impl Engine {
                     }
                     self.doc["assets"][id] = clone;
                 }
-                for (old, new) in groups {
+                for (old, new) in &groups {
                     let members: Vec<String> = payload
                         .iter()
-                        .filter(|a| a["props"]["apron_boolean_group20_18"] == old)
+                        .filter(|a| a["props"]["apron_boolean_group20_18"] == old.as_str())
                         .filter_map(|a| ids.get(strv(a, "id", "")).cloned())
                         .collect();
-                    let mut group = self.doc["groups"][&old].clone();
+                    let mut group = self.doc["groups"][old].clone();
                     group["id"] = json!(new);
-                    group["members"] = json!(members);
+                    if !group["macos_area"].is_null() {
+                        group["members"] = json!(members);
+                    }
+                    if let Some(parent) = group["container_id"]
+                        .as_str()
+                        .and_then(|p| groups.get(p).or_else(|| ids.get(p)))
+                    {
+                        group["container_id"] = json!(parent);
+                    }
                     self.doc["groups"][new] = group;
                 }
             }

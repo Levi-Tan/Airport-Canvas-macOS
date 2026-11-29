@@ -1,0 +1,530 @@
+{
+  "assets" : {
+    "G-MAC-1795946795955-2-1" : {
+      "container_id" : "G-MAC-1795946795955-2",
+      "id" : "G-MAC-1795946795955-2-1",
+      "kind" : "MARKING",
+      "name" : "传送带车位",
+      "points" : [
+        [
+          8.1600000000000001,
+          14.879999999999999
+        ],
+        [
+          17.759999999999998,
+          17.68
+        ]
+      ],
+      "props" : {
+        "bay_length" : 10,
+        "closed" : false,
+        "direction_arrow" : true,
+        "flow" : "BOTH",
+        "line_width" : 0.125,
+        "mark_type" : "VEHICLE_BELT",
+        "shoulder" : 0,
+        "text" : "传送带车",
+        "text_height" : 0.75,
+        "width" : 3
+      }
+    },
+    "G-MAC-1795946795955-2-2" : {
+      "container_id" : "G-MAC-1795946795955-2",
+      "id" : "G-MAC-1795946795955-2-2",
+      "kind" : "MARKING",
+      "name" : "飞机牵引车位",
+      "points" : [
+        [
+          33.120000000000005,
+          22.16
+        ],
+        [
+          42.719999999999999,
+          24.960000000000001
+        ]
+      ],
+      "props" : {
+        "bay_length" : 10,
+        "closed" : false,
+        "direction_arrow" : true,
+        "flow" : "BOTH",
+        "line_width" : 0.125,
+        "mark_type" : "VEHICLE_TRACTOR",
+        "shoulder" : 0,
+        "text" : "飞机牵引车",
+        "text_height" : 0.75,
+        "width" : 4.5
+      }
+    },
+    "G-MAC-1795946795955-2-3" : {
+      "container_id" : "G-MAC-1795946795955-2",
+      "id" : "G-MAC-1795946795955-2-3",
+      "kind" : "MARKING",
+      "name" : "摆渡车位",
+      "points" : [
+        [
+          58.079999999999998,
+          29.440000000000001
+        ],
+        [
+          67.679999999999993,
+          32.240000000000002
+        ]
+      ],
+      "props" : {
+        "bay_length" : 14,
+        "closed" : false,
+        "direction_arrow" : true,
+        "flow" : "BOTH",
+        "line_width" : 0.125,
+        "mark_type" : "VEHICLE_BUS",
+        "shoulder" : 0,
+        "text" : "摆渡车",
+        "text_height" : 0.75,
+        "width" : 4.5
+      }
+    },
+    "G-MAC-1795946795955-2-4" : {
+      "container_id" : "G-MAC-1795946795955-2",
+      "id" : "G-MAC-1795946795955-2-4",
+      "kind" : "MARKING",
+      "name" : "平台车位",
+      "points" : [
+        [
+          83.039999999999992,
+          36.719999999999999
+        ],
+        [
+          92.639999999999986,
+          39.519999999999996
+        ]
+      ],
+      "props" : {
+        "bay_length" : 12,
+        "closed" : false,
+        "direction_arrow" : true,
+        "flow" : "BOTH",
+        "line_width" : 0.125,
+        "mark_type" : "VEHICLE_PLATFORM",
+        "shoulder" : 0,
+        "text" : "平台车",
+        "text_height" : 0.75,
+        "width" : 5
+      }
+    },
+    "G-MAC-1795946795955-2-5" : {
+      "container_id" : "G-MAC-1795946795955-2",
+      "id" : "G-MAC-1795946795955-2-5",
+      "kind" : "MARKING",
+      "name" : "通用保障车位",
+      "points" : [
+        [
+          1.4399999999999995,
+          37.920000000000002
+        ],
+        [
+          11.039999999999997,
+          40.719999999999999
+        ]
+      ],
+      "props" : {
+        "bay_length" : 10,
+        "closed" : false,
+        "direction_arrow" : true,
+        "flow" : "BOTH",
+        "line_width" : 0.125,
+        "mark_type" : "VEHICLE_SERVICE",
+        "shoulder" : 0,
+        "text" : "通用保障车",
+        "text_height" : 0.75,
+        "width" : 4
+      }
+    },
+    "G-MAC-1795946795955-2-6" : {
+      "container_id" : "G-MAC-1795946795955-2",
+      "id" : "G-MAC-1795946795955-2-6",
+      "kind" : "MARKING",
+      "name" : "轮挡放置区",
+      "points" : [
+        [
+          26.400000000000006,
+          45.200000000000003
+        ],
+        [
+          36,
+          48
+        ]
+      ],
+      "props" : {
+        "closed" : false,
+        "flow" : "BOTH",
+        "line_width" : 0.14999999999999999,
+        "mark_type" : "CHOCKS",
+        "shoulder" : 0,
+        "spacing" : 2,
+        "text" : "轮挡",
+        "text_height" : 0.5,
+        "width" : 1
+      }
+    },
+    "G-MAC-1795946795955-2-7" : {
+      "container_id" : "G-MAC-1795946795955-2",
+      "id" : "G-MAC-1795946795955-2-7",
+      "kind" : "MARKING",
+      "name" : "常规作业等待区",
+      "points" : [
+        [
+          45.079999999999991,
+          45.439999999999998
+        ],
+        [
+          60.439999999999991,
+          49.920000000000002
+        ],
+        [
+          57.639999999999986,
+          59.519999999999996
+        ],
+        [
+          42.279999999999987,
+          55.039999999999999
+        ]
+      ],
+      "props" : {
+        "closed" : false,
+        "flow" : "BOTH",
+        "line_width" : 0.10000000000000001,
+        "mark_type" : "WORK_WAIT",
+        "shoulder" : 0,
+        "spacing" : 2,
+        "text" : "",
+        "text_height" : 4,
+        "width" : 18
+      }
+    },
+    "G-MAC-1795946795955-2-8" : {
+      "container_id" : "G-MAC-1795946795955-2",
+      "id" : "G-MAC-1795946795955-2-8",
+      "kind" : "MARKING",
+      "name" : "临时作业等待区",
+      "points" : [
+        [
+          70.039999999999992,
+          52.719999999999999
+        ],
+        [
+          85.400000000000006,
+          57.200000000000003
+        ],
+        [
+          82.599999999999994,
+          66.799999999999997
+        ],
+        [
+          67.239999999999995,
+          62.320000000000007
+        ]
+      ],
+      "props" : {
+        "closed" : false,
+        "flow" : "BOTH",
+        "line_width" : 0.10000000000000001,
+        "mark_type" : "TEMP_WAIT",
+        "shoulder" : 0,
+        "spacing" : 2,
+        "text" : "临时作业等待区",
+        "text_height" : 0.75,
+        "width" : 18
+      }
+    },
+    "G-MAC-1795946795955-2-9" : {
+      "container_id" : "G-MAC-1795946795955-2",
+      "id" : "G-MAC-1795946795955-2-9",
+      "kind" : "MARKING",
+      "name" : "廊桥区域＋回位点",
+      "points" : [
+        [
+          -11.56,
+          53.920000000000002
+        ],
+        [
+          3.7999999999999989,
+          58.399999999999999
+        ],
+        [
+          0.99999999999999822,
+          68
+        ],
+        [
+          -14.360000000000001,
+          63.519999999999996
+        ]
+      ],
+      "props" : {
+        "closed" : false,
+        "flow" : "BOTH",
+        "home_diameter" : 3,
+        "home_dx" : 0,
+        "home_dy" : 0,
+        "home_white19" : false,
+        "line_width" : 0.125,
+        "mark_type" : "BRIDGE_COMPOSITE",
+        "shoulder" : 0,
+        "show_home" : true,
+        "spacing" : 2,
+        "width" : 23
+      }
+    },
+    "G-MAC-1795946795955-2-10" : {
+      "container_id" : "G-MAC-1795946795955-2",
+      "id" : "G-MAC-1795946795955-2-10",
+      "kind" : "MARKING",
+      "name" : "设备摆放区",
+      "points" : [
+        [
+          13.4,
+          61.200000000000003
+        ],
+        [
+          28.759999999999998,
+          65.680000000000007
+        ],
+        [
+          25.959999999999994,
+          75.280000000000001
+        ],
+        [
+          10.6,
+          70.799999999999997
+        ]
+      ],
+      "props" : {
+        "closed" : false,
+        "flow" : "BOTH",
+        "line_width" : 0.14999999999999999,
+        "mark_type" : "EQUIPMENT_ZONE",
+        "shoulder" : 0,
+        "spacing" : 2,
+        "text" : "设备区",
+        "text_height" : 0.80000000000000004,
+        "width" : 18
+      }
+    },
+    "G-MAC-1795946795955-2-11" : {
+      "container_id" : "G-MAC-1795946795955-2",
+      "id" : "G-MAC-1795946795955-2-11",
+      "kind" : "MARKING",
+      "name" : "集装箱托盘摆放区",
+      "points" : [
+        [
+          38.359999999999992,
+          68.480000000000004
+        ],
+        [
+          53.719999999999992,
+          72.960000000000008
+        ],
+        [
+          50.919999999999987,
+          82.560000000000002
+        ],
+        [
+          35.559999999999988,
+          78.079999999999998
+        ]
+      ],
+      "props" : {
+        "closed" : false,
+        "flow" : "BOTH",
+        "line_width" : 0.14999999999999999,
+        "mark_type" : "PALLETS",
+        "shoulder" : 0,
+        "spacing" : 2,
+        "text" : "",
+        "text_height" : 4,
+        "width" : 18
+      }
+    },
+    "G-MAC-1795946795955-2-12" : {
+      "container_id" : "G-MAC-1795946795955-2",
+      "id" : "G-MAC-1795946795955-2-12",
+      "kind" : "MARKING",
+      "name" : "车辆中转区",
+      "points" : [
+        [
+          63.32,
+          75.760000000000005
+        ],
+        [
+          78.679999999999993,
+          80.240000000000009
+        ],
+        [
+          75.879999999999995,
+          89.840000000000003
+        ],
+        [
+          60.519999999999996,
+          85.359999999999999
+        ]
+      ],
+      "props" : {
+        "closed" : false,
+        "flow" : "BOTH",
+        "line_width" : 0.14999999999999999,
+        "mark_type" : "TRANSFER",
+        "row_spacing" : 2,
+        "shoulder" : 0,
+        "spacing" : 2,
+        "text" : "车辆中转区",
+        "text_height" : 0.75,
+        "width" : 18
+      }
+    },
+    "G-MAC-1795946795955-2-13" : {
+      "container_id" : "G-MAC-1795946795955-2",
+      "id" : "G-MAC-1795946795955-2-13",
+      "kind" : "MARKING",
+      "name" : "消防栓井",
+      "points" : [
+        [
+          -12.000000000000004,
+          84
+        ],
+        [
+          -2.4000000000000057,
+          86.800000000000011
+        ]
+      ],
+      "props" : {
+        "closed" : false,
+        "flow" : "BOTH",
+        "line_width" : 0.14999999999999999,
+        "mark_type" : "HYDRANT",
+        "shoulder" : 0,
+        "spacing" : 2,
+        "text" : "H1",
+        "text_height" : 0.20000000000000001,
+        "width" : 1
+      }
+    },
+    "G-MAC-1795946795955-2-14" : {
+      "container_id" : "G-MAC-1795946795955-2",
+      "id" : "G-MAC-1795946795955-2-14",
+      "kind" : "MARKING",
+      "name" : "其他桩井",
+      "points" : [
+        [
+          12.960000000000001,
+          91.280000000000001
+        ],
+        [
+          22.559999999999995,
+          94.080000000000013
+        ]
+      ],
+      "props" : {
+        "closed" : false,
+        "flow" : "BOTH",
+        "line_width" : 0.20000000000000001,
+        "mark_type" : "PIT",
+        "shoulder" : 0,
+        "spacing" : 2,
+        "text" : "J1",
+        "text_height" : 0.20000000000000001,
+        "width" : 1
+      }
+    },
+    "MAC-1795946795953-1" : {
+      "id" : "MAC-1795946795953-1",
+      "kind" : "APRON",
+      "name" : "Candidate apron kit",
+      "points" : [
+        [
+          0,
+          0
+        ],
+        [
+          120,
+          35
+        ],
+        [
+          88,
+          145
+        ],
+        [
+          -32,
+          110
+        ]
+      ],
+      "props" : {
+        "auto_markings" : true,
+        "center_visible" : true,
+        "closed" : false,
+        "corner_radius" : 25,
+        "edges_visible" : true,
+        "flow" : "BOTH",
+        "height" : 8,
+        "label_a" : "18",
+        "label_b" : "36",
+        "light_spacing" : 30,
+        "lights_enabled" : true,
+        "mark_type" : "HOLD_A",
+        "shoulder" : 0,
+        "text" : "A →",
+        "width" : 2
+      }
+    }
+  },
+  "bitmap_layers" : {
+
+  },
+  "format" : "runway-generator-scene",
+  "generated_overrides" : {
+
+  },
+  "groups" : {
+    "G-MAC-1795946795955-2" : {
+      "container_id" : "MAC-1795946795953-1",
+      "id" : "G-MAC-1795946795955-2",
+      "name" : "机坪配套标记（候选布局）"
+    }
+  },
+  "junctions" : {
+
+  },
+  "meta" : {
+    "crs" : "LOCAL_DESIGN",
+    "design_date" : "1970-01-01",
+    "magnetic_declination" : 0,
+    "name" : "Untitled Airport",
+    "units" : "m"
+  },
+  "movements" : {
+
+  },
+  "overrides" : [
+
+  ],
+  "scenario" : {
+    "active_stands" : [
+
+    ],
+    "aircraft_length" : 40,
+    "aircraft_wingspan" : 36,
+    "closed_assets" : [
+
+    ],
+    "cockpit_to_nosewheel" : null,
+    "date" : "1970-01-01",
+    "name" : "Day",
+    "night" : false,
+    "permitted_movements" : [
+
+    ],
+    "rvr" : 1000,
+    "show_simulation" : false,
+    "wheelbase" : null
+  },
+  "version" : 1
+}

@@ -6,6 +6,59 @@ import UniformTypeIdentifiers
 
 extension AirportModel {
   func verifyOutputs(_ folder: URL) {
+    if ProcessInfo.processInfo.environment["AIRPORT_CANVAS_VERIFY_KIT"] == "1" {
+      do {
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        edit(["op": "new"])
+        let added = request(["op": "add", "kind": "APRON", "name": "Candidate apron kit",
+          "points": [[0, 0], [120, 35], [88, 145], [-32, 110]], "props": ["shoulder": 0]]) as? JSON ?? [:]
+        refresh()
+        guard let id = added["id"] as? String, let canvas else { throw exportError("Missing apron") }
+        selection = [id]; primary = id
+        let before = jsonText(document)
+        createApronKit()
+        guard selection.count == 14, selectedGroup != nil else { throw exportError("Incomplete apron kit") }
+        let members = selection
+        undo()
+        guard jsonText(document) == before else { throw exportError("Kit must undo in one step") }
+        redo()
+        selection = [members.sorted()[0]]; primary = members.sorted()[0]
+        selectGroup()
+        guard selection == members else { throw exportError("Group selection lost members") }
+        let groupBefore = jsonText(document)
+        transformSelection(rotation: 90)
+        undo()
+        guard jsonText(document) == groupBefore else { throw exportError("Group rotation undo failed") }
+        ungroup()
+        guard selectedGroup == nil else { throw exportError("Ungroup failed") }
+        undo()
+        guard selectedGroup != nil else { throw exportError("Ungroup undo failed") }
+        let originalGroup = selectedGroup
+        duplicate()
+        guard selection.count == 14, let copiedGroup = selectedGroup, copiedGroup != originalGroup,
+          groupMembers(copiedGroup) == selection else { throw exportError("Duplicated kit shares original group") }
+        undo()
+        selection = members; primary = members.sorted()[0]
+        mode = .edit
+        selection = []
+        try canvas.export(to: folder.appendingPathComponent("kit.png"), format: "png", width: 1800)
+        try canvas.export(to: folder.appendingPathComponent("kit.pdf"), format: "pdf", width: 1800)
+        try Data(jsonText(projectForSaving()).utf8).write(to: folder.appendingPathComponent("kit.ACP"))
+        let svg = request(["op": "svg", "mode": "edit"]) as? JSON ?? [:]
+        try Data((svg["svg"] as? String ?? "").utf8).write(to: folder.appendingPathComponent("kit.svg"))
+        selection = [id]; primary = id
+        let small = request(["op": "add", "kind": "APRON", "points": [[200,0],[225,0],[225,20],[200,20]]]) as? JSON ?? [:]
+        refresh(); selection = [small["id"] as? String ?? ""]; primary = selection.first
+        createApronKit()
+        guard selection.count == 1 else { throw exportError("Small apron placement did not skip candidates") }
+        try Data("PASS: rotated 14-item native kit; one-step undo/redo; group selection, rotation and ungroup undo; small apron skips; PNG/PDF/SVG/ACP.\n".utf8).write(to: folder.appendingPathComponent("result.txt"))
+      } catch {
+        try? Data("FAIL: \(error)\n".utf8).write(to: folder.appendingPathComponent("result.txt"))
+      }
+      dirty = false
+      NSApp.terminate(nil)
+      return
+    }
     if ProcessInfo.processInfo.environment["AIRPORT_CANVAS_VERIFY_APRON"] == "1" {
       do {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)

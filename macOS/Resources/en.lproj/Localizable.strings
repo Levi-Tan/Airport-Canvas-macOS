@@ -329,3 +329,12 @@
 "自动" = "Automatic";
 
 "生效编号" = "Edition";
+
+"添加机坪配套候选标记组" = "Add Candidate Apron Kit";
+"组合所选对象" = "Group Selected Objects";
+"选择组合成员" = "Select Group Members";
+"解散所选组合" = "Ungroup Selected Group";
+"对象组合" = "Object Group";
+"已创建" = "Created";
+"空间不足跳过" = "Skipped for space";
+"机坪配套组合示例" = "Candidate Apron Kit Example";

@@ -243,6 +243,56 @@ final class AirportModel: ObservableObject {
     selection = [first]
     primary = first
   }
+  var selectedGroup: String? {
+    guard let asset = selected else { return nil }
+    let groups = document["groups"] as? JSON ?? [:]
+    let props = asset["props"] as? JSON ?? [:]
+    guard let id = (asset["container_id"] ?? props["parent_id"]) as? String,
+      let group = groups[id] as? JSON, group["macos_area"] == nil else { return nil }
+    return id
+  }
+  func groupMembers(_ group: String) -> Set<String> {
+    let groups = document["groups"] as? JSON ?? [:]
+    var containers: Set<String> = [group]
+    var changed = true
+    while changed {
+      changed = false
+      for (id, value) in groups {
+        guard let g = value as? JSON, let parent = g["container_id"] as? String,
+          containers.contains(parent), !containers.contains(id) else { continue }
+        containers.insert(id); changed = true
+      }
+    }
+    return Set(assets.compactMap { id, a in
+      let props = a["props"] as? JSON ?? [:]
+      guard let parent = (a["container_id"] ?? props["parent_id"]) as? String,
+        containers.contains(parent) else { return nil }
+      return id
+    })
+  }
+  func selectGroup() {
+    guard let group = selectedGroup else { return }
+    selection = groupMembers(group)
+  }
+  func createGroup() {
+    edit(["op": "group", "ids": Array(selection), "name": L("对象组合")])
+  }
+  func ungroup() {
+    guard let group = selectedGroup else { return }
+    edit(["op": "ungroup", "id": group])
+  }
+  func createApronKit() {
+    guard let id = selected?["id"] as? String else { return }
+    let result = request(["op": "apron_kit", "id": id]) as? JSON ?? [:]
+    guard result["error"] == nil else { return }
+    dirty = true
+    refresh()
+    let created = result["created"] as? [String] ?? []
+    let skipped = result["skipped"] as? [String] ?? []
+    selection = Set(created)
+    primary = created.first
+    status = "\(L("已创建")) \(created.count) · \(L("空间不足跳过")) \(skipped.count)"
+  }
   func beginBinding() {
     guard let id = selected?["id"] as? String else { return }
     bindingChild = id

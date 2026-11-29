@@ -2,7 +2,7 @@
 
 Rust 核心 + SwiftUI / AppKit 原生 macOS 机场平面图编辑器。基于 [Airport Canvas](https://github.com/RXLX-CHINA/Airport-Canvas) 的工程格式、功能设计和 ZSQD 示例重新实现，采用与原项目一致的 **GPL-3.0-only** 协议。
 
-这是独立的 macOS 移植项目，不是原作者发布的官方 Mac 版本。当前版本为 **0.7.0 预览版**，已提供主要绘图工作流，但尚未达到 Windows 版全部功能与几何细节的等价程度。
+这是独立的 macOS 移植项目，不是原作者发布的官方 Mac 版本。当前版本为 **0.8.0 预览版**，已提供主要绘图工作流，但尚未达到 Windows 版全部功能与几何细节的等价程度。
 
 ![Native macOS editor](docs/editor.png)
 
@@ -21,6 +21,7 @@ Rust 核心 + SwiftUI / AppKit 原生 macOS 机场平面图编辑器。基于 [A
 - 选择、多选、拖动、节点编辑、节点 / 网格吸附、45° 方向约束、复制 / 粘贴、副本、删除、旋转、缩放、撤销 / 重做和路线中点分割。节点模式右键可插入 / 删除节点或平滑曲线。
 - 76 项参数化地面标识目录：跑道条纹 / 中线 / 瞄准点 / 接地带、A/B 等待线、文字面板、双线 / 增强中线、机坪填线区、道路与关闭标志。检查器随类型显示线宽、间距、字高等参数；保存原版 `mark_type`，提供可编辑目录示例。
 - 独立 A/B/C/D 引入线、无引导停止板、消防栓井、尾流警示、道路箭头与直升机安全线；双行 MAX SPAN 面板兼容旧工程文本数值，ICAO 辅助引入箭头与实心引入变体。
+- 机坪配套候选标记组：按首边方向布置 14 类组件，检查完整足迹与机坪孔洞，空间不足自动跳过；单步撤销 / 重做、原版 ACP 组合层级、组合选择 / 旋转 / 副本 / 解组。组件仍可单独编辑，候选布局不代表规范审核通过。
 - 五种机坪车辆位预设、廊桥区域与回位圆（填线避让圆边）、车辆中转区虚线排布、临时等待区边缘文字；提供可编辑机坪细节示例。
 - 跑道航向编号、入口标线、瞄准点、停止道、关闭标志；A/B/C/D 机位引入构型、左右侧设置、安全包络、廊桥及作业区、多机型停止线。
 - 两次点击中线建立可编辑的路线连接，支持直线 / 切线贝塞尔曲线、控制柄拖动、双向、道面与引导线显示。母线修改后连接端点、附着标识和机位入口联动；分割路线重分配绑定桩号。
@@ -33,7 +34,7 @@ Rust 核心 + SwiftUI / AppKit 原生 macOS 机场平面图编辑器。基于 [A
 
 ## 使用
 
-1. 「文件 → 机坪标识示例」查看车辆位、廊桥与回位圆等细节。「文件 → 打开 ZSQD 示例」探索已有机场；「文件 → 标识目录示例」查看新增参数化标识；「文件 → 机位与连接示例」演示 A/B/C/D 机位、曲线连接和带孔洞的机坪。
+1. 「文件 → 机坪配套组合示例」查看自动布置的 14 类候选组件；选中机坪后用「机场 → 添加机坪配套候选标记组」生成，选中任一成员后用「选择组合成员」整组编辑。「文件 → 机坪标识示例」查看车辆位、廊桥与回位圆等细节。「文件 → 打开 ZSQD 示例」探索已有机场；「文件 → 标识目录示例」查看新增参数化标识；「文件 → 机位与连接示例」演示 A/B/C/D 机位、曲线连接和带孔洞的机坪。
 2. 在左侧选绘图工具，点击画布放置节点，按 **Return** 或双击完成。按 **Esc** / 右键取消；单点工具点击即完成。
 3. 用选择工具拖动对象，**Shift 点击**多选；切换节点工具后拖动端点或折线顶点。右侧检查器修改参数。
 4. 用 **⌘S** 保存 ACP。「导出」可输出当前视图；F8 的「航图排版」可输出整页航图。
@@ -100,6 +101,6 @@ cat /tmp/airport-check/result.txt
 
 ## English
 
-Airport Canvas for macOS is an independent native port with a Rust document/geometry core and a SwiftUI/AppKit editor. The 0.7.0 preview supports editable ACP projects, the bundled ZSQD example, airport drafting, node editing, five display modes, schematic lighting, chart layout, calibrated backgrounds, and PNG/SVG/PDF/GIF export. Requires macOS 14 or newer. Apple Silicon binaries are available in Releases; Intel Macs can build from source.
+Airport Canvas for macOS is an independent native port with a Rust document/geometry core and a SwiftUI/AppKit editor. The 0.8.0 preview supports editable ACP projects, the bundled ZSQD example, airport drafting, node editing, five display modes, schematic lighting, chart layout, calibrated backgrounds, and PNG/SVG/PDF/GIF export. Requires macOS 14 or newer. Apple Silicon binaries are available in Releases; Intel Macs can build from source.
 
-This preview does **not** yet reproduce all Windows topology, extended apron markings, specialized lettering, compound stand configurations, rule checking, or all chart settings. Version 0.7 adds shared adaptive export bounds including rotated labels and reference images, and reads/writes original chart metadata, frequencies, A5 paper and orientation while preserving unknown fields. Version 0.6 adds apron vehicle bay presets, bridge home-circle hatch clearance, transfer rows and perimeter labels, with 76 catalog entries and an editable detail sheet. Version 0.5 expands the catalog to 70 templates, including standalone lead-ins, unguided stop boards, hydrants and jet-blast warnings, and updates MAX SPAN panels and ICAO arrows. Version 0.4 adds PSD/PPTX layers, transparent exports and a ZIP containing all five view modes with ACP source. PPTX layers are separate raster picture objects. Version 0.3 adds 61 parameterized marking templates, a native catalog and type-specific inspector. Version 0.2 adds route connections, Bezier handles, associative editing, polygon booleans with holes, A/B/C/D stand approaches and configurable aircraft stop lines. Unknown ACP fields are preserved, but preservation does not imply feature parity. The interface supports English and Simplified Chinese through Settings. Source and binaries are distributed under **GPL-3.0-only**, matching the original project by 刃下狼血.
+This preview does **not** yet reproduce all Windows topology, extended apron markings, specialized lettering, compound stand configurations, rule checking, or all chart settings. Version 0.8 adds a 14-component candidate apron kit with full footprint containment (including pavement holes), one-step undo, ACP organizational groups, group selection, independent duplicates and ungrouping. Candidate layouts still need manual review. Version 0.7 adds shared adaptive export bounds including rotated labels and reference images, and reads/writes original chart metadata, frequencies, A5 paper and orientation while preserving unknown fields. Version 0.6 adds apron vehicle bay presets, bridge home-circle hatch clearance, transfer rows and perimeter labels, with 76 catalog entries and an editable detail sheet. Version 0.5 expands the catalog to 70 templates, including standalone lead-ins, unguided stop boards, hydrants and jet-blast warnings, and updates MAX SPAN panels and ICAO arrows. Version 0.4 adds PSD/PPTX layers, transparent exports and a ZIP containing all five view modes with ACP source. PPTX layers are separate raster picture objects. Version 0.3 adds 61 parameterized marking templates, a native catalog and type-specific inspector. Version 0.2 adds route connections, Bezier handles, associative editing, polygon booleans with holes, A/B/C/D stand approaches and configurable aircraft stop lines. Unknown ACP fields are preserved, but preservation does not imply feature parity. The interface supports English and Simplified Chinese through Settings. Source and binaries are distributed under **GPL-3.0-only**, matching the original project by 刃下狼血.
