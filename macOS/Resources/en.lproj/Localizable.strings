@@ -351,3 +351,5 @@
 "添加节点" = "Add Vertex";
 "自动分支" = "Automatic Branches";
 "远机位引出线示例" = "Remote Stand Exit Example";
+"插入引出线节点" = "Insert Exit Vertex";
+"删除最近引出线节点" = "Delete Nearest Exit Vertex";

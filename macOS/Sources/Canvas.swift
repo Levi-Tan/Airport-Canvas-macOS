@@ -29,6 +29,8 @@ final class AirportCanvasView: NSView {
   var spaceDown = false
   var nodeIndex: Int?
   var handleKey: String?
+  var exitHandle: Any?
+  var exitSnapPoint: CGPoint?
   var originals: [String: JSON] = [:]
   var dragDelta = CGPoint.zero
   var didDrag = false
@@ -217,7 +219,7 @@ final class AirportCanvasView: NSView {
       let type = item["type"] as? String ?? ""
       let id = item["id"] as? String ?? ""
       c.saveGState()
-      if originals[id] != nil && didDrag && nodeIndex == nil {
+      if originals[id] != nil && didDrag && nodeIndex == nil && exitHandle == nil {
         c.translateBy(x: dragDelta.x, y: dragDelta.y)
       }
       let fill = NSColor(hex: item["fill"] as? String ?? "none")
@@ -289,7 +291,7 @@ final class AirportCanvasView: NSView {
       guard let a = model.assets[id] else { continue }
       var ps = points(a["points"])
       if originals[id] != nil && didDrag {
-        if handleKey != nil {
+        if handleKey != nil || exitHandle != nil {
         } else if let index = nodeIndex, index < ps.count {
           ps[index] = mouseWorld
         } else {
@@ -333,6 +335,48 @@ final class AirportCanvasView: NSView {
           let r = 4 / scale
           c.fillEllipse(in: CGRect(x: p.x - r, y: p.y - r, width: r * 2, height: r * 2))
           c.strokeEllipse(in: CGRect(x: p.x - r, y: p.y - r, width: r * 2, height: r * 2))
+        }
+        let exitHandles = model.exitHandles(for: id)
+        if !exitHandles.isEmpty {
+          let activePreview = exitSnapPoint ?? mouseWorld
+          var previewPoints: [CGPoint] = []
+          for h in exitHandles {
+            var q = point(h["point"] ?? [0, 0])
+            if originals[id] != nil && didDrag {
+              if h["kind"] as? String == "fork", exitHandle as? String == "FORK" {
+                q = activePreview
+              } else if let idx = h["index"] as? Int, exitHandle as? Int == idx {
+                q = activePreview
+              }
+            }
+            previewPoints.append(q)
+          }
+          c.saveGState()
+          c.setStrokeColor(NSColor(hex: "#008da5").cgColor)
+          c.setFillColor(NSColor.white.cgColor)
+          if originals[id] != nil && didDrag && exitHandle != nil, let stop = ps.last {
+            c.setLineWidth(1.5 / scale)
+            c.setLineDash(phase: 0, lengths: [5 / scale, 3 / scale])
+            let path = CGMutablePath()
+            path.addLines(between: [stop] + previewPoints)
+            c.addPath(path)
+            c.strokePath()
+            c.setLineDash(phase: 0, lengths: [])
+          }
+          c.setLineWidth(1.8 / scale)
+          let r = 4 / scale
+          for q in previewPoints {
+            let box = CGRect(x: q.x - r, y: q.y - r, width: r * 2, height: r * 2)
+            c.fill(box)
+            c.stroke(box)
+          }
+          if originals[id] != nil && didDrag, let snap = exitSnapPoint {
+            c.setStrokeColor(NSColor(hex: "#35bbd3").cgColor)
+            c.setLineWidth(2 / scale)
+            let sr = 6 / scale
+            c.strokeEllipse(in: CGRect(x: snap.x - sr, y: snap.y - sr, width: sr * 2, height: sr * 2))
+          }
+          c.restoreGState()
         }
       }
     }
@@ -396,16 +440,18 @@ final class AirportCanvasView: NSView {
     didDrag = false
     nodeIndex = nil
     handleKey = nil
+    exitHandle = nil
+    exitSnapPoint = nil
     dragDelta = .zero
     if spaceDown || e.modifierFlags.contains(.option) {
       panning = true
       return
     }
     if model.tool == "bind" {
-      if let child = model.bindingChild, let axis = model.axis(at: raw, tolerance: 15 / scale),
+      if let child = model.bindingChild,
+        let axis = model.axis(at: raw, tolerance: 15 / scale, taxiOnly: model.bindingExit),
         let id = axis["id"] as? String
       {
-        if model.bindingExit && !["TAXIWAY", "APRON_TAXIWAY", "STAND_TAXILANE"].contains(model.assets[id]?["kind"] as? String ?? "") { return }
         model.edit(["op": "bind", "id": child, "parent": id, "exit": model.bindingExit, "station": axis["station"] ?? 0])
         model.tool = "select"
         model.bindingChild = nil
@@ -449,6 +495,20 @@ final class AirportCanvasView: NSView {
       return
     }
     if model.tool == "nodes", let id = model.selection.first, let a = model.assets[id] {
+      for h in model.exitHandles(for: id) {
+        let q = point(h["point"] ?? [0, 0])
+        if hypot(q.x - raw.x, q.y - raw.y) < 9 / scale {
+          if h["kind"] as? String == "fork" {
+            exitHandle = "FORK"
+          } else if let idx = h["index"] as? Int {
+            exitHandle = idx
+          } else {
+            continue
+          }
+          originals = [id: a]
+          return
+        }
+      }
       if let nodes = a["curve_nodes"] as? [JSON] {
         for (i, node) in nodes.enumerated() {
           let p = point(node["p"] ?? [0, 0])
@@ -515,7 +575,30 @@ final class AirportCanvasView: NSView {
     guard model.tool == "select" || model.tool == "nodes" else { return }
     didDrag = hypot(v.x - startView.x, v.y - startView.y) > 3
     if !didDrag { return }
-    let q = snapped(world(v))
+    let raw = world(v)
+    if let handle = exitHandle {
+      if let idx = handle as? Int, let id = originals.keys.first {
+        let handles = model.exitHandles(for: id)
+        if idx == handles.count - 1 && handles[idx]["kind"] as? String == "vertex",
+          let axis = model.axis(at: raw, tolerance: 10 / scale, exclude: Array(originals.keys), taxiOnly: true),
+          let value = axis["point"]
+        {
+          let snappedPoint = point(value)
+          exitSnapPoint = snappedPoint
+          mouseWorld = snappedPoint
+          dragDelta = CGPoint(x: snappedPoint.x - startWorld.x, y: snappedPoint.y - startWorld.y)
+          needsDisplay = true
+          return
+        }
+      }
+      exitSnapPoint = nil
+      let q = snapped(raw)
+      mouseWorld = q
+      dragDelta = CGPoint(x: q.x - startWorld.x, y: q.y - startWorld.y)
+      needsDisplay = true
+      return
+    }
+    let q = snapped(raw)
     mouseWorld = q
     dragDelta = CGPoint(x: q.x - startWorld.x, y: q.y - startWorld.y)
     needsDisplay = true
@@ -529,9 +612,19 @@ final class AirportCanvasView: NSView {
       didDrag = false
       nodeIndex = nil
       handleKey = nil
+      exitHandle = nil
+      exitSnapPoint = nil
       needsDisplay = true
     }
     guard didDrag, !panning else { return }
+    if let handle = exitHandle, let id = originals.keys.first {
+      let target = exitSnapPoint ?? mouseWorld
+      model.edit([
+        "op": "move_exit_handle", "id": id, "handle": handle,
+        "point": [Double(target.x), Double(target.y)], "snap_tolerance": Double(10 / scale),
+      ])
+      return
+    }
     var changed: [JSON] = []
     for (_, var a) in originals {
       var ps = points(a["points"])
@@ -615,6 +708,15 @@ final class AirportCanvasView: NSView {
           .target = self
         menu.addItem(withTitle: L("平滑曲线"), action: #selector(smoothVertices), keyEquivalent: "")
           .target = self
+        if let id = model.selection.first,
+          model.exitHandles(for: id).contains(where: { $0["kind"] as? String == "vertex" })
+        {
+          menu.addItem(.separator())
+          menu.addItem(withTitle: L("插入引出线节点"), action: #selector(insertExitVertex), keyEquivalent: "")
+            .target = self
+          menu.addItem(withTitle: L("删除最近引出线节点"), action: #selector(removeExitVertex), keyEquivalent: "")
+            .target = self
+        }
         menu.addItem(.separator())
       }
       menu.addItem(withTitle: L("创建副本"), action: #selector(duplicateObject), keyEquivalent: "")
@@ -629,6 +731,15 @@ final class AirportCanvasView: NSView {
   }
   @objc func duplicateObject() { model.duplicate() }
   @objc func deleteObject() { model.deleteSelection() }
+  @objc func insertExitVertex() {
+    guard let id = model.selection.first else { return }
+    let p = snapped(contextWorld)
+    model.edit(["op": "insert_exit_vertex", "id": id, "point": [Double(p.x), Double(p.y)]])
+  }
+  @objc func removeExitVertex() {
+    guard let id = model.selection.first else { return }
+    model.edit(["op": "remove_exit_vertex", "id": id, "point": [Double(contextWorld.x), Double(contextWorld.y)]])
+  }
   @objc func insertVertex() {
     guard let id = model.selection.first, let asset = model.assets[id],
       asset["kind"] as? String != "RUNWAY"

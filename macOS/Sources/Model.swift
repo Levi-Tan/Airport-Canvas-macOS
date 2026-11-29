@@ -232,9 +232,15 @@ final class AirportModel: ObservableObject {
   func updateName(_ name: String) {
     if let id = selected?["id"] as? String { edit(["op": "update", "id": id, "name": name]) }
   }
-  func axis(at p: CGPoint, tolerance: Double, exclude: [String] = []) -> JSON? {
-    request(["op": "snap_axis", "point": [p.x, p.y], "tolerance": tolerance, "exclude": exclude])
+  func axis(at p: CGPoint, tolerance: Double, exclude: [String] = [], taxiOnly: Bool = false) -> JSON? {
+    request([
+      "op": "snap_axis", "point": [p.x, p.y], "tolerance": tolerance, "exclude": exclude,
+      "taxi_only": taxiOnly,
+    ])
       as? JSON
+  }
+  func exitHandles(for id: String) -> [JSON] {
+    (scene["exit_handles"] as? [String: [JSON]])?[id] ?? []
   }
   func boolean(_ operation: String) {
     let ids = selection.sorted()

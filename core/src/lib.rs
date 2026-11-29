@@ -124,22 +124,66 @@ impl Engine {
                     }
                 }
             }
+            "move_exit_handle" => {
+                let id = strv(&r, "id", "");
+                let point = [
+                    r["point"][0].as_f64().unwrap_or(0.),
+                    r["point"][1].as_f64().unwrap_or(0.),
+                ];
+                let tolerance = num(&r, "snap_tolerance", 0.);
+                self.checkpoint();
+                if let Err(err) = stands::move_exit_handle(&mut self.doc, id, &r["handle"], point, tolerance) {
+                    self.undo.pop();
+                    return Err(err);
+                }
+            }
+            "insert_exit_vertex" => {
+                let id = strv(&r, "id", "");
+                let point = [
+                    r["point"][0].as_f64().unwrap_or(0.),
+                    r["point"][1].as_f64().unwrap_or(0.),
+                ];
+                self.checkpoint();
+                if let Err(err) = stands::insert_exit_vertex(&mut self.doc, id, point) {
+                    self.undo.pop();
+                    return Err(err);
+                }
+            }
+            "remove_exit_vertex" => {
+                let id = strv(&r, "id", "");
+                let point = [
+                    r["point"][0].as_f64().unwrap_or(0.),
+                    r["point"][1].as_f64().unwrap_or(0.),
+                ];
+                self.checkpoint();
+                if let Err(err) = stands::remove_exit_vertex(&mut self.doc, id, point) {
+                    self.undo.pop();
+                    return Err(err);
+                }
+            }
             "snap_axis" => {
                 let q = [
                     r["point"][0].as_f64().unwrap_or(0.),
                     r["point"][1].as_f64().unwrap_or(0.),
                 ];
+                let taxi_only = r["taxi_only"] == true;
                 let mut best = num(&r, "tolerance", 15.);
                 let mut result = Value::Null;
                 for (id, a) in self.doc["assets"].as_object().unwrap() {
+                    let kind = strv(a, "kind", "");
+                    let allowed = if taxi_only {
+                        matches!(kind, "TAXIWAY" | "APRON_TAXIWAY" | "STAND_TAXILANE")
+                    } else {
+                        matches!(
+                            kind,
+                            "RUNWAY" | "TAXIWAY" | "APRON_TAXIWAY" | "STAND_TAXILANE" | "ROAD"
+                        )
+                    };
                     if r["exclude"]
                         .as_array()
                         .map(|e| e.iter().any(|v| v == id))
                         .unwrap_or(false)
-                        || !matches!(
-                            strv(a, "kind", ""),
-                            "RUNWAY" | "TAXIWAY" | "APRON_TAXIWAY" | "STAND_TAXILANE" | "ROAD"
-                        )
+                        || !allowed
                     {
                         continue;
                     }
@@ -494,28 +538,108 @@ fn path_points(a: &Value) -> Vec<P> {
     }
     p
 }
+fn point_to_segment_distance(p: P, q: P, x: P) -> f64 {
+    let dx = q[0] - p[0];
+    let dy = q[1] - p[1];
+    let len2 = dx * dx + dy * dy;
+    if len2 < 1e-12 {
+        return dist(p, x);
+    }
+    let t = (((x[0] - p[0]) * dx + (x[1] - p[1]) * dy) / len2).clamp(0., 1.);
+    dist([p[0] + t * dx, p[1] + t * dy], x)
+}
+fn eval_cubic_adaptive(p: P, a: P, b: P, q: P, tolerance: f64, depth: usize, out: &mut Vec<P>) {
+    let chord = dist(p, q);
+    let flat = point_to_segment_distance(p, q, a).max(point_to_segment_distance(p, q, b))
+        <= tolerance
+        && dist(p, a) + dist(a, b) + dist(b, q) - chord <= tolerance;
+    if depth >= 14 || flat {
+        if let Some(&last) = out.last() {
+            if dist(last, q) > 1e-8 {
+                out.push(q);
+            }
+        }
+        return;
+    }
+    let mid = |u: P, v: P| [(u[0] + v[0]) * 0.5, (u[1] + v[1]) * 0.5];
+    let pa = mid(p, a);
+    let ab = mid(a, b);
+    let bq = mid(b, q);
+    let x = mid(pa, ab);
+    let y = mid(ab, bq);
+    let z = mid(x, y);
+    eval_cubic_adaptive(p, pa, x, z, tolerance, depth + 1, out);
+    eval_cubic_adaptive(z, y, bq, q, tolerance, depth + 1, out);
+}
+/// Circular corner fillets converted to cubic arcs and adaptively sampled,
+/// matching upstream curve_model.rounded_nodes + evaluate.
 fn rounded(points: &[P], radius: f64) -> Vec<P> {
-    if points.len() < 3 || radius <= 0. {
+    if points.len() < 3 || !radius.is_finite() || radius <= 0. {
         return points.to_vec();
     }
-    let mut result = vec![points[0]];
-    for w in points.windows(3) {
-        let d = radius
-            .min(dist(w[0], w[1]) * 0.4)
-            .min(dist(w[1], w[2]) * 0.4);
-        let a = mix(w[1], w[0], d / dist(w[0], w[1]).max(0.001));
-        let b = mix(w[1], w[2], d / dist(w[1], w[2]).max(0.001));
-        result.push(a);
-        for i in 1..=10 {
-            let t = i as f64 / 10.;
-            let u = 1. - t;
-            result.push([
-                u * u * a[0] + 2. * u * t * w[1][0] + t * t * b[0],
-                u * u * a[1] + 2. * u * t * w[1][1] + t * t * b[1],
-            ]);
-        }
+    if points.windows(2).any(|w| dist(w[0], w[1]) < 0.05) {
+        return points.to_vec();
     }
-    result.push(*points.last().unwrap());
+    struct CurveNode {
+        p: P,
+        incoming: P,
+        outgoing: P,
+    }
+    let plain = |p: P| CurveNode {
+        p,
+        incoming: p,
+        outgoing: p,
+    };
+    let mut nodes = vec![plain(points[0])];
+    for i in 1..points.len() - 1 {
+        let prev = points[i - 1];
+        let p = points[i];
+        let next = points[i + 1];
+        let l1 = dist(prev, p);
+        let l2 = dist(p, next);
+        let u = [(p[0] - prev[0]) / l1, (p[1] - prev[1]) / l1];
+        let v = [(next[0] - p[0]) / l2, (next[1] - p[1]) / l2];
+        let angle = (u[0] * v[0] + u[1] * v[1]).clamp(-1., 1.).acos();
+        if angle > 175_f64.to_radians() {
+            return points.to_vec();
+        }
+        if angle < 1e-5 {
+            nodes.push(plain(p));
+            continue;
+        }
+        let tan_half = (angle * 0.5).tan();
+        let d = (radius * tan_half).min(l1 * 0.49).min(l2 * 0.49);
+        let effective = d / tan_half;
+        let h = (4. / 3.) * effective * (angle * 0.25).tan();
+        let a = [p[0] - u[0] * d, p[1] - u[1] * d];
+        let b = [p[0] + v[0] * d, p[1] + v[1] * d];
+        nodes.push(CurveNode {
+            p: a,
+            incoming: a,
+            outgoing: [a[0] + u[0] * h, a[1] + u[1] * h],
+        });
+        nodes.push(CurveNode {
+            p: b,
+            incoming: [b[0] - v[0] * h, b[1] - v[1] * h],
+            outgoing: b,
+        });
+    }
+    nodes.push(plain(*points.last().unwrap()));
+    let mut result = vec![nodes[0].p];
+    for pair in nodes.windows(2) {
+        eval_cubic_adaptive(
+            pair[0].p,
+            pair[0].outgoing,
+            pair[1].incoming,
+            pair[1].p,
+            0.03,
+            0,
+            &mut result,
+        );
+    }
+    if result.len() < 2 || result.len() > 5000 {
+        return points.to_vec();
+    }
     result
 }
 fn station(points: &[P], mut distance: f64) -> (P, P) {
@@ -1016,10 +1140,22 @@ pub fn render(doc: &Value, mode: &str, hidden: &Value) -> Value {
             }
         }
     }
+    let mut exit_handles = serde_json::Map::new();
+    if let Some(assets) = doc["assets"].as_object() {
+        for (id, a) in assets {
+            if hidden.iter().any(|h| h == id) || a["props"]["hidden"] == true {
+                continue;
+            }
+            let handles = stands::exit_handles(a, doc);
+            if !handles.is_empty() {
+                exit_handles.insert(id.clone(), json!(handles));
+            }
+        }
+    }
     let bitmaps = project::bitmaps(doc);
     let bounds = bounds::painted(&p.items, &bitmaps);
     let export_bounds = bounds::export(bounds);
-    json!({"items":p.items,"connections":connections,"bitmaps":bitmaps,"bounds":bounds,"export_bounds":export_bounds,"background":if night{"#101927"}else if chart{"#ffffff"}else{"#e9ece9"}})
+    json!({"items":p.items,"connections":connections,"exit_handles":exit_handles,"bitmaps":bitmaps,"bounds":bounds,"export_bounds":export_bounds,"background":if night{"#101927"}else if chart{"#ffffff"}else{"#e9ece9"}})
 }
 fn esc(s: &str) -> String {
     s.replace('&', "&amp;")

@@ -14,9 +14,35 @@ extension AirportModel {
           let taxi = assets.values.first(where: { $0["kind"] as? String == "TAXIWAY" }),
           let taxiID = taxi["id"] as? String,
           let stand = assets.values.first(where: { $0["name"] as? String == "R4" }),
-          let standID = stand["id"] as? String else { throw exportError("Missing remote exit example") }
+          let standID = stand["id"] as? String,
+          let r1 = assets.values.first(where: { $0["name"] as? String == "R1" }),
+          let r1ID = r1["id"] as? String else { throw exportError("Missing remote exit example") }
         let before = jsonText(document)
         let oldScene = jsonText(scene)
+        let r1Handles = exitHandles(for: r1ID)
+        guard r1Handles.count == 1, r1Handles[0]["kind"] as? String == "fork" else {
+          throw exportError("Missing automatic exit fork handle")
+        }
+        edit(["op": "move_exit_handle", "id": r1ID, "handle": "FORK", "point": [12.0, 35.0]])
+        guard ((assets[r1ID]?["props"] as? JSON)?["exit_fork_offset"] as? [Double])?.count == 2 else {
+          throw exportError("Fork handle move did not update exit_fork_offset")
+        }
+        undo()
+        guard jsonText(document) == before else { throw exportError("Fork handle undo failed") }
+        let r4Handles = exitHandles(for: standID)
+        guard r4Handles.count == 3, r4Handles[2]["kind"] as? String == "vertex" else {
+          throw exportError("Missing custom exit vertex handles")
+        }
+        edit(["op": "move_exit_handle", "id": standID, "handle": 2, "point": [265.0, 127.0], "snap_tolerance": 10.0])
+        guard (assets[standID]?["props"] as? JSON)?["exit_asset"] as? String == taxiID else {
+          throw exportError("Exit vertex snap did not bind taxiway")
+        }
+        edit(["op": "insert_exit_vertex", "id": standID, "point": [245.0, 50.0]])
+        guard exitHandles(for: standID).count == 4 else { throw exportError("Insert exit vertex failed") }
+        edit(["op": "remove_exit_vertex", "id": standID, "point": [245.0, 50.0]])
+        guard exitHandles(for: standID).count == 3 else { throw exportError("Remove exit vertex failed") }
+        undo(); undo(); undo()
+        guard jsonText(document) == before else { throw exportError("Exit vertex edit undo failed") }
         edit(["op": "update", "id": taxiID, "points": [[-70,145],[340,145]]])
         guard jsonText(scene) != oldScene, assets[standID]?["points"] as? [[Double]] == stand["points"] as? [[Double]] else {
           throw exportError("Exit binding moved the stand or failed to redraw")
@@ -37,7 +63,7 @@ extension AirportModel {
         try Data(jsonText(projectForSaving()).utf8).write(to: folder.appendingPathComponent("remote-exits.ACP"))
         let svg = request(["op": "svg", "mode": "edit"]) as? JSON ?? [:]
         try Data((svg["svg"] as? String ?? "").utf8).write(to: folder.appendingPathComponent("remote-exits.svg"))
-        try Data("PASS: four exit configurations; parent redraw without moving stand; edit/unbind/split undo; PNG/PDF/SVG/ACP.\n".utf8).write(to: folder.appendingPathComponent("result.txt"))
+        try Data("PASS: four exit configurations; fork and vertex canvas handles with taxiway snap; circular corner smoothing; parent redraw without moving stand; edit/unbind/split undo; PNG/PDF/SVG/ACP.\n".utf8).write(to: folder.appendingPathComponent("result.txt"))
       } catch { try? Data("FAIL: \(error)\n".utf8).write(to: folder.appendingPathComponent("result.txt")) }
       dirty = false; NSApp.terminate(nil); return
     }

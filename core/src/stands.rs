@@ -55,16 +55,94 @@ mod tests {
             Some(&[50., 120.])
         );
     }
+    #[test]
+    fn circular_smoothing_and_exit_handle_editing() {
+        // 1. Circular fillet geometry parity with upstream curve_model.rounded_nodes + evaluate:
+        //    90-degree corner at (0, 50) with radius 20 -> tangency points at (0, 30) and (20, 50),
+        //    arc center at (20, 30), every arc sample at distance ~20 m from (20, 30).
+        let corner = rounded(&[[0., 0.], [0., 50.], [50., 50.]], 20.);
+        assert!(corner.len() > 4);
+        assert_eq!(corner.first(), Some(&[0., 0.]));
+        assert_eq!(corner.last(), Some(&[50., 50.]));
+        let mut arc_samples = 0;
+        for q in &corner {
+            if q[0] > 0.01 && q[1] < 49.99 {
+                let r = dist(*q, [20., 30.]);
+                assert!((r - 20.).abs() < 0.05, "expected circular arc r=20, got {r}");
+                arc_samples += 1;
+            }
+        }
+        assert!(arc_samples >= 3);
+        // Tight leg clamp (0.49 * leg length) and near-reversal fallback:
+        let tight = rounded(&[[0., 0.], [0., 10.], [10., 10.]], 20.);
+        assert!(tight.iter().all(|q| q[0].is_finite() && q[1].is_finite()));
+        let reversal = rounded(&[[0., 0.], [0., 10.], [0.01, 0.]], 20.);
+        assert_eq!(reversal, vec![[0., 0.], [0., 10.], [0.01, 0.]]);
+
+        // 2. Canvas handle queries & mutations (FORK and custom vertices + snap/detach + undo):
+        let mut e = Engine::default();
+        let taxi = e
+            .request(json!({"op":"add","kind":"TAXIWAY","points":[[-150,100],[150,100]],"props":{"corner_radius":0}}))
+            .unwrap()["id"]
+            .as_str()
+            .unwrap()
+            .to_owned();
+        let stand = e
+            .request(json!({"op":"add","kind":"REMOTE_STAND","points":[[0,-60],[0,0]]}))
+            .unwrap()["id"]
+            .as_str()
+            .unwrap()
+            .to_owned();
+        e.request(json!({"op":"bind","id":stand,"parent":taxi,"exit":true,"station":150}))
+            .unwrap();
+        let handles = exit_handles(&e.doc["assets"][&stand], &e.doc);
+        assert_eq!(handles.len(), 1);
+        assert_eq!(handles[0]["kind"], "fork");
+        let before_fork = e.doc.clone();
+        e.request(json!({"op":"move_exit_handle","id":stand,"handle":"FORK","point":[12.,35.]}))
+            .unwrap();
+        assert_eq!(
+            e.doc["assets"][&stand]["props"]["exit_fork_offset"],
+            json!([35., -12.])
+        );
+        let moved_handles = exit_handles(&e.doc["assets"][&stand], &e.doc);
+        assert!((moved_handles[0]["point"][0].as_f64().unwrap() - 12.).abs() < 1e-6);
+        assert!((moved_handles[0]["point"][1].as_f64().unwrap() - 35.).abs() < 1e-6);
+        e.request(json!({"op":"undo"})).unwrap();
+        assert_eq!(e.doc, before_fork);
+
+        // Custom exit vertices: move interior, snap end to taxiway, detach end, insert & remove
+        e.request(json!({"op":"update","id":stand,"props":{"exit_vertices69":[[40.,0.],[90.,0.]]}}))
+            .unwrap();
+        let v_handles = exit_handles(&e.doc["assets"][&stand], &e.doc);
+        assert_eq!(v_handles.len(), 2);
+        assert_eq!(v_handles[0]["kind"], "vertex");
+        assert_eq!(v_handles[1]["point"], json!([0., 100.]));
+        // Drag end vertex near taxiway at x=30, y=102 -> snaps to (30, 100) station 180
+        e.request(json!({"op":"move_exit_handle","id":stand,"handle":1,"point":[30.,102.],"snap_tolerance":10.}))
+            .unwrap();
+        assert_eq!(e.doc["assets"][&stand]["props"]["exit_asset"], taxi);
+        assert!((e.doc["assets"][&stand]["props"]["exit_station"].as_f64().unwrap() - 180.).abs() < 1e-6);
+        // Drag end vertex far from taxiway -> detaches exit_asset
+        e.request(json!({"op":"move_exit_handle","id":stand,"handle":1,"point":[30.,60.],"snap_tolerance":10.}))
+            .unwrap();
+        assert!(e.doc["assets"][&stand]["props"]["exit_asset"].is_null());
+        // Insert and remove exit vertex
+        e.request(json!({"op":"insert_exit_vertex","id":stand,"point":[10.,50.]}))
+            .unwrap();
+        assert_eq!(exit_handles(&e.doc["assets"][&stand], &e.doc).len(), 3);
+        e.request(json!({"op":"remove_exit_vertex","id":stand,"point":[10.,50.]}))
+            .unwrap();
+        assert_eq!(exit_handles(&e.doc["assets"][&stand], &e.doc).len(), 2);
+    }
 }
-/// Remote exit geometry follows upstream stand15, in the stand's stop-local frame.
-pub(super) fn exit_lines(a: &Value, doc: &Value) -> Vec<Vec<P>> {
+fn stand_frame(a: &Value) -> Option<(P, P, P)> {
     let points = pts(&a["points"]);
     if points.len() < 2 {
-        return vec![];
+        return None;
     }
-    let props = &a["props"];
-    let stop = *points.last().unwrap();
-    let start = if props["stand_polyline"] == true {
+    let stop = *points.last()?;
+    let start = if a["props"]["stand_polyline"] == true {
         points[points.len() - 2]
     } else {
         points[0]
@@ -72,21 +150,203 @@ pub(super) fn exit_lines(a: &Value, doc: &Value) -> Vec<Vec<P>> {
     let length = dist(start, stop).max(0.01);
     let u = [(stop[0] - start[0]) / length, (stop[1] - start[1]) / length];
     let n = [-u[1], u[0]];
-    let world = |q: P| {
-        [
-            stop[0] + u[0] * q[0] + n[0] * q[1],
-            stop[1] + u[1] * q[0] + n[1] * q[1],
-        ]
+    Some((stop, u, n))
+}
+fn to_world(stop: P, u: P, n: P, q: P) -> P {
+    [
+        stop[0] + u[0] * q[0] + n[0] * q[1],
+        stop[1] + u[1] * q[0] + n[1] * q[1],
+    ]
+}
+fn to_local(stop: P, u: P, n: P, q: P) -> P {
+    let d = [q[0] - stop[0], q[1] - stop[1]];
+    [d[0] * u[0] + d[1] * u[1], d[0] * n[0] + d[1] * n[1]]
+}
+pub(super) fn exit_vertices(a: &Value, doc: &Value) -> Vec<P> {
+    let Some((stop, u, n)) = stand_frame(a) else {
+        return vec![];
     };
-    let path = path_points(&doc["assets"][strv(props, "exit_asset", "")]);
-    let total = editing::route_length(&path);
-    let s = num(props, "exit_station", 0.).clamp(0., total);
-    let mut vertices = pts(&props["exit_vertices69"]);
+    let props = &a["props"];
+    let mut vertices: Vec<P> = pts(&props["exit_vertices69"])
+        .into_iter()
+        .map(|q| to_world(stop, u, n, q))
+        .collect();
     if !vertices.is_empty() {
-        vertices = vertices.into_iter().map(world).collect();
+        let path = path_points(&doc["assets"][strv(props, "exit_asset", "")]);
         if path.len() > 1 {
+            let total = editing::route_length(&path);
+            let s = num(props, "exit_station", 0.).clamp(0., total);
             *vertices.last_mut().unwrap() = station(&path, s).0;
         }
+    }
+    vertices
+}
+pub(super) fn exit_handles(a: &Value, doc: &Value) -> Vec<Value> {
+    if !matches!(strv(a, "kind", ""), "STAND" | "REMOTE_STAND" | "AUX_STAND19") {
+        return vec![];
+    }
+    let vertices = exit_vertices(a, doc);
+    if !vertices.is_empty() {
+        return vertices
+            .into_iter()
+            .enumerate()
+            .map(|(i, p)| json!({"kind": "vertex", "index": i, "point": p}))
+            .collect();
+    }
+    let paths = exit_lines(a, doc);
+    if paths.len() > 1 {
+        if let Some(&fork) = paths[0].last() {
+            return vec![json!({"kind": "fork", "point": fork})];
+        }
+    }
+    vec![]
+}
+pub(super) fn move_exit_handle(
+    doc: &mut Value,
+    id: &str,
+    handle: &Value,
+    point: P,
+    snap_tolerance: f64,
+) -> Result<(), String> {
+    let stand = doc["assets"][id].clone();
+    if stand.is_null() {
+        return Err("Object no longer exists".into());
+    }
+    let Some((stop, u, n)) = stand_frame(&stand) else {
+        return Err("Invalid stand geometry".into());
+    };
+    if handle.as_str() == Some("FORK") {
+        let local = to_local(stop, u, n, point);
+        doc["assets"][id]["props"]["exit_fork_offset"] = json!(local);
+        return Ok(());
+    }
+    let Some(index) = handle.as_u64().map(|v| v as usize) else {
+        return Err("Invalid exit handle".into());
+    };
+    let mut vertices = exit_vertices(&stand, doc);
+    if index >= vertices.len() {
+        return Err("Exit vertex index out of range".into());
+    }
+    let mut target = point;
+    let mut snapped_hit: Option<(String, f64, P)> = None;
+    let is_last = index + 1 == vertices.len();
+    if is_last && snap_tolerance > 0. {
+        let mut best = snap_tolerance;
+        if let Some(assets) = doc["assets"].as_object() {
+            for (aid, a) in assets {
+                if aid == id
+                    || !matches!(
+                        strv(a, "kind", ""),
+                        "TAXIWAY" | "APRON_TAXIWAY" | "STAND_TAXILANE"
+                    )
+                {
+                    continue;
+                }
+                let path = path_points(a);
+                if path.len() < 2 {
+                    continue;
+                }
+                let (s, q, _) = editing::project(&path, point);
+                let d = dist(point, q);
+                if d <= best {
+                    best = d;
+                    snapped_hit = Some((aid.clone(), s, q));
+                }
+            }
+        }
+        if let Some((_, _, q)) = &snapped_hit {
+            target = *q;
+        }
+    }
+    vertices[index] = target;
+    let offsets: Vec<P> = vertices
+        .iter()
+        .map(|&q| to_local(stop, u, n, q))
+        .collect();
+    let Some(props) = doc["assets"][id]["props"].as_object_mut() else {
+        return Err("Invalid stand props".into());
+    };
+    props.insert("remote_stand".into(), json!(true));
+    props.insert("exit_vertices69".into(), json!(offsets));
+    if is_last {
+        if let Some((parent, s, _)) = snapped_hit {
+            props.insert("exit_asset".into(), json!(parent));
+            props.insert("exit_station".into(), json!(s));
+        } else {
+            props.remove("exit_asset");
+            props.remove("exit_station");
+        }
+    }
+    Ok(())
+}
+pub(super) fn insert_exit_vertex(doc: &mut Value, id: &str, point: P) -> Result<(), String> {
+    let stand = doc["assets"][id].clone();
+    let Some((stop, u, n)) = stand_frame(&stand) else {
+        return Err("Invalid stand geometry".into());
+    };
+    let mut vertices = exit_vertices(&stand, doc);
+    if vertices.is_empty() {
+        return Err("No custom exit vertices".into());
+    }
+    let mut full = Vec::with_capacity(vertices.len() + 1);
+    full.push(stop);
+    full.extend_from_slice(&vertices);
+    let mut best_idx = 0;
+    let mut best_d = f64::INFINITY;
+    for (i, w) in full.windows(2).enumerate() {
+        let d = point_to_segment_distance(w[0], w[1], point);
+        if d < best_d {
+            best_d = d;
+            best_idx = i;
+        }
+    }
+    vertices.insert(best_idx, point);
+    let offsets: Vec<P> = vertices
+        .iter()
+        .map(|&q| to_local(stop, u, n, q))
+        .collect();
+    doc["assets"][id]["props"]["exit_vertices69"] = json!(offsets);
+    Ok(())
+}
+pub(super) fn remove_exit_vertex(doc: &mut Value, id: &str, point: P) -> Result<(), String> {
+    let stand = doc["assets"][id].clone();
+    let Some((stop, u, n)) = stand_frame(&stand) else {
+        return Err("Invalid stand geometry".into());
+    };
+    let mut vertices = exit_vertices(&stand, doc);
+    if vertices.len() <= 1 {
+        return Err("Cannot remove the last exit vertex".into());
+    }
+    let idx = vertices
+        .iter()
+        .enumerate()
+        .min_by(|(_, a), (_, b)| dist(**a, point).total_cmp(&dist(**b, point)))
+        .map(|(i, _)| i)
+        .unwrap_or(0);
+    let removed_last = idx + 1 == vertices.len();
+    vertices.remove(idx);
+    let offsets: Vec<P> = vertices
+        .iter()
+        .map(|&q| to_local(stop, u, n, q))
+        .collect();
+    let Some(props) = doc["assets"][id]["props"].as_object_mut() else {
+        return Err("Invalid stand props".into());
+    };
+    props.insert("exit_vertices69".into(), json!(offsets));
+    if removed_last {
+        props.remove("exit_asset");
+        props.remove("exit_station");
+    }
+    Ok(())
+}
+/// Remote exit geometry follows upstream stand15, in the stand's stop-local frame.
+pub(super) fn exit_lines(a: &Value, doc: &Value) -> Vec<Vec<P>> {
+    let Some((stop, u, n)) = stand_frame(a) else {
+        return vec![];
+    };
+    let props = &a["props"];
+    let mut vertices = exit_vertices(a, doc);
+    if !vertices.is_empty() {
         vertices.insert(0, stop);
         return if editing::route_length(&vertices) > 0.01 {
             vec![rounded(&vertices, num(props, "lead_radius", 20.))]
@@ -94,12 +354,18 @@ pub(super) fn exit_lines(a: &Value, doc: &Value) -> Vec<Vec<P>> {
             vec![]
         };
     }
+    let path = path_points(&doc["assets"][strv(props, "exit_asset", "")]);
+    let total = editing::route_length(&path);
+    let s = num(props, "exit_station", 0.).clamp(0., total);
     if path.len() < 2 {
         return vec![];
     }
     let (join, tangent) = station(&path, s);
     let reach = 25_f64.min(dist(stop, join) * 0.55);
-    let fork = world(
+    let fork = to_world(
+        stop,
+        u,
+        n,
         props["exit_fork_offset"]
             .as_array()
             .filter(|v| v.len() == 2)
@@ -189,7 +455,7 @@ pub(super) fn draw(p: &mut Painter, a: &Value, doc: &Value, night: bool, chart: 
     let mut paths: Vec<Vec<P>> = vec![];
     let mut labels: Vec<(P, f64)> = vec![];
     if props["stand_polyline"] == true {
-        paths.push(points.clone());
+        paths.push(rounded(&points, num(props, "lead_radius", 20.)));
         labels.push((at_end(-length * 0.35, 0.), u[1].atan2(u[0]).to_degrees()));
     } else if kind == "B" {
         for side in &sides {
