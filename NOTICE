@@ -1,0 +1,27 @@
+Airport Canvas for macOS
+Copyright (C) 2026 Airport Canvas macOS contributors
+SPDX-License-Identifier: GPL-3.0-only
+
+This is an independent macOS reimplementation based on the project format,
+feature design, documentation and example from Airport Canvas.
+
+Upstream: https://github.com/RXLX-CHINA/Airport-Canvas
+Upstream author: 刃下狼血 / RXLX-CHINA
+Upstream copyright: Copyright (C) 2026 刃下狼血
+Reference revision: 1c1e2e497c6de28bfb6bdc24aa3ba7f0c7dfb30c
+Upstream license: GPL-3.0-only
+
+Examples/ZSQD.ACP and reference/UPSTREAM_README.md originate from the upstream
+project. Original author attribution and the GPLv3 license are retained.
+This project is not an official release or endorsement by the upstream author.
+
+Rust dependencies are listed in Cargo.lock. serde_json, serde_core, itoa,
+memchr and zmij are available under MIT and/or Apache-2.0 licenses as specified
+in their published crate sources. They retain their respective copyrights.
+Vendored dependency license texts are included in THIRD_PARTY_NOTICES.txt.
+
+SwiftUI, AppKit, CoreGraphics, ImageIO and Foundation are Apple system
+frameworks supplied with macOS. No upstream third-party fonts, Qt binaries,
+Python runtime or bundled bitmap imagery are redistributed in this port.
+
+See LICENSE for the complete GNU General Public License version 3 text.

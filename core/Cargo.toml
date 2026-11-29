@@ -1,0 +1,12 @@
+[package]
+name = "airport_canvas_core"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+description = "Airport Canvas geometry, ACP editing and rendering for macOS"
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+serde_json = "1"

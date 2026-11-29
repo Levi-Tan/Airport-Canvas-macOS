@@ -1,0 +1,4 @@
+module AirportCore {
+    header "airport_core.h"
+    export *
+}
